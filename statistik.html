@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistik — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-soft:#52b788;
+      --green-light:#74c69d;
+      --green-pale:#95d5b2;
+      --green-bg:#d8f3dc;
+      --green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;
+      --text-mid:#52796f;
+      --white:#fff;
+      --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
+      --sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+ 
+    /* ===== SIDEBAR ===== */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;text-decoration:none;width:100%;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .usertag{font-size:11px;color:#95d5b2;}
+ 
+    /* ===== MAIN ===== */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+    .page-title{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .page-sub{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+    .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;}
+    .notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#52b788;border-radius:50%;border:1.5px solid #fff;}
+ 
+    /* ===== CARDS ===== */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);margin-bottom:18px;}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+ 
+    /* ===== GRIDS ===== */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+ 
+    /* ===== PROGRESS ===== */
+    .progress-bar{height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .5s ease;}
+ 
+    /* ===== BADGES ===== */
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;}
+    .badge-green{background:#d8f3dc;color:#2d6a4f;}
+    .badge-yellow{background:#fff9e6;color:#b7791f;}
+    .badge-red{background:#fde8e8;color:#c0392b;}
+ 
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+ 
+    /* ===== HERO STATS ===== */
+    .hero-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+    .hero-stat{background:var(--card-bg);border:.5px solid #c8e6c9;border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);position:relative;overflow:hidden;}
+    .hero-stat::before{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:rgba(82,183,136,0.07);}
+    .hero-stat-icon{font-size:22px;margin-bottom:8px;}
+    .hero-stat-num{font-size:30px;font-weight:700;color:#1B4332;line-height:1;}
+    .hero-stat-label{font-size:11px;color:#74c69d;margin-top:4px;}
+    .hero-stat-delta{font-size:11px;color:#52b788;margin-top:6px;display:flex;align-items:center;gap:3px;}
+    .hero-stat-delta.down{color:#e74c3c;}
+ 
+    /* ===== BAR CHART ===== */
+    .bar-chart{display:flex;align-items:flex-end;gap:8px;height:140px;padding-bottom:4px;}
+    .bar-group{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+    .bar-stack{display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:120px;gap:1px;}
+    .bar-seg{width:100%;border-radius:4px;transition:height .5s ease;}
+    .bar-xlabel{font-size:10px;color:#95d5b2;text-align:center;}
+    .bar-val{font-size:10px;color:#74c69d;font-weight:600;}
+ 
+    /* ===== DONUT ===== */
+    .donut-wrap{position:relative;width:140px;height:140px;margin:0 auto 12px;}
+    .donut-svg{width:140px;height:140px;}
+    .donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+    .donut-num{font-size:22px;font-weight:700;color:#1B4332;}
+    .donut-label{font-size:10px;color:#74c69d;}
+    .donut-legend{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+    .legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:#52796f;}
+    .legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+ 
+    /* ===== LINE CHART ===== */
+    .line-chart-wrap{position:relative;height:120px;margin:8px 0;}
+    .line-svg{width:100%;height:120px;}
+ 
+    /* ===== ACHIEVEMENT ===== */
+    .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+    .ach-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border-radius:12px;border:.5px solid #c8e6c9;background:#fff;text-align:center;}
+    .ach-icon{font-size:28px;filter:grayscale(100%);opacity:.4;transition:all .2s;}
+    .ach-item.earned .ach-icon{filter:none;opacity:1;}
+    .ach-item.earned{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-color:#74c69d;}
+    .ach-name{font-size:11px;font-weight:600;color:#52796f;}
+    .ach-desc{font-size:10px;color:#95d5b2;}
+ 
+    /* ===== PERIOD TABS ===== */
+    .period-tabs{display:flex;gap:6px;background:#f0faf2;border-radius:10px;padding:4px;}
+    .period-tab{padding:6px 14px;border-radius:7px;border:none;background:transparent;font-size:12px;font-weight:600;color:#74c69d;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+    .period-tab.active{background:#fff;color:#1B4332;box-shadow:0 1px 4px rgba(27,67,50,0.1);}
+ 
+    /* ===== HEATMAP ===== */
+    .heatmap-grid{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;}
+    .heatmap-cell{width:16px;height:16px;border-radius:3px;background:#e8f5e9;transition:all .15s;cursor:pointer;}
+    .heatmap-cell:hover{transform:scale(1.3);}
+    .hm-0{background:#e8f5e9;}
+    .hm-1{background:#b7e4c7;}
+    .hm-2{background:#74c69d;}
+    .hm-3{background:#52b788;}
+    .hm-4{background:#2d6a4f;}
+  </style>
+</head>
+<body>
+ 
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item active" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+    <a class="nav-item" href="profil.html"><i class="ti ti-user"></i> Profil</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar">A</div>
+      <div>
+        <div class="username">Ahmad Fauzi</div>
+        <div class="usertag">Mahasiswa</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Statistik Ibadah 📊</div>
+      <div class="page-sub" id="datestr"></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="period-tabs">
+        <button class="period-tab active" onclick="setPeriod('minggu',this)">Minggu</button>
+        <button class="period-tab" onclick="setPeriod('bulan',this)">Bulan</button>
+        <button class="period-tab" onclick="setPeriod('tahun',this)">Tahun</button>
+      </div>
+      <div class="notif-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
+    </div>
+  </div>
+ 
+  <!-- HERO STATS -->
+  <div class="hero-stat-grid">
+    <div class="hero-stat">
+      <div class="hero-stat-icon">🔥</div>
+      <div class="hero-stat-num">12</div>
+      <div class="hero-stat-label">Hari Streak Ibadah</div>
+      <div class="hero-stat-delta"><i class="ti ti-trending-up" style="font-size:11px;"></i> +3 dari minggu lalu</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-icon">🕌</div>
+      <div class="hero-stat-num">91%</div>
+      <div class="hero-stat-label">Konsistensi Sholat</div>
+      <div class="hero-stat-delta"><i class="ti ti-trending-up" style="font-size:11px;"></i> +5% dari minggu lalu</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-icon">📿</div>
+      <div class="hero-stat-num">1,842</div>
+      <div class="hero-stat-label">Total Dzikir Minggu Ini</div>
+      <div class="hero-stat-delta"><i class="ti ti-trending-up" style="font-size:11px;"></i> +124 dari minggu lalu</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-icon">💚</div>
+      <div class="hero-stat-num">7.2</div>
+      <div class="hero-stat-label">Rata-rata Mood (10)</div>
+      <div class="hero-stat-delta down"><i class="ti ti-trending-down" style="font-size:11px;"></i> -0.3 dari minggu lalu</div>
+    </div>
+  </div>
+ 
+  <!-- ROW 1 -->
+  <div class="grid-2">
+    <!-- SHOLAT BAR CHART -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header"><span class="card-title">Sholat per Hari</span><div class="card-icon"><i class="ti ti-chart-bar"></i></div></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <span class="badge badge-green">✔ Lengkap</span>
+        <span class="badge badge-yellow">◐ Sebagian</span>
+        <span class="badge badge-red">✗ Terlewat</span>
+      </div>
+      <div class="bar-chart" id="sholat-bar"></div>
+    </div>
+ 
+    <!-- DZIKIR TREND -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header"><span class="card-title">Tren Dzikir Harian</span><div class="card-icon"><i class="ti ti-chart-line"></i></div></div>
+      <div class="line-chart-wrap">
+        <svg class="line-svg" id="dzikir-line" viewBox="0 0 400 110" preserveAspectRatio="none"></svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;" id="dzikir-labels"></div>
+    </div>
+  </div>
+ 
+  <!-- ROW 2 -->
+  <div class="grid-2">
+    <!-- MOOD DISTRIBUTION -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header"><span class="card-title">Distribusi Mood</span><div class="card-icon"><i class="ti ti-mood-smile"></i></div></div>
+      <div style="display:flex;gap:20px;align-items:center;">
+        <div>
+          <div class="donut-wrap" id="donut-wrap"></div>
+        </div>
+        <div class="donut-legend" id="donut-legend" style="flex:1;"></div>
+      </div>
+    </div>
+ 
+    <!-- TODO STATS -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header"><span class="card-title">Produktivitas To-do</span><div class="card-icon"><i class="ti ti-checklist"></i></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div style="background:#f0faf2;border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:24px;font-weight:700;color:#1B4332;">24</div>
+          <div style="font-size:11px;color:#74c69d;">Tugas Selesai</div>
+        </div>
+        <div style="background:#f0faf2;border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:24px;font-weight:700;color:#1B4332;">76%</div>
+          <div style="font-size:11px;color:#74c69d;">Tingkat Selesai</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#52796f;font-weight:600;margin-bottom:8px;">Per Kategori:</div>
+      <div id="todo-cat-bars"></div>
+    </div>
+  </div>
+ 
+  <!-- STREAK HEATMAP -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Heatmap Ibadah — 3 Bulan Terakhir</span>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#95d5b2;">
+        <span>Kurang</span>
+        <div style="width:10px;height:10px;border-radius:2px;background:#e8f5e9;"></div>
+        <div style="width:10px;height:10px;border-radius:2px;background:#74c69d;"></div>
+        <div style="width:10px;height:10px;border-radius:2px;background:#2d6a4f;"></div>
+        <span>Banyak</span>
+      </div>
+    </div>
+    <div class="heatmap-grid" id="heatmap"></div>
+  </div>
+ 
+  <!-- ACHIEVEMENTS -->
+  <div class="card">
+    <div class="card-header"><span class="card-title">Pencapaian</span><div class="card-icon"><i class="ti ti-trophy"></i></div></div>
+    <div class="ach-grid" id="ach-grid"></div>
+  </div>
+</main>
+ 
+<script>
+const SHOLAT_DATA=[
+  {day:'Sen',done:5,partial:0,missed:0},{day:'Sel',done:4,partial:1,missed:0},
+  {day:'Rab',done:5,partial:0,missed:0},{day:'Kam',done:3,partial:2,missed:0},
+  {day:'Jum',done:5,partial:0,missed:0},{day:'Sab',done:4,partial:0,missed:1},
+  {day:'Min',done:5,partial:0,missed:0},
+];
+const DZIKIR_DATA=[220,310,180,280,340,265,290];
+const DZIKIR_DAYS=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const MOOD_DATA=[
+  {name:'Bahagia',emoji:'😊',val:30,color:'#f6c90e'},
+  {name:'Tenang',emoji:'😌',val:25,color:'#52b788'},
+  {name:'Bersyukur',emoji:'🤲',val:20,color:'#40916c'},
+  {name:'Gelisah',emoji:'😰',val:15,color:'#e8923a'},
+  {name:'Sedih',emoji:'😢',val:10,color:'#5b8dee'},
+];
+const TODO_CATS=[
+  {name:'Ibadah',done:8,total:9,color:'#52b788'},
+  {name:'Kuliah',done:6,total:10,color:'#5b8dee'},
+  {name:'Kesehatan',done:5,total:7,color:'#e8923a'},
+  {name:'Pribadi',done:3,total:4,color:'#f6c90e'},
+  {name:'Sosial',done:2,total:2,color:'#a855f7'},
+];
+const ACHIEVEMENTS=[
+  {name:'Subuh Konsisten',emoji:'🌙',desc:'7 hari berturut-turut',earned:true},
+  {name:'Dzikir 1000x',emoji:'📿',desc:'Total 1000 dzikir',earned:true},
+  {name:'Mood Positif',emoji:'😊',desc:'5 hari mood baik',earned:true},
+  {name:'Todo Master',emoji:'✅',desc:'10 tugas selesai',earned:true},
+  {name:'Streak 30 Hari',emoji:'🔥',desc:'30 hari berturut-turut',earned:false},
+  {name:'Qur\'an Rutin',emoji:'📖',desc:'7 hari baca Qur\'an',earned:false},
+  {name:'Muhasabah Pro',emoji:'🌱',desc:'14 hari muhasabah',earned:false},
+  {name:'Ibadah Sempurna',emoji:'🏆',desc:'Semua ibadah lengkap',earned:false},
+];
+ 
+window.onload=()=>{
+  setDate();
+  renderSholatBar();
+  renderDzikirLine();
+  renderDonut();
+  renderTodoCatBars();
+  renderHeatmap();
+  renderAchievements();
+};
+ 
+function setDate(){
+  const n=new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent=days[n.getDay()]+', '+n.getDate()+' '+months[n.getMonth()]+' '+n.getFullYear();
+}
+ 
+function setPeriod(p,btn){
+  document.querySelectorAll('.period-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+ 
+function renderSholatBar(){
+  const el=document.getElementById('sholat-bar');
+  el.innerHTML='';
+  const max=5;
+  SHOLAT_DATA.forEach(d=>{
+    const doneH=Math.round(d.done/max*110);
+    const partH=Math.round(d.partial/max*110);
+    const missH=Math.round(d.missed/max*110);
+    const wrap=document.createElement('div');
+    wrap.className='bar-group';
+    wrap.innerHTML=`
+      <div class="bar-val">${d.done+d.partial}/${max}</div>
+      <div class="bar-stack">
+        ${missH?`<div class="bar-seg" style="height:${missH}px;background:#fde8e8;"></div>`:''}
+        ${partH?`<div class="bar-seg" style="height:${partH}px;background:#fff3cd;"></div>`:''}
+        ${doneH?`<div class="bar-seg" style="height:${doneH}px;background:linear-gradient(to top,#52b788,#74c69d);"></div>`:''}
+      </div>
+      <div class="bar-xlabel">${d.day}</div>`;
+    el.appendChild(wrap);
+  });
+}
+ 
+function renderDzikirLine(){
+  const svg=document.getElementById('dzikir-line');
+  const labelsEl=document.getElementById('dzikir-labels');
+  const max=Math.max(...DZIKIR_DATA);
+  const W=400,H=100;
+  const pts=DZIKIR_DATA.map((v,i)=>({x:i*(W/(DZIKIR_DATA.length-1)),y:H-Math.round(v/max*H)+5}));
+  const path=pts.map((p,i)=>i===0?`M${p.x},${p.y}`:`L${p.x},${p.y}`).join(' ');
+  const area=`${path} L${pts[pts.length-1].x},${H+5} L${pts[0].x},${H+5} Z`;
+  svg.innerHTML=`
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#52b788" stop-opacity=".4"/>
+      <stop offset="100%" stop-color="#52b788" stop-opacity="0"/>
+    </linearGradient></defs>
+    <path d="${area}" fill="url(#lg)"/>
+    <path d="${path}" fill="none" stroke="#52b788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#52b788"/>
+      <text x="${p.x}" y="${p.y-8}" font-size="9" fill="#74c69d" text-anchor="middle">${DZIKIR_DATA[i]}</text>`).join('')}
+  `;
+  labelsEl.innerHTML=DZIKIR_DAYS.map(d=>`<span style="font-size:10px;color:#95d5b2;">${d}</span>`).join('');
+}
+ 
+function renderDonut(){
+  const wrap=document.getElementById('donut-wrap');
+  const legend=document.getElementById('donut-legend');
+  const total=MOOD_DATA.reduce((s,m)=>s+m.val,0);
+  const cx=70,cy=70,r=55,sw=18;
+  let startAngle=-Math.PI/2;
+  let paths='';
+  MOOD_DATA.forEach(m=>{
+    const angle=(m.val/total)*2*Math.PI;
+    const x1=cx+r*Math.cos(startAngle);
+    const y1=cy+r*Math.sin(startAngle);
+    const x2=cx+r*Math.cos(startAngle+angle);
+    const y2=cy+r*Math.sin(startAngle+angle);
+    const large=angle>Math.PI?1:0;
+    paths+=`<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large} 1 ${x2},${y2} Z" fill="${m.color}" opacity=".85"/>`;
+    startAngle+=angle;
+  });
+  wrap.innerHTML=`
+    <svg class="donut-svg" viewBox="0 0 140 140">
+      <circle cx="${cx}" cy="${cy}" r="${r-sw/2}" fill="none" stroke="#f0faf2" stroke-width="${sw}"/>
+      ${paths}
+      <circle cx="${cx}" cy="${cy}" r="${r-sw}" fill="white"/>
+    </svg>
+    <div class="donut-center"><div class="donut-num">${total}</div><div class="donut-label">Total</div></div>`;
+  legend.innerHTML=MOOD_DATA.map(m=>`
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${m.color};"></div>
+      ${m.emoji} ${m.name}
+      <span style="margin-left:auto;font-weight:700;color:#1B4332;">${m.val}%</span>
+    </div>`).join('');
+}
+ 
+function renderTodoCatBars(){
+  const el=document.getElementById('todo-cat-bars');
+  el.innerHTML=TODO_CATS.map(c=>{
+    const pct=Math.round(c.done/c.total*100);
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:12px;color:#52796f;">${c.name}</span>
+        <span style="font-size:12px;font-weight:700;color:#1B4332;">${c.done}/${c.total}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,${c.color},${c.color}cc);"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+ 
+function renderHeatmap(){
+  const el=document.getElementById('heatmap');
+  el.innerHTML='';
+  const levels=[0,1,2,3,4,3,2,1,2,3,4,3,4,3,2,1,2,3,3,4,4,2,1,0,1,2,3,4,3,2,1,2,3,4,4,3,2,1,2,3,4,4,3,2,1,0,1,2,3,4,3,4,3,2,1,2,3,4,4,3,2,1,2,3,4,4,3,2,1,0,1,2,3,4,3,4,3,2,1,2,3,4,4,3];
+  levels.forEach(l=>{
+    const cell=document.createElement('div');
+    cell.className=`heatmap-cell hm-${l}`;
+    cell.title=`Level ${l}`;
+    el.appendChild(cell);
+  });
+}
+ 
+function renderAchievements(){
+  const el=document.getElementById('ach-grid');
+  el.innerHTML=ACHIEVEMENTS.map(a=>`
+    <div class="ach-item${a.earned?' earned':''}">
+      <div class="ach-icon">${a.emoji}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+      ${a.earned
+        ?'<span class="badge badge-green" style="font-size:9px;">Diraih ✓</span>'
+        :'<span style="font-size:9px;color:#c8e6c9;">Terkunci 🔒</span>'}
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
+ 

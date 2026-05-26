@@ -1,0 +1,355 @@
+raw
+Mood · HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Tracker — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-soft:#52b788;
+      --green-light:#74c69d;
+      --green-pale:#95d5b2;
+      --green-bg:#d8f3dc;
+      --green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;
+      --text-mid:#52796f;
+      --white:#fff;
+      --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
+      --sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+ 
+    /* SIDEBAR */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;text-decoration:none;width:100%;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .usertag{font-size:11px;color:#95d5b2;}
+ 
+    /* MAIN */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+    .page-title{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .page-sub{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+    .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;}
+    .notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#52b788;border-radius:50%;border:1.5px solid #fff;}
+ 
+    /* CARDS */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+ 
+    /* GRID */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+ 
+    /* PROGRESS */
+    .progress-bar{height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .5s ease;}
+ 
+    /* BUTTON */
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+    .btn-primary{background:linear-gradient(135deg,#52b788,#40916c);color:#fff;box-shadow:0 2px 8px rgba(82,183,136,0.3);}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(82,183,136,0.4);}
+    .btn-outline{background:#fff;color:#2d6a4f;border:.5px solid #b7e4c7;}
+    .btn-outline:hover{background:#f0faf2;border-color:#74c69d;}
+ 
+    /* MOOD SELECT */
+    .mood-select-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0;}
+    .mood-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:14px;border:1.5px solid #c8e6c9;background:#fff;cursor:pointer;transition:all .2s;}
+    .mood-card:hover{transform:translateY(-2px);border-color:#74c69d;background:#f8fffe;}
+    .mood-card.selected{border-color:#52b788;background:linear-gradient(135deg,#d8f3dc,#f0faf2);transform:translateY(-2px);box-shadow:0 4px 16px rgba(82,183,136,0.2);}
+    .mood-emoji{font-size:32px;transition:transform .2s;}
+    .mood-card:hover .mood-emoji,.mood-card.selected .mood-emoji{transform:scale(1.15);}
+    .mood-name{font-size:12px;font-weight:600;color:#2d6a4f;}
+    .mood-score{font-size:10px;color:#95d5b2;}
+ 
+    /* JOURNAL */
+    .journal-area{background:#f8fffe;border:.5px solid #b7e4c7;border-radius:12px;padding:14px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-dark);width:100%;min-height:100px;resize:vertical;outline:none;line-height:1.6;}
+    .journal-area:focus{border-color:#52b788;box-shadow:0 0 0 3px rgba(82,183,136,0.1);}
+ 
+    /* HISTORY */
+    .mood-history{display:flex;flex-direction:column;gap:10px;}
+    .mood-log{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;background:#fff;border:.5px solid #c8e6c9;transition:all .15s;}
+    .mood-log:hover{background:#f8fffe;border-color:#74c69d;}
+    .mood-log-emoji{font-size:28px;flex-shrink:0;margin-top:2px;}
+    .mood-log-body{flex:1;}
+    .mood-log-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+    .mood-log-name{font-size:13px;font-weight:700;color:#1B4332;}
+    .mood-log-time{font-size:11px;color:#95d5b2;}
+    .mood-log-note{font-size:12px;color:#52796f;line-height:1.5;}
+    .mood-log-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
+    .mood-tag{font-size:10px;padding:2px 8px;border-radius:99px;background:#f0faf2;color:#40916c;font-weight:500;}
+ 
+    /* CHART */
+    .mood-chart{display:flex;align-items:flex-end;gap:6px;height:80px;padding:0 4px;}
+    .mood-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+    .mood-bar{width:100%;border-radius:6px 6px 0 0;transition:height .4s ease;min-height:4px;}
+    .mood-bar-label{font-size:9px;color:#95d5b2;text-align:center;}
+    .mood-bar-emoji{font-size:12px;}
+ 
+    /* TAGS */
+    .tag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+    .tag-pill{padding:6px 12px;border-radius:99px;border:1px solid #b7e4c7;background:#fff;font-size:12px;font-weight:500;color:#40916c;cursor:pointer;transition:all .15s;}
+    .tag-pill:hover{background:#f0faf2;border-color:#52b788;}
+    .tag-pill.selected{background:linear-gradient(135deg,#d8f3dc,#e8f5e9);border-color:#52b788;color:#1B4332;}
+ 
+    /* WEEKLY SUMMARY */
+    .week-stat{text-align:center;padding:14px 10px;}
+    .week-emoji{font-size:28px;margin-bottom:4px;}
+    .week-label{font-size:11px;color:#74c69d;font-weight:600;}
+    .week-val{font-size:18px;font-weight:700;color:#1B4332;margin-top:2px;}
+ 
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+  </style>
+</head>
+<body>
+ 
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item active" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar">A</div>
+      <div><div class="username">Ahmad Fauzi</div><div class="usertag">Mahasiswa</div></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Mood Tracker 💚</div>
+      <div class="page-sub" id="datestr"></div>
+    </div>
+    <div class="notif-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
+  </div>
+ 
+  <div class="grid-2" style="align-items:start;">
+    <!-- INPUT MOOD -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Bagaimana perasaanmu sekarang?</span>
+          <span id="mood-time" style="font-size:11px;color:#95d5b2;"></span>
+        </div>
+        <div class="mood-select-grid" id="mood-grid"></div>
+        <div style="margin-bottom:8px;">
+          <div style="font-size:12px;color:#52796f;font-weight:600;margin-bottom:6px;">Tandai faktor yang berpengaruh:</div>
+          <div class="tag-wrap" id="tag-wrap"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;color:#52796f;font-weight:600;margin-bottom:6px;">Catatan (opsional):</div>
+          <textarea class="journal-area" id="mood-note" placeholder="Ceritakan apa yang kamu rasakan hari ini..."></textarea>
+        </div>
+        <div id="mood-feedback" style="font-size:12px;color:#40916c;text-align:center;min-height:16px;margin-bottom:8px;font-weight:500;"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveMood()">
+          <i class="ti ti-device-floppy"></i> Simpan Mood
+        </button>
+      </div>
+ 
+      <!-- MINGGU INI -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Ringkasan Minggu Ini</span><div class="card-icon"><i class="ti ti-chart-line"></i></div></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);border-radius:12px;overflow:hidden;border:.5px solid #c8e6c9;">
+          <div class="week-stat" style="border-right:.5px solid #c8e6c9;"><div class="week-emoji">😊</div><div class="week-label">Mood Dominan</div><div class="week-val">Tenang</div></div>
+          <div class="week-stat" style="border-right:.5px solid #c8e6c9;"><div class="week-emoji">📊</div><div class="week-label">Rata-rata</div><div class="week-val">7.2/10</div></div>
+          <div class="week-stat" style="border-right:.5px solid #c8e6c9;"><div class="week-emoji">📝</div><div class="week-label">Catatan</div><div class="week-val">12</div></div>
+          <div class="week-stat"><div class="week-emoji">🔥</div><div class="week-label">Streak</div><div class="week-val">7 hari</div></div>
+        </div>
+        <div style="margin-top:16px;">
+          <div style="font-size:11px;color:#74c69d;font-weight:600;margin-bottom:8px;">7 Hari Terakhir</div>
+          <div class="mood-chart" id="mood-chart"></div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- RIWAYAT -->
+    <div class="card" style="height:fit-content;">
+      <div class="card-header">
+        <span class="card-title">Riwayat Mood</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline" style="padding:6px 10px;font-size:11px;" onclick="filterMood('all')">Semua</button>
+          <button class="btn btn-outline" style="padding:6px 10px;font-size:11px;" onclick="filterMood('positive')">Positif</button>
+        </div>
+      </div>
+      <div class="mood-history" id="mood-history"></div>
+    </div>
+  </div>
+</main>
+ 
+<script>
+const MOODS=[
+  {name:'Bahagia',emoji:'😊',score:9,color:'#f6c90e'},
+  {name:'Tenang',emoji:'😌',score:8,color:'#52b788'},
+  {name:'Bersyukur',emoji:'🤲',score:9,color:'#40916c'},
+  {name:'Biasa',emoji:'😐',score:5,color:'#95d5b2'},
+  {name:'Lelah',emoji:'😴',score:4,color:'#74c69d'},
+  {name:'Gelisah',emoji:'😰',score:3,color:'#e8923a'},
+  {name:'Sedih',emoji:'😢',score:2,color:'#5b8dee'},
+  {name:'Stres',emoji:'😤',score:2,color:'#e74c3c'},
+  {name:'Marah',emoji:'😠',score:1,color:'#c0392b'},
+  {name:'Hampa',emoji:'😶',score:3,color:'#aaa'},
+];
+const TAGS=['Kuliah 📚','Keluarga 👨‍👩‍👧','Teman 👥','Ibadah 🕌','Kesehatan 💊','Keuangan 💸','Pekerjaan 💼','Istirahat 🛌','Olahraga 🏃','Makanan 🍴'];
+const MOOD_ADVICE={
+  Bahagia:'Alhamdulillah! Semoga kebahagiaan ini selalu hadir 😊',
+  Tenang:'Hati yang tenang adalah nikmat terbesar dari Allah 🌿',
+  Bersyukur:'Syukur adalah kunci bertambahnya nikmat 🌙',
+  Biasa:'Hari biasa pun adalah berkah, tetap semangat! 💚',
+  Lelah:'Beristirahat adalah hak tubuhmu. Jaga kesehatanmu 🛌',
+  Gelisah:'Baca istighfar dan tawakkallah kepada Allah 🤲',
+  Sedih:'Allah bersamamu. Setelah hujan pasti ada pelangi 💙',
+  Stres:'Ambil napas dalam, baca doa, kamu pasti bisa melewatinya 💪',
+  Marah:'Tarik napas, baca ta\'awudz. Kamu kuat! 🌱',
+  Hampa:'Hubungi orang yang kamu percaya, kamu tidak sendiri 💚',
+};
+ 
+let selectedMood=null;
+let selectedTags=[];
+let moodLogs=[
+  {mood:'Tenang',emoji:'😌',note:'Setelah sholat Subuh, hati terasa damai sekali.',tags:['Ibadah 🕌'],time:'Hari ini, 05:10'},
+  {mood:'Bahagia',emoji:'😊',note:'Dapat nilai bagus untuk ujian kemarin!',tags:['Kuliah 📚','Teman 👥'],time:'Kemarin, 14:30'},
+  {mood:'Gelisah',emoji:'😰',note:'Deadline tugas minggu depan masih banyak.',tags:['Kuliah 📚','Keuangan 💸'],time:'Kemarin, 09:00'},
+  {mood:'Bersyukur',emoji:'🤲',note:'Alhamdulillah sekeluarga sehat.',tags:['Keluarga 👨‍👩‍👧','Ibadah 🕌'],time:'18 Mei, 20:15'},
+  {mood:'Stres',emoji:'😤',note:'Banyak hal menumpuk hari ini.',tags:['Kuliah 📚','Pekerjaan 💼'],time:'17 Mei, 22:00'},
+];
+const weekData=[
+  {day:'Sen',emoji:'😊',val:9},{day:'Sel',emoji:'😰',val:4},{day:'Rab',emoji:'😌',val:8},
+  {day:'Kam',emoji:'😊',val:9},{day:'Jum',emoji:'🤲',val:9},{day:'Sab',emoji:'😴',val:5},{day:'Min',emoji:'😌',val:7},
+];
+ 
+window.onload=()=>{
+  setDate();
+  renderMoodGrid();
+  renderTags();
+  renderHistory();
+  renderChart();
+  document.getElementById('mood-time').textContent=getTimeStr();
+};
+ 
+function setDate(){
+  const n=new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent=days[n.getDay()]+', '+n.getDate()+' '+months[n.getMonth()]+' '+n.getFullYear();
+}
+function getTimeStr(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
+ 
+function renderMoodGrid(){
+  const g=document.getElementById('mood-grid');
+  g.innerHTML='';
+  MOODS.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='mood-card'+(selectedMood===m.name?' selected':'');
+    d.innerHTML=`<div class="mood-emoji">${m.emoji}</div><div class="mood-name">${m.name}</div><div class="mood-score">${m.score}/10</div>`;
+    d.onclick=()=>{selectedMood=m.name;renderMoodGrid();document.getElementById('mood-feedback').textContent=MOOD_ADVICE[m.name]||'';};
+    g.appendChild(d);
+  });
+}
+ 
+function renderTags(){
+  const w=document.getElementById('tag-wrap');
+  w.innerHTML='';
+  TAGS.forEach(t=>{
+    const el=document.createElement('span');
+    el.className='tag-pill'+(selectedTags.includes(t)?' selected':'');
+    el.textContent=t;
+    el.onclick=()=>{
+      if(selectedTags.includes(t)) selectedTags=selectedTags.filter(x=>x!==t);
+      else selectedTags.push(t);
+      renderTags();
+    };
+    w.appendChild(el);
+  });
+}
+ 
+function saveMood(){
+  if(!selectedMood){alert('Pilih mood terlebih dahulu!');return;}
+  const m=MOODS.find(x=>x.name===selectedMood);
+  const note=document.getElementById('mood-note').value;
+  moodLogs.unshift({mood:m.name,emoji:m.emoji,note:note||'—',tags:[...selectedTags],time:'Baru saja, '+getTimeStr()});
+  selectedMood=null; selectedTags=[];
+  document.getElementById('mood-note').value='';
+  document.getElementById('mood-feedback').textContent='✅ Mood berhasil disimpan! Jazakallah khairan 💚';
+  renderMoodGrid(); renderTags(); renderHistory();
+  setTimeout(()=>document.getElementById('mood-feedback').textContent='',3000);
+}
+ 
+function renderHistory(filter='all'){
+  const el=document.getElementById('mood-history');
+  const POSITIVE=['Bahagia','Tenang','Bersyukur'];
+  const logs=filter==='positive'?moodLogs.filter(l=>POSITIVE.includes(l.mood)):moodLogs;
+  el.innerHTML='';
+  logs.forEach(l=>{
+    const d=document.createElement('div');
+    d.className='mood-log';
+    const tagsHtml=l.tags.map(t=>`<span class="mood-tag">${t}</span>`).join('');
+    d.innerHTML=`<div class="mood-log-emoji">${l.emoji}</div>
+      <div class="mood-log-body">
+        <div class="mood-log-top"><span class="mood-log-name">${l.mood}</span><span class="mood-log-time">${l.time}</span></div>
+        <div class="mood-log-note">${l.note}</div>
+        ${tagsHtml?`<div class="mood-log-tags">${tagsHtml}</div>`:''}
+      </div>`;
+    el.appendChild(d);
+  });
+}
+ 
+function filterMood(f){renderHistory(f);}
+ 
+function renderChart(){
+  const el=document.getElementById('mood-chart');
+  el.innerHTML='';
+  const max=10;
+  weekData.forEach(d=>{
+    const wrap=document.createElement('div');
+    wrap.className='mood-bar-wrap';
+    const h=Math.round(d.val/max*72);
+    const colors={9:'#52b788',8:'#74c69d',7:'#95d5b2',6:'#b7e4c7',5:'#c8e6c9',4:'#f0c040',3:'#e8923a',2:'#e74c3c',1:'#c0392b'};
+    const clr=colors[d.val]||'#c8e6c9';
+    wrap.innerHTML=`<div class="mood-bar-emoji">${d.emoji}</div>
+      <div class="mood-bar" style="height:${h}px;background:${clr};"></div>
+      <div class="mood-bar-label">${d.day}</div>`;
+    el.appendChild(wrap);
+  });
+}
+</script>
+</body>
+</html>

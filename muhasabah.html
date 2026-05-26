@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhasabah — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & VARIABLES
+    ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-darkest: #1B4332;
+      --green-dark:    #2d6a4f;
+      --green-mid:     #40916c;
+      --green-soft:    #52b788;
+      --green-light:   #74c69d;
+      --green-pale:    #95d5b2;
+      --green-bg:      #d8f3dc;
+      --green-bglite:  #f0faf2;
+      --text-dark:     #1a3a1a;
+      --text-mid:      #52796f;
+      --white:         #fff;
+      --card-bg:       linear-gradient(135deg, #fff, #f6fbf7);
+      --sidebar-w:     224px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 50%, #e0f2f1 100%);
+      min-height: 100vh;
+      color: var(--text-dark);
+    }
+
+    /* ============================================================
+       SIDEBAR
+    ============================================================ */
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #1B4332 0%, #2d6a4f 60%, #40916c 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+      z-index: 100;
+      box-shadow: 4px 0 32px rgba(27, 67, 50, 0.22);
+    }
+
+    .logo {
+      padding: 0 20px 24px;
+      border-bottom: .5px solid rgba(255, 255, 255, 0.13);
+      margin-bottom: 12px;
+    }
+    .logo-title { font-family: 'Amiri', serif; font-size: 21px; color: #d8f3dc; font-weight: 700; }
+    .logo-sub   { font-size: 10.5px; color: #95d5b2; letter-spacing: .08em; margin-top: 2px; }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-section {
+      font-size: 10px;
+      color: #52b788;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 10px 12px 4px;
+      margin-top: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #b7e4c7;
+      cursor: pointer;
+      transition: all .15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-decoration: none;
+    }
+    .nav-item:hover  { background: rgba(255,255,255,0.1); color: #d8f3dc; }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      color: #d8f3dc;
+      font-weight: 600;
+      border-left: 3px solid #74c69d;
+    }
+    .nav-item i { font-size: 17px; flex-shrink: 0; }
+
+    .user-area {
+      padding: 14px 20px 0;
+      border-top: .5px solid rgba(255, 255, 255, 0.13);
+      margin-top: auto;
+    }
+    .avatar-sm {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #52b788, #74c69d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MAIN LAYOUT
+    ============================================================ */
+    .main {
+      margin-left: var(--sidebar-w);
+      padding: 28px 28px 60px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .greeting { font-size: 22px; font-weight: 700; color: var(--green-darkest); }
+    .datestr  { font-size: 12.5px; color: var(--text-mid); margin-top: 2px; }
+
+    /* ============================================================
+       SHARED COMPONENTS
+    ============================================================ */
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: .5px solid #c8e6c9;
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(27, 67, 50, 0.07);
+    }
+    .card-title  { font-size: 13px; color: var(--text-mid); font-weight: 600; }
+    .card-icon   {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      display: flex; align-items: center; justify-content: center;
+      color: #2d6a4f; font-size: 16px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+
+    .grid-2    { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .grid-3    { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .grid-full { margin-bottom: 18px; }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #40916c, #52b788);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 10px 22px; font-size: 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600;
+      cursor: pointer; transition: all .15s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(64, 145, 108, 0.35); }
+
+    .btn-outline {
+      background: transparent; color: #40916c;
+      border: 1px solid #74c69d; border-radius: 10px;
+      padding: 10px 22px; font-size: 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600;
+      cursor: pointer; transition: all .15s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline:hover { background: #f0faf2; }
+
+    .btn-sm { padding: 6px 14px; font-size: 12px; border-radius: 8px; }
+
+    /* Form */
+    .form-input {
+      border: .5px solid #c8e6c9; border-radius: 10px;
+      padding: 10px 14px; font-size: 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--green-darkest); background: #f9fdf9;
+      outline: none; transition: border-color .15s;
+    }
+    .form-input:focus { border-color: #52b788; background: #fff; }
+
+    /* Progress */
+    .progress-bar  { height: 7px; background: #e8f5e9; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #52b788, #74c69d); border-radius: 99px; transition: width .6s ease; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar       { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #b7e4c7; border-radius: 99px; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .muhasabah-hero {
+      background: linear-gradient(120deg, #1B4332 0%, #2d6a4f 50%, #40916c 100%);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .muhasabah-hero::before {
+      content: '';
+      position: absolute; right: -40px; top: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%; background: rgba(255,255,255,0.04);
+    }
+    .muhasabah-hero::after {
+      content: '';
+      position: absolute; right: 100px; bottom: -60px;
+      width: 140px; height: 140px;
+      border-radius: 50%; background: rgba(255,255,255,0.04);
+    }
+    .hero-left         { position: relative; z-index: 1; }
+    .hero-title        { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .hero-sub          { font-size: 13px; color: #95d5b2; margin-bottom: 14px; }
+    .hero-ayat         { font-family: 'Amiri', serif; font-size: 16px; color: #d8f3dc; line-height: 1.8; margin-bottom: 4px; }
+    .hero-ayat-trans   { font-size: 11px; color: #74c69d; font-style: italic; }
+    .hero-right        { position: relative; z-index: 1; text-align: right; flex-shrink: 0; }
+    .hero-stat         { font-size: 42px; font-weight: 700; color: #d8f3dc; line-height: 1; }
+    .hero-stat-label   { font-size: 12px; color: #95d5b2; margin-top: 4px; }
+
+    /* ============================================================
+       MAIN TABS
+    ============================================================ */
+    .tabs {
+      display: flex;
+      background: #f0faf2;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+      border: .5px solid #c8e6c9;
+    }
+    .tab {
+      flex: 1; padding: 9px;
+      border: none; background: transparent; border-radius: 9px;
+      font-size: 13px; font-weight: 600; color: #74c69d;
+      cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all .2s;
+    }
+    .tab.active { background: #fff; color: var(--green-darkest); box-shadow: 0 1px 6px rgba(27,67,50,0.12); }
+
+    /* ============================================================
+       EDITOR
+    ============================================================ */
+    .editor-area {
+      background: #fff;
+      border-radius: 16px;
+      border: .5px solid #c8e6c9;
+      box-shadow: 0 2px 14px rgba(27,67,50,0.07);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .editor-toolbar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 12px 16px;
+      border-bottom: .5px solid #e8f5e9;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      background: none; border: .5px solid #c8e6c9; border-radius: 7px;
+      padding: 5px 10px; font-size: 12px; color: var(--text-mid);
+      cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all .15s; display: flex; align-items: center; gap: 4px;
+    }
+    .tool-btn:hover      { background: #f0faf2; border-color: #74c69d; color: var(--green-darkest); }
+    .tool-btn.active-tool{ background: #d8f3dc; border-color: #52b788; color: var(--green-darkest); }
+
+    .editor-date-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      background: #f9fdf9;
+      border-bottom: .5px solid #e8f5e9;
+    }
+    .editor-date { font-size: 12px; color: var(--text-mid); font-weight: 600; }
+
+    .mood-mini { display: flex; gap: 6px; }
+    .mood-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #f0faf2; border: .5px solid #c8e6c9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; cursor: pointer; transition: all .15s;
+    }
+    .mood-dot:hover,
+    .mood-dot.selected { background: #d8f3dc; border-color: #52b788; transform: scale(1.1); }
+
+    /* Prompt chips */
+    .prompt-strip {
+      display: flex; gap: 10px;
+      padding: 14px 16px;
+      border-bottom: .5px solid #e8f5e9;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .prompt-strip::-webkit-scrollbar { display: none; }
+    .prompt-chip {
+      flex-shrink: 0; padding: 6px 13px; border-radius: 20px;
+      background: #f0faf2; border: .5px solid #c8e6c9;
+      font-size: 12px; color: var(--text-mid);
+      cursor: pointer; transition: all .15s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .prompt-chip:hover       { background: #d8f3dc; border-color: #52b788; color: var(--green-darkest); }
+    .prompt-chip.active-chip { background: #d8f3dc; border-color: #52b788; color: var(--green-darkest); font-weight: 600; }
+
+    /* Section tabs */
+    .section-tabs {
+      display: flex; gap: 8px;
+      padding: 14px 16px;
+      border-bottom: .5px solid #e8f5e9;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .section-tabs::-webkit-scrollbar { display: none; }
+    .sec-tab {
+      flex-shrink: 0; padding: 5px 12px; border-radius: 8px;
+      background: none; border: .5px solid #c8e6c9;
+      font-size: 12px; color: #74c69d;
+      cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all .15s;
+    }
+    .sec-tab.active-sec { background: var(--green-darkest); color: #d8f3dc; border-color: var(--green-darkest); font-weight: 600; }
+
+    /* Journal textarea */
+    .journal-area      { padding: 16px; }
+    .section-label     { font-size: 11px; font-weight: 700; color: #95d5b2; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .journal-textarea  { width: 100%; border: none; outline: none; resize: none; font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--green-darkest); background: transparent; line-height: 1.8; min-height: 120px; }
+    .journal-textarea::placeholder { color: #c8e6c9; }
+    .char-count        { font-size: 11px; color: #b7e4c7; text-align: right; margin-top: 6px; }
+
+    /* Editor footer */
+    .editor-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      border-top: .5px solid #e8f5e9;
+      background: #f9fdf9;
+    }
+    .save-indicator { font-size: 12px; color: #95d5b2; display: flex; align-items: center; gap: 5px; }
+    .save-dot       { width: 7px; height: 7px; border-radius: 50%; background: #74c69d; }
+    .save-dot.unsaved { background: #fca5a5; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+    /* Tags */
+    .tags-wrap {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 8px 12px; border: .5px solid #c8e6c9;
+      border-radius: 10px; background: #f9fdf9;
+      min-height: 40px; cursor: text;
+    }
+    .tag-pill {
+      display: flex; align-items: center; gap: 4px;
+      background: #d8f3dc; border-radius: 99px;
+      padding: 3px 10px; font-size: 12px;
+      color: #2d6a4f; font-weight: 600;
+    }
+    .tag-pill button { background: none; border: none; cursor: pointer; color: #52b788; font-size: 14px; line-height: 1; padding: 0; }
+    .tag-input-inline {
+      border: none; outline: none; font-size: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: transparent; min-width: 80px; color: var(--green-darkest);
+    }
+
+    /* ============================================================
+       REFLEKSI
+    ============================================================ */
+    .refleksi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .refleksi-item { border: .5px solid #c8e6c9; border-radius: 12px; padding: 13px; background: #f9fdf9; }
+    .refleksi-label {
+      font-size: 11px; font-weight: 700; color: #74c69d;
+      text-transform: uppercase; letter-spacing: .07em;
+      margin-bottom: 6px; display: flex; align-items: center; gap: 5px;
+    }
+    .refleksi-textarea {
+      width: 100%; border: none; outline: none; resize: none;
+      font-size: 12.5px; font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--green-darkest); background: transparent;
+      min-height: 72px; line-height: 1.7;
+    }
+    .refleksi-textarea::placeholder { color: #c8e6c9; }
+
+    /* ============================================================
+       JOURNAL HISTORY CARDS
+    ============================================================ */
+    .journal-card {
+      background: #fff; border-radius: 13px;
+      border: .5px solid #c8e6c9; padding: 15px 17px;
+      margin-bottom: 11px; transition: all .2s; cursor: pointer;
+    }
+    .journal-card:hover { border-color: #74c69d; box-shadow: 0 4px 14px rgba(27,67,50,0.09); transform: translateY(-1px); }
+    .jc-top     { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .jc-date    { font-size: 12px; font-weight: 700; color: var(--green-darkest); }
+    .jc-mood    { font-size: 18px; }
+    .jc-tags    { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 7px; }
+    .jc-tag     { font-size: 10px; padding: 2px 8px; border-radius: 99px; background: #d8f3dc; color: #2d6a4f; font-weight: 600; }
+    .jc-preview { font-size: 12px; color: var(--text-mid); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .jc-meta    { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 11px; color: #95d5b2; }
+
+    /* ============================================================
+       STATISTIK
+    ============================================================ */
+    .stat-mini       { text-align: center; padding: 16px 10px; }
+    .stat-mini-num   { font-size: 28px; font-weight: 700; color: var(--green-darkest); }
+    .stat-mini-label { font-size: 11px; color: #74c69d; margin-top: 3px; }
+
+    .mood-row      { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: .5px solid #f0faf2; }
+    .mood-row:last-child { border-bottom: none; }
+    .mood-day      { font-size: 11px; color: #74c69d; width: 32px; flex-shrink: 0; }
+    .mood-emoji    { font-size: 18px; flex-shrink: 0; width: 24px; text-align: center; }
+    .mood-bar-wrap { flex: 1; }
+    .mood-bar      { height: 8px; background: #e8f5e9; border-radius: 99px; overflow: hidden; }
+    .mood-bar-fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
+    .mood-score    { font-size: 11px; color: var(--text-mid); font-weight: 600; width: 24px; text-align: right; flex-shrink: 0; }
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(27,67,50,0.35);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 28px;
+      width: 90%; max-width: 560px;
+      box-shadow: 0 20px 60px rgba(27,67,50,0.2);
+      transform: translateY(20px); transition: transform .25s;
+    }
+    .modal-overlay.show .modal { transform: translateY(0); }
+    .modal-title  { font-size: 16px; font-weight: 700; color: var(--green-darkest); margin-bottom: 4px; }
+    .modal-sub    { font-size: 12px; color: #74c69d; margin-bottom: 20px; }
+    .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+    /* ============================================================
+       NOTIFY TOAST
+    ============================================================ */
+    .notify {
+      position: fixed; bottom: 24px; right: 24px;
+      background: linear-gradient(135deg, #1B4332, #2d6a4f);
+      color: #d8f3dc; padding: 12px 20px; border-radius: 12px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(27,67,50,0.3);
+      transform: translateY(80px);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+      z-index: 300; display: flex; align-items: center; gap: 8px;
+    }
+    .notify.show { transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-title">☪ Smart Dzikir</div>
+      <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Utama</div>
+      <a class="nav-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+      <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+      <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+
+      <div class="nav-section">Kesehatan Mental</div>
+      <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+      <a class="nav-item active" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+      <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+      <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+
+      <div class="nav-section">Lainnya</div>
+      <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+      <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+      <a class="nav-item" href="profil.html"><i class="ti ti-user"></i> Profil</a>
+    </nav>
+    <div class="user-area">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="avatar-sm">A</div>
+        <div>
+          <div style="font-size:13px; color:#d8f3dc; font-weight:600;">Ahmad Fauzi</div>
+          <div style="font-size:11px; color:#95d5b2;">Mahasiswa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="greeting">Muhasabah & Jurnal Harian 📓</div>
+        <div class="datestr" id="datestr"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline btn-sm" onclick="openModal('modal-history')">
+          <i class="ti ti-history" style="font-size:14px;"></i> Riwayat
+        </button>
+        <button class="btn-primary btn-sm" onclick="saveJurnal()">
+          <i class="ti ti-device-floppy" style="font-size:14px;"></i> Simpan Jurnal
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="muhasabah-hero">
+      <div class="hero-left">
+        <div class="hero-title">Introspeksi Diri Hari Ini</div>
+        <div class="hero-sub">Luangkan waktu untuk merenung dan bersyukur</div>
+        <div class="hero-ayat">حَاسِبُوا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوا</div>
+        <div class="hero-ayat-trans">"Hisablah dirimu sebelum kamu dihisab" — Umar ibn Al-Khattab</div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stat" id="jurnal-count">7</div>
+        <div class="hero-stat-label">📓 Jurnal Tersimpan</div>
+        <div style="margin-top:12px; font-size:11px; color:#74c69d;">
+          Streak: <span style="color:#d8f3dc; font-weight:700;">5 hari</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN TABS -->
+    <div class="tabs">
+      <button class="tab active" id="tab-tulis"     onclick="switchMainTab('tulis')">✍️ Tulis Jurnal</button>
+      <button class="tab"        id="tab-refleksi"  onclick="switchMainTab('refleksi')">🔍 Refleksi Terstruktur</button>
+      <button class="tab"        id="tab-riwayat"   onclick="switchMainTab('riwayat')">📚 Riwayat</button>
+      <button class="tab"        id="tab-statistik" onclick="switchMainTab('statistik')">📊 Statistik</button>
+    </div>
+
+    <!-- ======================== PANEL: TULIS ======================== -->
+    <div id="panel-tulis">
+      <div class="editor-area">
+
+        <!-- Toolbar -->
+        <div class="editor-toolbar">
+          <button class="tool-btn" onclick="insertText('**','**')"><i class="ti ti-bold"></i> Bold</button>
+          <button class="tool-btn" onclick="insertText('_','_')"><i class="ti ti-italic"></i> Italic</button>
+          <button class="tool-btn" onclick="insertText('\n• ','')"><i class="ti ti-list"></i> List</button>
+          <button class="tool-btn" onclick="insertText('\n> ','')"><i class="ti ti-quote"></i> Quote</button>
+          <div style="flex:1;"></div>
+          <button class="tool-btn" onclick="togglePrompt()" id="prompt-btn">
+            <i class="ti ti-bulb"></i> Panduan Menulis
+          </button>
+          <button class="tool-btn" onclick="clearEditor()"><i class="ti ti-trash"></i> Bersihkan</button>
+        </div>
+
+        <!-- Date + Mood -->
+        <div class="editor-date-bar">
+          <div class="editor-date">
+            <i class="ti ti-calendar" style="font-size:13px; margin-right:4px; color:#95d5b2;"></i>
+            <span id="editor-date-text"></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11px; color:#95d5b2;">Perasaan:</span>
+            <div class="mood-mini">
+              <div class="mood-dot"            onclick="selectMood(this,'😢')" title="Sedih">😢</div>
+              <div class="mood-dot"            onclick="selectMood(this,'😔')" title="Murung">😔</div>
+              <div class="mood-dot"            onclick="selectMood(this,'😐')" title="Biasa">😐</div>
+              <div class="mood-dot"            onclick="selectMood(this,'🙂')" title="Cukup">🙂</div>
+              <div class="mood-dot selected"   onclick="selectMood(this,'😊')" title="Baik">😊</div>
+              <div class="mood-dot"            onclick="selectMood(this,'😄')" title="Sangat Baik">😄</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Chips (hidden by default) -->
+        <div class="prompt-strip" id="prompt-strip" style="display:none;">
+          <div class="prompt-chip active-chip" onclick="usePrompt(this,'Hari ini aku bersyukur karena...')">🌿 Syukur</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Hari ini aku merasa bersalah karena...')">💭 Penyesalan</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Yang ingin aku perbaiki esok hari adalah...')">🔧 Perbaikan</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Hal baik yang aku lakukan hari ini adalah...')">⭐ Kebaikan</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Doa yang ingin aku panjatkan...')">🤲 Doa</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Pelajaran yang aku dapat hari ini...')">📖 Pelajaran</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Tantangan yang aku hadapi...')">💪 Tantangan</div>
+          <div class="prompt-chip" onclick="usePrompt(this,'Ibadah yang aku lakukan hari ini...')">🕌 Ibadah</div>
+        </div>
+
+        <!-- Section Tabs -->
+        <div class="section-tabs">
+          <button class="sec-tab active-sec" onclick="switchSection(this,'sec-umum')">📝 Umum</button>
+          <button class="sec-tab" onclick="switchSection(this,'sec-syukur')">🌿 Syukur</button>
+          <button class="sec-tab" onclick="switchSection(this,'sec-istighfar')">🤲 Istighfar</button>
+          <button class="sec-tab" onclick="switchSection(this,'sec-doa')">✨ Doa & Harapan</button>
+          <button class="sec-tab" onclick="switchSection(this,'sec-rencana')">🎯 Rencana Besok</button>
+        </div>
+
+        <!-- Journal Sections -->
+        <div class="journal-area">
+          <div id="sec-umum" class="sec-panel">
+            <div class="section-label"><i class="ti ti-pencil" style="font-size:13px;"></i> Catatan Harian</div>
+            <textarea class="journal-textarea" id="ta-umum" oninput="markUnsaved()" rows="6"
+              placeholder="Tulis apa saja yang ada di pikiranmu hari ini. Ceritakan perasaan, pengalaman, atau hal yang ingin kamu ingat..."></textarea>
+            <div class="char-count"><span id="char-umum">0</span> karakter</div>
+          </div>
+
+          <div id="sec-syukur" class="sec-panel" style="display:none;">
+            <div class="section-label"><i class="ti ti-heart" style="font-size:13px;"></i> Rasa Syukur Hari Ini</div>
+            <textarea class="journal-textarea" id="ta-syukur" oninput="markUnsaved()" rows="6"
+              placeholder="Aku bersyukur kepada Allah atas...&#10;&#10;1. ...&#10;2. ...&#10;3. ..."></textarea>
+            <div class="char-count"><span id="char-syukur">0</span> karakter</div>
+          </div>
+
+          <div id="sec-istighfar" class="sec-panel" style="display:none;">
+            <div class="section-label"><i class="ti ti-refresh" style="font-size:13px;"></i> Permohonan Ampun & Penyesalan</div>
+            <textarea class="journal-textarea" id="ta-istighfar" oninput="markUnsaved()" rows="6"
+              placeholder="Ya Allah, ampuni aku atas...&#10;&#10;Hari ini aku merasa menyesal karena...&#10;Aku berjanji akan memperbaiki..."></textarea>
+            <div class="char-count"><span id="char-istighfar">0</span> karakter</div>
+          </div>
+
+          <div id="sec-doa" class="sec-panel" style="display:none;">
+            <div class="section-label"><i class="ti ti-stars" style="font-size:13px;"></i> Doa & Harapan</div>
+            <textarea class="journal-textarea" id="ta-doa" oninput="markUnsaved()" rows="6"
+              placeholder="Ya Allah, aku berharap...&#10;&#10;Doaku untuk diri sendiri...&#10;Doaku untuk keluarga dan orang-orang tersayang...&#10;Doaku untuk umat Islam..."></textarea>
+            <div class="char-count"><span id="char-doa">0</span> karakter</div>
+          </div>
+
+          <div id="sec-rencana" class="sec-panel" style="display:none;">
+            <div class="section-label"><i class="ti ti-target" style="font-size:13px;"></i> Rencana & Niat Esok Hari</div>
+            <textarea class="journal-textarea" id="ta-rencana" oninput="markUnsaved()" rows="6"
+              placeholder="Besok aku berniat untuk...&#10;&#10;Target ibadah esok:&#10;• Sholat 5 waktu tepat waktu&#10;• Dzikir pagi dan petang&#10;• ...&#10;&#10;Hal yang ingin aku perbaiki..."></textarea>
+            <div class="char-count"><span id="char-rencana">0</span> karakter</div>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div style="padding:0 16px 12px;">
+          <div style="font-size:11px; font-weight:700; color:#95d5b2; text-transform:uppercase; letter-spacing:.1em; margin-bottom:7px;">
+            <i class="ti ti-tag" style="font-size:12px;"></i> Label
+          </div>
+          <div class="tags-wrap" onclick="document.getElementById('tag-input').focus()">
+            <div class="tag-pill">😊 Bersyukur <button onclick="removeTag(this)">×</button></div>
+            <div class="tag-pill">🕌 Ibadah <button onclick="removeTag(this)">×</button></div>
+            <input class="tag-input-inline" id="tag-input" placeholder="Tambah label..." onkeydown="addTag(event)">
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="editor-footer">
+          <div class="save-indicator">
+            <div class="save-dot" id="save-dot"></div>
+            <span id="save-status">Tersimpan otomatis</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-outline btn-sm" onclick="previewJurnal()">
+              <i class="ti ti-eye" style="font-size:13px;"></i> Preview
+            </button>
+            <button class="btn-primary btn-sm" onclick="saveJurnal()">
+              <i class="ti ti-device-floppy" style="font-size:13px;"></i> Simpan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="card grid-full" style="margin-bottom:0;">
+        <div class="card-header">
+          <span class="card-title">💡 Tips Muhasabah</span>
+          <div class="card-icon"><i class="ti ti-bulb"></i></div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+          <div style="background:#f0faf2; border-radius:10px; padding:13px; border:.5px solid #c8e6c9;">
+            <div style="font-size:18px; margin-bottom:6px;">🌙</div>
+            <div style="font-size:12px; font-weight:700; color:#1B4332; margin-bottom:4px;">Lakukan Setiap Malam</div>
+            <div style="font-size:11px; color:#52796f; line-height:1.6;">Jadikan muhasabah sebagai rutinitas sebelum tidur, idealnya setelah sholat Isya</div>
+          </div>
+          <div style="background:#f0faf2; border-radius:10px; padding:13px; border:.5px solid #c8e6c9;">
+            <div style="font-size:18px; margin-bottom:6px;">🤲</div>
+            <div style="font-size:12px; font-weight:700; color:#1B4332; margin-bottom:4px;">Jujur Pada Diri Sendiri</div>
+            <div style="font-size:11px; color:#52796f; line-height:1.6;">Tulis dengan tulus tanpa menghakimi diri berlebihan. Kesalahan adalah bagian dari perjalanan</div>
+          </div>
+          <div style="background:#f0faf2; border-radius:10px; padding:13px; border:.5px solid #c8e6c9;">
+            <div style="font-size:18px; margin-bottom:6px;">📈</div>
+            <div style="font-size:12px; font-weight:700; color:#1B4332; margin-bottom:4px;">Fokus pada Perbaikan</div>
+            <div style="font-size:11px; color:#52796f; line-height:1.6;">Setiap hari targetkan satu hal kecil yang bisa diperbaiki. Istiqomah lebih baik dari amalan besar yang terputus</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== PANEL: REFLEKSI ======================== -->
+    <div id="panel-refleksi" style="display:none;">
+      <div class="card grid-full">
+        <div class="card-header">
+          <span class="card-title">🔍 Refleksi Terstruktur Harian</span>
+          <div class="card-icon"><i class="ti ti-list-check"></i></div>
+        </div>
+        <div style="font-size:12px; color:#74c69d; margin-bottom:16px;">
+          Jawab pertanyaan berikut untuk muhasabah yang lebih terarah dan mendalam
+        </div>
+
+        <div class="refleksi-grid">
+          <div class="refleksi-item">
+            <div class="refleksi-label">🌟 Pencapaian Terbaik</div>
+            <textarea class="refleksi-textarea" placeholder="Hal terbaik yang aku lakukan hari ini..."></textarea>
+          </div>
+          <div class="refleksi-item">
+            <div class="refleksi-label">😔 Hal yang Disesali</div>
+            <textarea class="refleksi-textarea" placeholder="Yang ingin aku ubah dari hari ini..."></textarea>
+          </div>
+          <div class="refleksi-item">
+            <div class="refleksi-label">🕌 Kualitas Ibadah</div>
+            <textarea class="refleksi-textarea" placeholder="Bagaimana ibadahku hari ini? Apa yang kurang khusyu?..."></textarea>
+          </div>
+          <div class="refleksi-item">
+            <div class="refleksi-label">💝 Kebaikan pada Orang Lain</div>
+            <textarea class="refleksi-textarea" placeholder="Apa yang aku lakukan untuk orang lain hari ini..."></textarea>
+          </div>
+          <div class="refleksi-item">
+            <div class="refleksi-label">📖 Ilmu yang Dipelajari</div>
+            <textarea class="refleksi-textarea" placeholder="Apa yang aku pelajari hari ini dari Al-Quran, hadits, atau kehidupan..."></textarea>
+          </div>
+          <div class="refleksi-item">
+            <div class="refleksi-label">🎯 Niat untuk Besok</div>
+            <textarea class="refleksi-textarea" placeholder="Apa yang ingin aku lakukan lebih baik esok hari..."></textarea>
+          </div>
+        </div>
+
+        <!-- Skala Evaluasi -->
+        <div style="margin-top:4px;">
+          <div style="font-size:13px; font-weight:700; color:#1B4332; margin-bottom:12px;">⭐ Evaluasi Diri (1–10)</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+            <div>
+              <div style="font-size:12px; color:#52796f; margin-bottom:6px; font-weight:600;">🕌 Kualitas Ibadah</div>
+              <input type="range" min="1" max="10" value="7" id="sl-ibadah"
+                     oninput="updateSlider('ibadah',this.value)" style="width:100%; accent-color:#52b788;">
+              <div style="text-align:right; font-size:12px; color:#52b788; font-weight:700; margin-top:2px;">
+                <span id="val-ibadah">7</span>/10
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px; color:#52796f; margin-bottom:6px; font-weight:600;">😊 Kesehatan Mental</div>
+              <input type="range" min="1" max="10" value="6" id="sl-mental"
+                     oninput="updateSlider('mental',this.value)" style="width:100%; accent-color:#52b788;">
+              <div style="text-align:right; font-size:12px; color:#52b788; font-weight:700; margin-top:2px;">
+                <span id="val-mental">6</span>/10
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px; color:#52796f; margin-bottom:6px; font-weight:600;">💪 Produktivitas</div>
+              <input type="range" min="1" max="10" value="8" id="sl-produktif"
+                     oninput="updateSlider('produktif',this.value)" style="width:100%; accent-color:#52b788;">
+              <div style="text-align:right; font-size:12px; color:#52b788; font-weight:700; margin-top:2px;">
+                <span id="val-produktif">8</span>/10
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:18px; gap:8px;">
+          <button class="btn-outline btn-sm">Reset</button>
+          <button class="btn-primary btn-sm" onclick="saveJurnal()">
+            <i class="ti ti-device-floppy" style="font-size:13px;"></i> Simpan Refleksi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== PANEL: RIWAYAT ======================== -->
+    <div id="panel-riwayat" style="display:none;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+        <input class="form-input" type="search" placeholder="🔍 Cari jurnal..." style="max-width:280px; padding:8px 14px;">
+        <select class="form-input" style="max-width:150px; padding:8px 14px;">
+          <option>Semua Bulan</option>
+          <option>Mei 2026</option>
+          <option>April 2026</option>
+          <option>Maret 2026</option>
+        </select>
+        <select class="form-input" style="max-width:140px; padding:8px 14px;">
+          <option>Semua Mood</option>
+          <option>😄 Sangat Baik</option>
+          <option>😊 Baik</option>
+          <option>😐 Biasa</option>
+          <option>😔 Murung</option>
+          <option>😢 Sedih</option>
+        </select>
+      </div>
+
+      <div id="riwayat-list">
+        <div class="journal-card" onclick="openJurnalDetail()">
+          <div class="jc-top"><div class="jc-date">📅 Senin, 26 Mei 2026</div><div class="jc-mood">😊</div></div>
+          <div class="jc-tags"><span class="jc-tag">🌿 Bersyukur</span><span class="jc-tag">🕌 Ibadah</span><span class="jc-tag">📖 Belajar</span></div>
+          <div class="jc-preview">Alhamdulillah hari ini berjalan dengan lancar. Aku bersyukur bisa menyelesaikan tugas kuliah tepat waktu dan sempat sholat berjamaah di masjid kampus. Ada momen yang membuat aku tersadar betapa besar nikmat Allah...</div>
+          <div class="jc-meta"><i class="ti ti-clock" style="font-size:11px;"></i> 21:34 · <i class="ti ti-text-size" style="font-size:11px;"></i> 312 kata · <i class="ti ti-star" style="font-size:11px;"></i> 7.3/10</div>
+        </div>
+
+        <div class="journal-card">
+          <div class="jc-top"><div class="jc-date">📅 Ahad, 25 Mei 2026</div><div class="jc-mood">🙂</div></div>
+          <div class="jc-tags"><span class="jc-tag">💪 Tantangan</span><span class="jc-tag">🤲 Doa</span></div>
+          <div class="jc-preview">Hari ini cukup berat karena ujian tengah semester. Tapi alhamdulillah aku bisa menyelesaikannya dengan tenang setelah berwudhu dan berdoa sebelum masuk ruangan. Rasanya berbeda ketika menghadapi tekanan dengan berserah kepada Allah...</div>
+          <div class="jc-meta"><i class="ti ti-clock" style="font-size:11px;"></i> 22:10 · <i class="ti ti-text-size" style="font-size:11px;"></i> 248 kata · <i class="ti ti-star" style="font-size:11px;"></i> 6.5/10</div>
+        </div>
+
+        <div class="journal-card">
+          <div class="jc-top"><div class="jc-date">📅 Sabtu, 24 Mei 2026</div><div class="jc-mood">😄</div></div>
+          <div class="jc-tags"><span class="jc-tag">🌿 Bersyukur</span><span class="jc-tag">💝 Keluarga</span><span class="jc-tag">⭐ Pencapaian</span></div>
+          <div class="jc-preview">Masya Allah, hari yang penuh berkah. Bisa pulang ke rumah dan menghabiskan waktu bersama keluarga. Ibu masak masakan kesukaan, adik-adik sehat semua. Aku sadar betapa sering aku lupa mensyukuri nikmat keluarga...</div>
+          <div class="jc-meta"><i class="ti ti-clock" style="font-size:11px;"></i> 20:55 · <i class="ti ti-text-size" style="font-size:11px;"></i> 421 kata · <i class="ti ti-star" style="font-size:11px;"></i> 9.0/10</div>
+        </div>
+
+        <div class="journal-card">
+          <div class="jc-top"><div class="jc-date">📅 Jumat, 23 Mei 2026</div><div class="jc-mood">😔</div></div>
+          <div class="jc-tags"><span class="jc-tag">💭 Penyesalan</span><span class="jc-tag">🔧 Perbaikan</span></div>
+          <div class="jc-preview">Hari ini aku tidak terlalu produktif. Terlalu banyak scrolling media sosial sampai lupa dzikir petang. Sholat Ashar terlambat. Aku perlu memperbaiki kebiasaan ini. Mungkin perlu matikan notifikasi dan pasang alarm dzikir...</div>
+          <div class="jc-meta"><i class="ti ti-clock" style="font-size:11px;"></i> 23:01 · <i class="ti ti-text-size" style="font-size:11px;"></i> 186 kata · <i class="ti ti-star" style="font-size:11px;"></i> 4.5/10</div>
+        </div>
+
+        <div class="journal-card">
+          <div class="jc-top"><div class="jc-date">📅 Kamis, 22 Mei 2026</div><div class="jc-mood">😊</div></div>
+          <div class="jc-tags"><span class="jc-tag">🕌 Ibadah</span><span class="jc-tag">📖 Pelajaran</span></div>
+          <div class="jc-preview">Alhamdulillah bisa menghadiri kajian malam bersama teman-teman. Mendapat banyak ilmu tentang ikhlas dalam beramal. Teringat bahwa niat adalah fondasi dari semua amal. Aku perlu sering mengintrospeksi niatku...</div>
+          <div class="jc-meta"><i class="ti ti-clock" style="font-size:11px;"></i> 22:18 · <i class="ti ti-text-size" style="font-size:11px;"></i> 275 kata · <i class="ti ti-star" style="font-size:11px;"></i> 8.0/10</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== PANEL: STATISTIK ======================== -->
+    <div id="panel-statistik" style="display:none;">
+      <div class="grid-3">
+        <div class="card">
+          <div style="display:grid; grid-template-columns:1fr 1fr; border-radius:10px; overflow:hidden; border:.5px solid #e8f5e9;">
+            <div class="stat-mini" style="border-right:.5px solid #e8f5e9;">
+              <div class="stat-mini-num">7</div>
+              <div class="stat-mini-label">📓 Total Jurnal</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-num">5</div>
+              <div class="stat-mini-label">🔥 Streak Hari</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#52796f; margin-bottom:6px;">
+              <span>Target Bulanan (30 jurnal)</span>
+              <span style="color:#52b788; font-weight:600;">23%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:23%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <span class="card-title">Rata-rata Skor Harian</span>
+            <div class="card-icon"><i class="ti ti-chart-line"></i></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:42px; font-weight:700; color:#1B4332; line-height:1;">7.2</div>
+            <div style="font-size:11px; color:#74c69d; margin-top:4px;">dari 10 — Baik 😊</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <span class="card-title">Mood Terbanyak</span>
+            <div class="card-icon"><i class="ti ti-mood-smile"></i></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:42px; line-height:1;">😊</div>
+            <div style="font-size:11px; color:#74c69d; margin-top:6px;">Baik · 4 dari 7 hari</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mood Chart -->
+      <div class="card grid-full">
+        <div class="card-header">
+          <span class="card-title">Grafik Mood & Skor 7 Hari Terakhir</span>
+          <div class="card-icon"><i class="ti ti-chart-area"></i></div>
+        </div>
+        <div id="mood-rows"></div>
+      </div>
+
+      <!-- Top Labels -->
+      <div class="card grid-full">
+        <div class="card-header">
+          <span class="card-title">Label Terbanyak Digunakan</span>
+          <div class="card-icon"><i class="ti ti-tags"></i></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#52796f; margin-bottom:5px;"><span>🌿 Bersyukur</span><span style="font-weight:700; color:#1B4332;">5x</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:71%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#52796f; margin-bottom:5px;"><span>🕌 Ibadah</span><span style="font-weight:700; color:#1B4332;">4x</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:57%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#52796f; margin-bottom:5px;"><span>📖 Pelajaran</span><span style="font-weight:700; color:#1B4332;">3x</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:43%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#52796f; margin-bottom:5px;"><span>💪 Tantangan</span><span style="font-weight:700; color:#1B4332;">2x</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:29%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#52796f; margin-bottom:5px;"><span>🤲 Doa</span><span style="font-weight:700; color:#1B4332;">2x</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:29%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       MODAL: PREVIEW
+  ============================================================ -->
+  <div class="modal-overlay" id="modal-preview">
+    <div class="modal">
+      <div class="modal-title">📓 Preview Jurnal Hari Ini</div>
+      <div class="modal-sub" id="preview-date-label"></div>
+      <div id="preview-content"
+           style="font-size:13px; color:#1B4332; line-height:1.8; max-height:320px; overflow-y:auto; background:#f9fdf9; border-radius:10px; padding:14px; border:.5px solid #c8e6c9; white-space:pre-wrap;"></div>
+      <div class="modal-footer">
+        <button class="btn-outline btn-sm" onclick="closeModal('modal-preview')">Tutup</button>
+        <button class="btn-primary btn-sm" onclick="saveJurnal(); closeModal('modal-preview')">
+          <i class="ti ti-device-floppy" style="font-size:13px;"></i> Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: DETAIL JURNAL
+  ============================================================ -->
+  <div class="modal-overlay" id="modal-detail">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-title">📅 Senin, 26 Mei 2026</div>
+      <div class="modal-sub">Mood: 😊 Baik · Skor: 7.3/10</div>
+      <div style="display:flex; gap:5px; margin-bottom:12px; flex-wrap:wrap;">
+        <span class="jc-tag">🌿 Bersyukur</span>
+        <span class="jc-tag">🕌 Ibadah</span>
+        <span class="jc-tag">📖 Belajar</span>
+      </div>
+      <div style="font-size:13px; color:#1B4332; line-height:1.8; max-height:320px; overflow-y:auto; background:#f9fdf9; border-radius:10px; padding:14px; border:.5px solid #c8e6c9;">
+        Alhamdulillah hari ini berjalan dengan lancar. Aku bersyukur bisa menyelesaikan tugas kuliah tepat waktu dan sempat sholat berjamaah di masjid kampus.<br><br>
+        Ada momen yang membuat aku tersadar betapa besar nikmat Allah — ketika teman-teman mengeluh tentang tekanan akademik, aku justru merasa tenang karena ingat untuk selalu berserah.<br><br>
+        <strong>Yang aku syukuri:</strong><br>
+        1. Kesehatan yang diberikan Allah<br>
+        2. Sempat sholat Dhuha sebelum kelas<br>
+        3. Tugas selesai sebelum deadline<br><br>
+        <strong>Yang ingin aku perbaiki:</strong><br>
+        Masih sering terburu-buru saat sholat Ashar. Besok aku ingin datang lebih awal ke masjid.
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline btn-sm" style="color:#ef4444; border-color:#fca5a5;" onclick="closeModal('modal-detail')">
+          <i class="ti ti-trash" style="font-size:13px;"></i> Hapus
+        </button>
+        <button class="btn-outline btn-sm" onclick="closeModal('modal-detail')">Tutup</button>
+        <button class="btn-primary btn-sm"><i class="ti ti-edit" style="font-size:13px;"></i> Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NOTIFY TOAST
+  ============================================================ -->
+  <div class="notify" id="notify">
+    <i class="ti ti-circle-check" style="font-size:18px; color:#74c69d;"></i>
+    <span id="notify-text">Jurnal berhasil disimpan!</span>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- INIT ---- */
+    window.onload = () => {
+      const now    = new Date();
+      const days   = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+      const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const dateStr = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+
+      document.getElementById('datestr').textContent         = dateStr;
+      document.getElementById('editor-date-text').textContent = dateStr;
+      document.getElementById('preview-date-label').textContent =
+        dateStr + ' · ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      buildMoodChart();
+      setupCharCounters();
+      autoSaveInterval();
+    };
+
+    /* ---- CHAR COUNTERS ---- */
+    function setupCharCounters() {
+      ['umum','syukur','istighfar','doa','rencana'].forEach(id => {
+        const ta      = document.getElementById('ta-' + id);
+        const counter = document.getElementById('char-' + id);
+        if (ta && counter) ta.addEventListener('input', () => { counter.textContent = ta.value.length; });
+      });
+    }
+
+    /* ---- TABS ---- */
+    function switchMainTab(t) {
+      ['tulis','refleksi','riwayat','statistik'].forEach(id => {
+        document.getElementById('panel-' + id).style.display = id === t ? 'block' : 'none';
+        document.getElementById('tab-' + id).classList.toggle('active', id === t);
+      });
+    }
+
+    function switchSection(btn, id) {
+      document.querySelectorAll('.sec-tab').forEach(b => b.classList.remove('active-sec'));
+      document.querySelectorAll('.sec-panel').forEach(p => p.style.display = 'none');
+      btn.classList.add('active-sec');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    /* ---- MOOD ---- */
+    let selectedMood = '😊';
+    function selectMood(el, emoji) {
+      document.querySelectorAll('.mood-dot').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedMood = emoji;
+      markUnsaved();
+    }
+
+    /* ---- PROMPT ---- */
+    function togglePrompt() {
+      const strip   = document.getElementById('prompt-strip');
+      const btn     = document.getElementById('prompt-btn');
+      const showing = strip.style.display !== 'none';
+      strip.style.display = showing ? 'none' : 'flex';
+      btn.classList.toggle('active-tool', !showing);
+    }
+
+    function usePrompt(el, text) {
+      document.querySelectorAll('.prompt-chip').forEach(c => c.classList.remove('active-chip'));
+      el.classList.add('active-chip');
+      const ta = document.getElementById('ta-umum');
+      if (ta.value && !ta.value.endsWith('\n')) ta.value += '\n\n';
+      ta.value += text + ' ';
+      ta.focus();
+      markUnsaved();
+    }
+
+    /* ---- INSERT TEXT ---- */
+    function insertText(before, after) {
+      const ta    = document.querySelector('.sec-panel:not([style*="none"]) .journal-textarea') || document.getElementById('ta-umum');
+      const start = ta.selectionStart;
+      const end   = ta.selectionEnd;
+      const sel   = ta.value.substring(start, end);
+      ta.value    = ta.value.substring(0, start) + before + sel + after + ta.value.substring(end);
+      ta.selectionStart = start + before.length;
+      ta.selectionEnd   = start + before.length + (sel.length || 0);
+      ta.focus();
+      markUnsaved();
+    }
+
+    function clearEditor() {
+      if (confirm('Hapus semua isi editor?')) {
+        ['umum','syukur','istighfar','doa','rencana'].forEach(id => {
+          const ta = document.getElementById('ta-' + id);
+          if (ta) ta.value = '';
+        });
+        markUnsaved();
+      }
+    }
+
+    /* ---- SAVE / AUTOSAVE ---- */
+    let saveTimeout;
+
+    function markUnsaved() {
+      const dot    = document.getElementById('save-dot');
+      const status = document.getElementById('save-status');
+      dot.classList.add('unsaved');
+      status.textContent = 'Belum disimpan';
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(autoSave, 3000);
+    }
+
+    function autoSave() {
+      document.getElementById('save-dot').classList.remove('unsaved');
+      document.getElementById('save-status').textContent = 'Tersimpan otomatis';
+    }
+
+    function autoSaveInterval() { setInterval(autoSave, 30000); }
+
+    function saveJurnal() {
+      autoSave();
+      showNotify('📓 Jurnal berhasil disimpan! Jazakallah khair 🌿');
+    }
+
+    /* ---- PREVIEW ---- */
+    function previewJurnal() {
+      const labels = ['Catatan Harian','Rasa Syukur','Istighfar','Doa & Harapan','Rencana Besok'];
+      const ids    = ['umum','syukur','istighfar','doa','rencana'];
+      const content = [];
+      ids.forEach((id, i) => {
+        const val = document.getElementById('ta-' + id).value.trim();
+        if (val) content.push('— ' + labels[i] + ' —\n' + val);
+      });
+      document.getElementById('preview-content').textContent = content.join('\n\n') || '(Belum ada isi jurnal)';
+      openModal('modal-preview');
+    }
+
+    /* ---- SLIDERS ---- */
+    function updateSlider(key, val) {
+      document.getElementById('val-' + key).textContent = val;
+    }
+
+    /* ---- TAGS ---- */
+    function removeTag(btn) { btn.closest('.tag-pill').remove(); }
+    function addTag(e) {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        const val = e.target.value.replace(',', '').trim();
+        if (!val) return;
+        const pill       = document.createElement('div');
+        pill.className   = 'tag-pill';
+        pill.innerHTML   = val + ' <button onclick="removeTag(this)">×</button>';
+        e.target.parentNode.insertBefore(pill, e.target);
+        e.target.value = '';
+      }
+    }
+
+    /* ---- MODAL ---- */
+    function openModal(id)  { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    function openJurnalDetail() { openModal('modal-detail'); }
+
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); });
+    });
+
+    /* ---- NOTIFY TOAST ---- */
+    function showNotify(msg) {
+      const n = document.getElementById('notify');
+      document.getElementById('notify-text').textContent = msg;
+      n.classList.add('show');
+      setTimeout(() => n.classList.remove('show'), 3000);
+    }
+
+    /* ---- MOOD CHART ---- */
+    function buildMoodChart() {
+      const data = [
+        { day: 'Sen', emoji: '😊', score: 7.3, color: '#52b788' },
+        { day: 'Aha', emoji: '🙂', score: 6.5, color: '#74c69d' },
+        { day: 'Sab', emoji: '😄', score: 9.0, color: '#40916c' },
+        { day: 'Jum', emoji: '😔', score: 4.5, color: '#95d5b2' },
+        { day: 'Kam', emoji: '😊', score: 8.0, color: '#52b788' },
+        { day: 'Rab', emoji: '😐', score: 5.5, color: '#b7e4c7' },
+        { day: 'Sel', emoji: '😊', score: 7.8, color: '#52b788' },
+      ];
+      document.getElementById('mood-rows').innerHTML = data.map(d => `
+        <div class="mood-row">
+          <div class="mood-day">${d.day}</div>
+          <div class="mood-emoji">${d.emoji}</div>
+          <div class="mood-bar-wrap">
+            <div class="mood-bar">
+              <div class="mood-bar-fill" style="width:${d.score * 10}%; background:${d.color};"></div>
+            </div>
+          </div>
+          <div class="mood-score">${d.score}</div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

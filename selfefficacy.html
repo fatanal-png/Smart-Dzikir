@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self Efficacy — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-soft:#52b788;
+      --green-light:#74c69d;
+      --green-pale:#95d5b2;
+      --green-bg:#d8f3dc;
+      --green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;
+      --text-mid:#52796f;
+      --white:#fff;
+      --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
+      --sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+
+    /* SIDEBAR */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:none;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .usertag{font-size:11px;color:#95d5b2;}
+
+    /* MAIN */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+    .greeting{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .datestr{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+
+    /* CARD */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+
+    /* SCREENING */
+    .screening-intro{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-radius:14px;padding:18px 20px;margin-bottom:18px;border:.5px solid #b7e4c7;}
+    .screening-q{margin-bottom:20px;}
+    .screening-q-text{font-size:13.5px;font-weight:600;color:#1B4332;margin-bottom:10px;line-height:1.5;}
+    .screening-q-num{font-size:11px;color:#74c69d;margin-bottom:4px;}
+    .scale-wrap{display:flex;gap:6px;flex-wrap:wrap;}
+    .scale-btn{flex:1;min-width:120px;padding:10px 8px;border-radius:8px;border:.5px solid #c8e6c9;background:#fff;font-size:11px;font-weight:600;color:#52796f;cursor:pointer;text-align:center;transition:all .15s;line-height:1.4;}
+    .scale-btn:hover{background:#f0faf2;border-color:#74c69d;}
+    .scale-btn.selected{background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border-color:#40916c;}
+
+    .btn-primary{background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border:none;border-radius:10px;padding:9px 20px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(64,145,108,0.35);}
+    .btn-outline{background:transparent;color:#40916c;border:1px solid #74c69d;border-radius:10px;padding:9px 20px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-outline:hover{background:#f0faf2;}
+
+    /* DIMENSI */
+    .dim-wrap{display:flex;flex-direction:column;gap:12px;margin:16px 0;}
+    .dim-item{background:#f9fdf9;border-radius:10px;padding:12px 14px;border:.5px solid #c8e6c9;}
+    .dim-label{font-size:12px;font-weight:600;color:#1B4332;margin-bottom:6px;display:flex;justify-content:space-between;}
+    .dim-score{color:#52b788;}
+    .dim-bar{height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
+    .dim-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .6s;}
+
+    /* RIWAYAT */
+    .history-item{padding:14px 0;border-bottom:.5px solid #e8f5e9;}
+    .history-item:last-child{border-bottom:none;}
+    .history-date{font-size:11px;color:#74c69d;margin-bottom:6px;}
+    .history-badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:4px;}
+    .badge-low{background:#fce4ec;color:#b71c1c;}
+    .badge-mid{background:#fff9c4;color:#856404;}
+    .badge-high{background:#d8f3dc;color:#2d6a4f;}
+
+    /* STEPPER */
+    .stepper{display:flex;align-items:center;gap:0;margin-bottom:20px;}
+    .step{display:flex;align-items:center;gap:6px;font-size:11px;color:#95d5b2;}
+    .step.done{color:#52b788;}
+    .step.active{color:#1B4332;font-weight:700;}
+    .step-dot{width:22px;height:22px;border-radius:50%;background:#e8f5e9;border:2px solid #b7e4c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#95d5b2;flex-shrink:0;}
+    .step.done .step-dot{background:#52b788;border-color:#52b788;color:#fff;}
+    .step.active .step-dot{background:#1B4332;border-color:#1B4332;color:#fff;}
+    .step-line{flex:1;height:1px;background:#c8e6c9;margin:0 4px;}
+
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item active" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar">A</div>
+      <div>
+        <div class="username">Ahmad Fauzi</div>
+        <div class="usertag">Mahasiswa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="greeting">Self Efficacy 💪</div>
+      <div class="datestr" id="datestr"></div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="screening-intro">
+    <div style="font-size:14px;font-weight:700;color:#1B4332;margin-bottom:6px;">💪 General Self-Efficacy Scale (GSE)</div>
+    <div style="font-size:12.5px;color:#52796f;line-height:1.6;">Skala ini mengukur keyakinanmu terhadap kemampuan diri sendiri dalam menghadapi tantangan. Dikembangkan oleh <b>Schwarzer & Jerusalem (1995)</b>. Terdiri dari 10 pertanyaan dengan skala 1–4.</div>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper"></div>
+
+  <!-- FORM -->
+  <div class="card" id="se-form"></div>
+
+  <!-- RESULT -->
+  <div class="card" id="se-result" style="display:none;margin-top:16px;"></div>
+
+  <!-- DIMENSI -->
+  <div class="card" id="se-dimensi" style="display:none;margin-top:16px;">
+    <div class="card-header">
+      <span class="card-title">Analisis Per Dimensi</span>
+      <div class="card-icon"><i class="ti ti-chart-bar"></i></div>
+    </div>
+    <div class="dim-wrap" id="dimensi-wrap"></div>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-header">
+      <span class="card-title">Riwayat Self Efficacy</span>
+      <div class="card-icon"><i class="ti ti-history"></i></div>
+    </div>
+    <div id="riwayat-list">
+      <div style="font-size:12px;color:#95d5b2;text-align:center;padding:16px;">Belum ada riwayat</div>
+    </div>
+  </div>
+</main>
+
+<script>
+const GSE_QUESTIONS = [
+  'Saya selalu berhasil memecahkan masalah sulit jika saya berusaha cukup keras.',
+  'Jika seseorang menentang saya, saya dapat menemukan cara dan sarana untuk mendapatkan apa yang saya inginkan.',
+  'Mudah bagi saya untuk mempertahankan tujuan saya dan mencapai tujuan.',
+  'Saya yakin dapat menangani kejadian tak terduga secara efektif.',
+  'Berkat kemampuan saya, saya tahu cara menangani situasi yang tidak terduga.',
+  'Saya dapat memecahkan sebagian besar masalah jika saya berusaha.',
+  'Saya tetap tenang ketika menghadapi kesulitan karena saya bisa mengandalkan kemampuan mengatasi masalah saya.',
+  'Ketika saya menghadapi masalah, biasanya saya dapat menemukan beberapa solusi.',
+  'Jika saya dalam masalah, saya biasanya bisa memikirkan sesuatu untuk dilakukan.',
+  'Saya dapat menangani apapun yang menimpa saya.'
+];
+
+const GSE_LABELS = ['Sangat Tidak Setuju','Tidak Setuju','Setuju','Sangat Setuju'];
+
+const DIMENSI = [
+  {label:'Keyakinan Mengatasi Masalah', items:[0,5,7,8]},
+  {label:'Ketekunan & Usaha', items:[1,2]},
+  {label:'Adaptasi Situasi Tak Terduga', items:[3,4]},
+  {label:'Regulasi Emosi & Ketenangan', items:[6]},
+  {label:'Kepercayaan Diri Umum', items:[9]},
+];
+
+let gseAnswers = new Array(10).fill(-1);
+let riwayat = [];
+
+window.onload = () => {
+  setDate();
+  renderStepper();
+  renderForm();
+  renderRiwayat();
+};
+
+function setDate(){
+  const now = new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+}
+
+function renderStepper(){
+  const el = document.getElementById('stepper');
+  const steps = [[0,1,2,3],[4,5,6],[7,8,9]];
+  const labels = ['Soal 1-4','Soal 5-7','Soal 8-10'];
+  el.innerHTML = steps.map((group, i) => {
+    const allDone = group.every(idx => gseAnswers[idx] !== -1);
+    const anyDone = group.some(idx => gseAnswers[idx] !== -1);
+    const cls = allDone ? 'done' : anyDone ? 'active' : '';
+    return `${i>0?'<div class="step-line"></div>':''}
+    <div class="step ${cls}">
+      <div class="step-dot">${allDone?'<i class="ti ti-check" style="font-size:10px;"></i>':(i+1)}</div>
+      <span>${labels[i]}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderForm(){
+  const form = document.getElementById('se-form');
+  form.innerHTML = `<div class="card-header"><span class="card-title">Pertanyaan GSE (10 Item)</span><div class="card-icon"><i class="ti ti-brain"></i></div></div>`;
+
+  GSE_QUESTIONS.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'screening-q';
+    div.innerHTML = `
+      <div class="screening-q-num">Pertanyaan ${i+1} dari ${GSE_QUESTIONS.length}</div>
+      <div class="screening-q-text">${q}</div>
+      <div class="scale-wrap">
+        ${[1,2,3,4].map((v, vi) => `
+          <div class="scale-btn ${gseAnswers[i]===v?'selected':''}" onclick="setGSE(${i},${v},this)">
+            <div style="font-size:14px;font-weight:700;margin-bottom:2px;">${v}</div>
+            <div style="font-size:10px;opacity:.8;">${GSE_LABELS[vi]}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    form.appendChild(div);
+  });
+
+  const answered = gseAnswers.filter(a => a !== -1).length;
+  const progress = Math.round(answered / 10 * 100);
+
+  const footer = document.createElement('div');
+  footer.innerHTML = `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#74c69d;margin-bottom:6px;">
+        <span>Progress</span><span>${answered}/10 terjawab</span>
+      </div>
+      <div style="height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;">
+        <div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .4s;"></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button class="btn-outline" onclick="resetForm()">Reset</button>
+      <button class="btn-primary" onclick="submitGSE()">Lihat Hasil</button>
+    </div>
+  `;
+  form.appendChild(footer);
+}
+
+function setGSE(q, v, el){
+  gseAnswers[q] = v;
+  el.closest('.scale-wrap').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  renderStepper();
+  renderForm();
+}
+
+function resetForm(){
+  gseAnswers = new Array(10).fill(-1);
+  document.getElementById('se-result').style.display = 'none';
+  document.getElementById('se-dimensi').style.display = 'none';
+  renderStepper();
+  renderForm();
+}
+
+function submitGSE(){
+  if(gseAnswers.includes(-1)){
+    alert('Harap jawab semua pertanyaan terlebih dahulu.');
+    return;
+  }
+  const total = gseAnswers.reduce((a,b) => a+b, 0);
+  const pct = Math.round((total-10)/30*100);
+
+  let level, badge, desc, ayat;
+  if(total <= 20){
+    level = 'Self Efficacy Rendah';
+    badge = 'badge-low';
+    desc = 'Kamu mungkin sering meragukan kemampuanmu. Ingat, Allah tidak membebani seseorang melebihi kemampuannya. Mulai dari langkah kecil yang konsisten.';
+    ayat = 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا — QS. Al-Baqarah: 286';
+  } else if(total <= 30){
+    level = 'Self Efficacy Sedang';
+    badge = 'badge-mid';
+    desc = 'Kamu cukup percaya diri namun masih ada ruang untuk berkembang. Terus perkuat dengan doa, ikhtiar, dan tawakkal kepada Allah.';
+    ayat = 'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ — QS. At-Talaq: 3';
+  } else {
+    level = 'Self Efficacy Tinggi 💪';
+    badge = 'badge-high';
+    desc = 'Alhamdulillah! Kamu memiliki keyakinan yang kuat terhadap kemampuan dirimu. Teruskan dan bagikan semangat positif kepada orang-orang di sekitarmu.';
+    ayat = 'إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ — QS. Ar-Ra\'d: 11';
+  }
+
+  const res = document.getElementById('se-result');
+  res.style.display = 'block';
+  res.innerHTML = `
+    <div class="card-header"><span class="card-title">Hasil Self Efficacy-mu</span><div class="card-icon"><i class="ti ti-trophy"></i></div></div>
+    <div style="text-align:center;padding:16px 0;">
+      <div style="font-size:20px;font-weight:700;color:#1B4332;margin-bottom:6px;">${level}</div>
+      <div style="font-size:36px;font-weight:700;color:#52b788;margin-bottom:4px;">${total} <span style="font-size:16px;color:#95d5b2;">/ 40</span></div>
+      <div style="height:10px;background:#e8f5e9;border-radius:99px;margin:10px auto;max-width:300px;overflow:hidden;">
+        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#40916c,#74c69d);border-radius:99px;transition:width .6s;"></div>
+      </div>
+      <div style="font-size:13px;color:#52796f;line-height:1.6;max-width:440px;margin:0 auto 12px;">${desc}</div>
+      <div style="font-family:'Amiri',serif;font-size:15px;color:#2d6a4f;background:#f0faf2;border-radius:10px;padding:10px 16px;max-width:440px;margin:0 auto;border:.5px solid #b7e4c7;">${ayat}</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+      <button class="btn-outline" onclick="resetForm()">Isi Ulang</button>
+      <button class="btn-primary" onclick="saveRiwayat('${level}','${badge}',${total})">Simpan Hasil</button>
+    </div>
+  `;
+
+  // Render dimensi
+  renderDimensi();
+  res.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderDimensi(){
+  const dimCard = document.getElementById('se-dimensi');
+  dimCard.style.display = 'block';
+  const wrap = document.getElementById('dimensi-wrap');
+  wrap.innerHTML = DIMENSI.map(d => {
+    const scores = d.items.map(i => gseAnswers[i]);
+    const avg = scores.reduce((a,b)=>a+b,0) / scores.length;
+    const pct = Math.round((avg-1)/3*100);
+    return `
+      <div class="dim-item">
+        <div class="dim-label">
+          <span>${d.label}</span>
+          <span class="dim-score">${avg.toFixed(1)}/4</span>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function saveRiwayat(level, badge, score){
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  riwayat.unshift({level, badge, score, date: dateStr});
+  renderRiwayat();
+  alert('Hasil berhasil disimpan!');
+}
+
+function renderRiwayat(){
+  const el = document.getElementById('riwayat-list');
+  if(!riwayat.length){
+    el.innerHTML = '<div style="font-size:12px;color:#95d5b2;text-align:center;padding:16px;">Belum ada riwayat</div>';
+    return;
+  }
+  el.innerHTML = riwayat.map(r => `
+    <div class="history-item">
+      <div class="history-date">${r.date}</div>
+      <span class="history-badge ${r.badge}">${r.level}</span>
+      <div style="font-size:12px;color:#52796f;margin-top:4px;">Skor: <b>${r.score}/40</b></div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+Sholat · HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Sholat — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== BASE (dari index.html) ===== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-soft:#52b788;
+      --green-light:#74c69d;
+      --green-pale:#95d5b2;
+      --green-bg:#d8f3dc;
+      --green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;
+      --text-mid:#52796f;
+      --white:#fff;
+      --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
+      --sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+ 
+    /* SIDEBAR */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;text-decoration:none;width:100%;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .usertag{font-size:11px;color:#95d5b2;}
+ 
+    /* MAIN */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+ 
+    /* page title (menggantikan .greeting di index) */
+    .page-title{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .page-sub{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+ 
+    .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;}
+    .notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#52b788;border-radius:50%;border:1.5px solid #fff;}
+ 
+    /* CARDS */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+ 
+    /* GRIDS */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+ 
+    /* PROGRESS */
+    .progress-bar{height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .5s ease;}
+ 
+    /* BADGE */
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;}
+    .badge-green{background:#d8f3dc;color:#1B4332;}
+    .badge-blue{background:#e0f0ff;color:#1a4a8a;}
+ 
+    /* PRAYER BANNER */
+    .prayer-banner{background:linear-gradient(120deg,#1B4332 0%,#2d6a4f 40%,#52b788 100%);border-radius:18px;padding:22px 28px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 24px rgba(27,67,50,0.18);position:relative;overflow:hidden;}
+    .prayer-banner::before{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.06);}
+    .prayer-banner::after{content:'';position:absolute;right:60px;bottom:-40px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.04);}
+    .prayer-label{font-size:11px;color:#95d5b2;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+    .prayer-name{font-family:'Amiri',serif;font-size:26px;color:#d8f3dc;font-weight:700;}
+    .prayer-time-big{font-size:42px;font-weight:700;color:#fff;letter-spacing:-1px;position:relative;z-index:1;}
+    .prayer-countdown{font-size:12px;color:#95d5b2;margin-top:4px;}
+    .live-clock{font-size:12px;color:#74c69d;margin-top:4px;}
+ 
+    /* PRAYER TABLE */
+    .prayer-table{width:100%;border-collapse:collapse;}
+    .prayer-table tr{transition:background .15s;cursor:default;}
+    .prayer-table tr:not(.header-row):hover{background:#f0faf2;}
+    .prayer-table th{text-align:left;font-size:11px;color:#74c69d;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-bottom:.5px solid #c8e6c9;}
+    .prayer-table td{padding:14px 16px;border-bottom:.5px solid #f0f4f1;font-size:14px;vertical-align:middle;}
+    .prayer-table tr:last-child td{border-bottom:none;}
+    .prayer-row-name{font-weight:600;color:#1B4332;display:flex;align-items:center;gap:10px;}
+    .prayer-row-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+    .prayer-row-time{font-weight:700;color:#2d6a4f;font-size:15px;}
+    .prayer-row-status{text-align:right;}
+    .row-past .prayer-row-name{color:#74c69d;}
+    .row-past .prayer-row-time{color:#95d5b2;}
+    .row-next{background:linear-gradient(90deg,#f0faf2,#fff) !important;}
+    .row-next td:first-child{border-left:3px solid #52b788;}
+ 
+    /* CHECKLIST */
+    .sholat-check{display:flex;flex-direction:column;gap:10px;}
+    .sholat-check-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:#f0faf2;border:.5px solid #c8e6c9;transition:all .15s;}
+    .sholat-check-item.checked{background:linear-gradient(90deg,#d8f3dc,#f0faf2);border-color:#74c69d;}
+    .sholat-check-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#2d6a4f;}
+    .sholat-toggle{width:44px;height:24px;border-radius:99px;border:none;cursor:pointer;position:relative;transition:background .2s;background:#c8e6c9;}
+    .sholat-toggle.on{background:linear-gradient(90deg,#52b788,#40916c);}
+    .sholat-toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,0.15);}
+    .sholat-toggle.on::after{transform:translateX(20px);}
+ 
+    /* QIBLA */
+    .qibla-compass{width:120px;height:120px;border-radius:50%;border:3px solid #c8e6c9;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle,#f0faf2,#fff);}
+    .qibla-needle{width:4px;height:50px;border-radius:99px;position:absolute;bottom:50%;left:50%;transform:translateX(-50%) rotate(var(--angle,0deg));transform-origin:bottom center;}
+    .qibla-needle-n{background:linear-gradient(to bottom,#e74c3c,#e74c3c80);}
+    .qibla-needle-s{background:linear-gradient(to top,#52b788,#52b78880);}
+    .compass-letter{position:absolute;font-size:11px;font-weight:700;color:#74c69d;}
+    .compass-N{top:6px;left:50%;transform:translateX(-50%);}
+    .compass-S{bottom:6px;left:50%;transform:translateX(-50%);}
+    .compass-E{right:8px;top:50%;transform:translateY(-50%);}
+    .compass-W{left:8px;top:50%;transform:translateY(-50%);}
+ 
+    /* KALENDER */
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;}
+    .cal-day-label{text-align:center;font-size:10px;color:#74c69d;font-weight:600;padding:4px 0;}
+    .cal-day{text-align:center;padding:6px 4px;border-radius:8px;font-size:11px;font-weight:500;position:relative;}
+    .cal-day.empty{opacity:0;}
+    .cal-day.done{background:#d8f3dc;color:#1B4332;}
+    .cal-day.partial{background:#fff3cd;color:#856404;}
+    .cal-day.missed{background:#fde8e8;color:#c0392b;}
+    .cal-day.today{background:linear-gradient(135deg,#52b788,#40916c);color:#fff;font-weight:700;}
+    .cal-day.future{background:#f5f5f5;color:#aaa;}
+ 
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+  </style>
+</head>
+<body>
+ 
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item active" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+ 
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+ 
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar">A</div>
+      <div>
+        <div class="username">Ahmad Fauzi</div>
+        <div class="usertag">Mahasiswa</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Jadwal Sholat 🕌</div>
+      <div class="page-sub" id="datestr"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span style="font-size:12px;color:#52796f;background:#fff;padding:6px 12px;border-radius:8px;border:.5px solid #c8e6c9;">
+        <i class="ti ti-map-pin" style="font-size:13px;vertical-align:middle;"></i> Wonosobo, Jawa Tengah
+      </span>
+      <div class="notif-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
+    </div>
+  </div>
+ 
+  <!-- PRAYER BANNER -->
+  <div class="prayer-banner">
+    <div style="position:relative;z-index:1;">
+      <div class="prayer-label">Sholat Berikutnya</div>
+      <div class="prayer-name" id="next-name">—</div>
+      <div class="prayer-countdown" id="next-countdown">Memuat...</div>
+      <div class="live-clock" id="live-clock"></div>
+    </div>
+    <div style="position:relative;z-index:1;text-align:right;">
+      <div class="prayer-time-big" id="next-time">—</div>
+      <div style="font-size:12px;color:#95d5b2;margin-top:4px;">Waktu setempat</div>
+    </div>
+  </div>
+ 
+  <div class="grid-2">
+    <!-- JADWAL HARIAN -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Waktu Sholat Hari Ini</span>
+        <div class="card-icon"><i class="ti ti-calendar-time"></i></div>
+      </div>
+      <table class="prayer-table" id="prayer-table"></table>
+    </div>
+ 
+    <!-- CHECKLIST + QIBLA -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Checklist Sholat Hari Ini</span>
+          <div class="card-icon"><i class="ti ti-check"></i></div>
+        </div>
+        <div class="sholat-check" id="sholat-check"></div>
+        <div style="margin-top:12px;">
+          <div class="progress-bar"><div class="progress-fill" id="check-bar" style="width:0%"></div></div>
+          <div style="font-size:11px;color:#74c69d;margin-top:4px;" id="check-label">0 dari 5 sholat</div>
+        </div>
+      </div>
+ 
+      <div class="card" style="text-align:center;">
+        <div class="card-header">
+          <span class="card-title">Arah Kiblat</span>
+          <div class="card-icon"><i class="ti ti-compass"></i></div>
+        </div>
+        <div class="qibla-compass">
+          <div class="compass-letter compass-N">U</div>
+          <div class="compass-letter compass-S">S</div>
+          <div class="compass-letter compass-E">T</div>
+          <div class="compass-letter compass-W">B</div>
+          <div class="qibla-needle qibla-needle-n" style="--angle:295deg;"></div>
+          <div class="qibla-needle qibla-needle-s" style="--angle:115deg;height:38px;"></div>
+          <div style="position:absolute;font-size:18px;">🕋</div>
+        </div>
+        <div style="font-size:12px;color:#52796f;">Kiblat: <strong style="color:#1B4332;">291° Barat Laut</strong></div>
+        <div style="font-size:11px;color:#95d5b2;margin-top:2px;">dari Wonosobo ke Makkah</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- KALENDER KEHADIRAN SHOLAT -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title" id="cal-title">Kehadiran Sholat</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="display:flex;align-items:center;gap:3px;font-size:11px;color:#52796f;"><span style="width:10px;height:10px;border-radius:3px;background:#d8f3dc;display:inline-block;"></span>Lengkap</span>
+        <span style="display:flex;align-items:center;gap:3px;font-size:11px;color:#52796f;"><span style="width:10px;height:10px;border-radius:3px;background:#fff3cd;display:inline-block;"></span>Sebagian</span>
+        <span style="display:flex;align-items:center;gap:3px;font-size:11px;color:#52796f;"><span style="width:10px;height:10px;border-radius:3px;background:#fde8e8;display:inline-block;"></span>Terlewat</span>
+        <div style="display:flex;gap:4px;margin-left:8px;">
+          <button onclick="changeMonth(-1)" style="width:26px;height:26px;border-radius:7px;border:.5px solid #b7e4c7;background:#fff;color:#2d6a4f;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;">‹</button>
+          <button onclick="changeMonth(1)" style="width:26px;height:26px;border-radius:7px;border:.5px solid #b7e4c7;background:#fff;color:#2d6a4f;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;">›</button>
+        </div>
+      </div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</main>
+ 
+<script>
+const PRAYERS=[
+  {name:'Subuh',time:'04:27',icon:'🌙',color:'#1B4332'},
+  {name:'Dzuhur',time:'11:38',icon:'☀️',color:'#40916c'},
+  {name:'Ashar',time:'14:57',icon:'🌤',color:'#52b788'},
+  {name:'Maghrib',time:'17:34',icon:'🌅',color:'#e8823a'},
+  {name:'Isya',time:'18:47',icon:'⭐',color:'#2d6a4f'}
+];
+const checked={Subuh:false,Dzuhur:false,Ashar:false,Maghrib:false,Isya:false};
+ 
+function pMins(t){const s=t.split(':');return+s[0]*60+ +s[1];}
+function nowMins(){const n=new Date();return n.getHours()*60+n.getMinutes();}
+ 
+function init(){
+  setDate();
+  renderCheck();
+  seedData();
+  renderCal();
+  tick();
+  setInterval(tick,1000);
+}
+ 
+function tick(){
+  renderBanner();
+  renderTable();
+}
+ 
+function setDate(){
+  const n=new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent=days[n.getDay()]+', '+n.getDate()+' '+months[n.getMonth()]+' '+n.getFullYear();
+}
+ 
+function renderBanner(){
+  const now=nowMins();
+  const next=PRAYERS.find(p=>pMins(p.time)>now)||PRAYERS[0];
+  const diff=Math.max(pMins(next.time)-now+(pMins(next.time)<=now?24*60:0),0);
+  const h=Math.floor(diff/60),m=diff%60;
+  document.getElementById('next-name').textContent=next.name;
+  document.getElementById('next-time').textContent=next.time;
+  document.getElementById('next-countdown').textContent=`dalam ${h>0?h+' jam ':''} ${m} menit lagi`;
+  const n=new Date();
+  document.getElementById('live-clock').textContent=`Waktu sekarang: ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}`;
+}
+ 
+function renderTable(){
+  const now=nowMins();
+  const nextIdx=PRAYERS.findIndex(p=>pMins(p.time)>now);
+  let html='<tr class="header-row"><th>Sholat</th><th>Waktu</th><th>Status</th></tr>';
+  PRAYERS.forEach((p,i)=>{
+    const isPast=pMins(p.time)<now;
+    const isNext=i===nextIdx;
+    const cls=isPast?'row-past':isNext?'row-next':'';
+    const statusHtml=isPast
+      ?`<span class="badge badge-green"><i class="ti ti-check" style="font-size:10px;"></i> Lewat</span>`
+      :isNext
+      ?`<span class="badge badge-blue"><i class="ti ti-clock" style="font-size:10px;"></i> Berikutnya</span>`
+      :`<span class="badge" style="background:#f0f4f1;color:#74c69d;">Menunggu</span>`;
+    html+=`<tr class="${cls}">
+      <td><div class="prayer-row-name">
+        <div class="prayer-row-icon" style="background:${p.color}20;">${p.icon}</div>${p.name}
+      </div></td>
+      <td><div class="prayer-row-time">${p.time}</div></td>
+      <td class="prayer-row-status">${statusHtml}</td>
+    </tr>`;
+  });
+  document.getElementById('prayer-table').innerHTML=html;
+}
+ 
+function renderCheck(){
+  const el=document.getElementById('sholat-check');
+  el.innerHTML='';
+  PRAYERS.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='sholat-check-item'+(checked[p.name]?' checked':'');
+    div.innerHTML=`<div class="sholat-check-label">${p.icon} ${p.name} <span style="font-size:11px;color:#95d5b2;">${p.time}</span></div>
+      <button class="sholat-toggle${checked[p.name]?' on':''}" onclick="toggleCheck('${p.name}')"></button>`;
+    el.appendChild(div);
+  });
+  updateCheckBar();
+}
+ 
+function toggleCheck(name){
+  checked[name]=!checked[name];
+  renderCheck();
+}
+ 
+function updateCheckBar(){
+  const done=Object.values(checked).filter(Boolean).length;
+  const pct=Math.round(done/5*100);
+  document.getElementById('check-bar').style.width=pct+'%';
+  document.getElementById('check-label').textContent=`${done} dari 5 sholat${done===5?' — Alhamdulillah! 🎉':''}`;
+}
+ 
+// ===== KALENDER MULTI-BULAN =====
+const MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const today=new Date();
+let calYear=today.getFullYear();
+let calMonth=today.getMonth(); // 0-based
+ 
+// Data dummy kehadiran per bulan (generated)
+// key: "YYYY-M-D" → 'done'|'partial'|'missed'
+const attendanceData={};
+function seedData(){
+  // Isi data dummy untuk bulan sebelum dan bulan ini
+  const now=new Date();
+  for(let mo=0;mo<now.getMonth()+1;mo++){
+    const daysInMonth=new Date(now.getFullYear(),mo+1,0).getDate();
+    const limit=(mo===now.getMonth())?now.getDate()-1:daysInMonth;
+    const types=['done','done','done','done','partial','partial','missed'];
+    for(let d=1;d<=limit;d++){
+      const key=`${now.getFullYear()}-${mo}-${d}`;
+      attendanceData[key]=types[Math.floor(Math.random()*types.length)];
+    }
+  }
+}
+ 
+function changeMonth(dir){
+  calMonth+=dir;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCal();
+}
+ 
+function renderCal(){
+  const g=document.getElementById('cal-grid');
+  g.innerHTML='';
+  const now=new Date();
+  const isCurrentMonth=(calYear===now.getFullYear()&&calMonth===now.getMonth());
+  const isFutureMonth=(calYear>now.getFullYear()||(calYear===now.getFullYear()&&calMonth>now.getMonth()));
+ 
+  // Update judul
+  document.getElementById('cal-title').textContent=`Kehadiran Sholat — ${MONTHS[calMonth]} ${calYear}`;
+ 
+  const dayLabels=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  dayLabels.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='cal-day-label';
+    el.textContent=d;
+    g.appendChild(el);
+  });
+ 
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+ 
+  for(let i=0;i<firstDay;i++){
+    const el=document.createElement('div');
+    el.className='cal-day empty';
+    g.appendChild(el);
+  }
+ 
+  for(let d=1;d<=daysInMonth;d++){
+    const el=document.createElement('div');
+    const key=`${calYear}-${calMonth}-${d}`;
+    let cls='cal-day ';
+    if(isCurrentMonth&&d===now.getDate()){
+      cls+='today';
+    } else if(isFutureMonth||(isCurrentMonth&&d>now.getDate())){
+      cls+='future';
+    } else {
+      cls+=attendanceData[key]||'done';
+    }
+    el.className=cls;
+    el.textContent=d;
+    // Tooltip status
+    const statusMap={done:'✅ Lengkap',partial:'🟡 Sebagian',missed:'❌ Terlewat',today:'📍 Hari ini'};
+    el.title=`${d} ${MONTHS[calMonth]} ${calYear}`;
+    g.appendChild(el);
+  }
+}
+ 
+window.onload=init;
+</script>
+</body>
+</html>

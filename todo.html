@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-do List — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & VARIABLES
+    ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-darkest: #1B4332;
+      --green-dark:    #2d6a4f;
+      --green-mid:     #40916c;
+      --green-soft:    #52b788;
+      --green-light:   #74c69d;
+      --green-pale:    #95d5b2;
+      --green-bg:      #d8f3dc;
+      --green-bglite:  #f0faf2;
+      --text-dark:     #1a3a1a;
+      --text-mid:      #52796f;
+      --white:         #fff;
+      --card-bg:       linear-gradient(135deg, #fff, #f6fbf7);
+      --sidebar-w:     224px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 50%, #e0f2f1 100%);
+      min-height: 100vh;
+      color: var(--text-dark);
+    }
+
+    /* ============================================================
+       SIDEBAR
+    ============================================================ */
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #1B4332 0%, #2d6a4f 60%, #40916c 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+      z-index: 100;
+      box-shadow: 4px 0 32px rgba(27, 67, 50, 0.22);
+    }
+
+    .logo {
+      padding: 0 20px 24px;
+      border-bottom: .5px solid rgba(255, 255, 255, 0.13);
+      margin-bottom: 12px;
+    }
+    .logo-title { font-family: 'Amiri', serif; font-size: 21px; color: #d8f3dc; font-weight: 700; }
+    .logo-sub   { font-size: 10.5px; color: #95d5b2; letter-spacing: .08em; margin-top: 2px; }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-section {
+      font-size: 10px;
+      color: #52b788;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 10px 12px 4px;
+      margin-top: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #b7e4c7;
+      cursor: pointer;
+      transition: all .15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-decoration: none;
+    }
+    .nav-item:hover  { background: rgba(255,255,255,0.1); color: #d8f3dc; }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      color: #d8f3dc;
+      font-weight: 600;
+      border-left: 3px solid #74c69d;
+    }
+    .nav-item i { font-size: 17px; flex-shrink: 0; }
+
+    .user-area {
+      padding: 14px 20px 0;
+      border-top: .5px solid rgba(255, 255, 255, 0.13);
+      margin-top: auto;
+    }
+    .avatar-sm {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #52b788, #74c69d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MAIN LAYOUT
+    ============================================================ */
+    .main {
+      margin-left: var(--sidebar-w);
+      padding: 28px 28px 60px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .page-title { font-size: 22px; font-weight: 700; color: var(--green-darkest); }
+    .page-sub   { font-size: 12.5px; color: var(--text-mid); margin-top: 2px; }
+
+    /* ============================================================
+       SHARED COMPONENTS
+    ============================================================ */
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: .5px solid #c8e6c9;
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(27, 67, 50, 0.07);
+    }
+    .card-title { font-size: 13px; color: var(--text-mid); font-weight: 600; }
+    .card-icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      display: flex; align-items: center; justify-content: center;
+      color: #2d6a4f; font-size: 16px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+
+    /* Input */
+    .input {
+      border: .5px solid #c8e6c9;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--green-darkest);
+      background: #f9fdf9;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .input:focus { border-color: #52b788; background: #fff; }
+
+    /* Buttons */
+    .btn { border: none; border-radius: 10px; padding: 10px 20px; font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: linear-gradient(135deg, #40916c, #52b788); color: #fff; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(64, 145, 108, 0.35); }
+
+    /* Progress bar */
+    .progress-bar  { height: 8px; background: #e8f5e9; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #52b788, #74c69d); border-radius: 99px; transition: width .6s ease; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar       { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #b7e4c7; border-radius: 99px; }
+
+    /* ============================================================
+       TODO-SPECIFIC STYLES
+    ============================================================ */
+
+    /* Stats row */
+    .todo-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .todo-stat {
+      background: #fff;
+      border: .5px solid #c8e6c9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .todo-stat-num   { font-size: 24px; font-weight: 700; color: var(--green-darkest); }
+    .todo-stat-label { font-size: 11px; color: var(--green-light); margin-top: 2px; }
+
+    /* Add form */
+    .add-form {
+      background: #fff;
+      border-radius: 14px;
+      border: .5px solid #b7e4c7;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .add-form-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-darkest);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .add-form-label { font-size: 11px; color: var(--green-light); font-weight: 600; margin-bottom: 6px; }
+
+    /* Category selector */
+    .cat-select-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #c8e6c9;
+      background: #fff;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer; text-align: center;
+      transition: all .15s;
+      color: var(--text-mid);
+    }
+    .cat-btn:hover    { border-color: #74c69d; background: #f0faf2; }
+    .cat-btn.selected { border-color: #52b788; background: linear-gradient(135deg, #d8f3dc, #f0faf2); color: var(--green-darkest); }
+
+    /* Priority selector */
+    .priority-wrap { display: flex; gap: 6px; }
+    .pri-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #c8e6c9;
+      background: #fff;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .pri-btn:hover    { border-color: #74c69d; }
+    .pri-btn.selected { border-color: var(--c); background: var(--bg); color: var(--c); }
+
+    /* Filter bar */
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: .5px solid #c8e6c9;
+      background: #fff;
+      font-size: 12px; font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--text-mid);
+    }
+    .filter-btn:hover  { background: #f0faf2; border-color: #74c69d; }
+    .filter-btn.active { background: linear-gradient(135deg, #52b788, #40916c); color: #fff; border-color: #52b788; }
+
+    /* Section header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-label { font-size: 12px; font-weight: 700; color: var(--text-mid); letter-spacing: .05em; text-transform: uppercase; }
+    .section-count { font-size: 11px; color: var(--green-pale); background: #f0faf2; padding: 2px 8px; border-radius: 99px; }
+
+    /* Todo item */
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fff;
+      border: .5px solid #c8e6c9;
+      transition: all .2s;
+      margin-bottom: 8px;
+      cursor: default;
+    }
+    .todo-item:hover         { border-color: #74c69d; box-shadow: 0 2px 8px rgba(82, 183, 136, 0.1); }
+    .todo-item.done          { opacity: .65; background: #f8fbf9; }
+    .todo-item.done .todo-title { text-decoration: line-through; color: var(--green-pale); }
+
+    .todo-priority { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+
+    .todo-check {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      border: 2px solid #b7e4c7;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      margin-top: 1px;
+      transition: all .15s;
+      background: #fff;
+    }
+    .todo-check.checked { background: linear-gradient(135deg, #52b788, #40916c); border-color: #52b788; color: #fff; }
+
+    .todo-body   { flex: 1; min-width: 0; }
+    .todo-title  { font-size: 13.5px; font-weight: 600; color: var(--green-darkest); margin-bottom: 3px; word-break: break-word; }
+    .todo-meta   { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .todo-cat    { font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .todo-due    { font-size: 11px; color: var(--green-pale); display: flex; align-items: center; gap: 3px; }
+    .todo-due.overdue { color: #e74c3c; }
+
+    .todo-actions { display: flex; gap: 4px; opacity: 0; transition: opacity .15s; }
+    .todo-item:hover .todo-actions { opacity: 1; }
+
+    .todo-btn {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      background: #f0faf2; color: var(--text-mid);
+      transition: all .15s;
+    }
+    .todo-btn:hover     { background: #d8f3dc; color: var(--green-darkest); }
+    .todo-btn.del:hover { background: #fde8e8; color: #e74c3c; }
+
+    /* Category color tags */
+    .cat-ibadah   { background: #d8f3dc; color: var(--green-darkest); }
+    .cat-kuliah   { background: #e8f0fe; color: #1a56db; }
+    .cat-kesehatan{ background: #fce4ec; color: #c62828; }
+    .cat-pribadi  { background: #fff3e0; color: #e65100; }
+    .cat-sosial   { background: #f3e5f5; color: #7b1fa2; }
+    .cat-lainnya  { background: #f5f5f5; color: #616161; }
+
+    /* Empty state */
+    .empty-state      { text-align: center; padding: 40px 20px; color: var(--green-pale); }
+    .empty-state-icon { font-size: 48px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-title">☪ Smart Dzikir</div>
+      <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">Utama</div>
+      <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+      <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+      <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+
+      <div class="nav-section">Kesehatan Mental</div>
+      <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+      <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+      <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+      <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+
+      <div class="nav-section">Lainnya</div>
+      <a class="nav-item active" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+      <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+      <a class="nav-item" href="profil.html"><i class="ti ti-user"></i> Profil</a>
+    </nav>
+
+    <div class="user-area">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="avatar-sm" id="sidebar-avatar">A</div>
+        <div>
+          <div style="font-size:13px; color:#d8f3dc; font-weight:600;">Ahmad Fauzi</div>
+          <div style="font-size:11px; color:#95d5b2;">Mahasiswa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title">To-do List ✅</div>
+        <div class="page-sub" id="datestr"></div>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="todo-stats" id="todo-stats"></div>
+
+    <!-- ADD FORM -->
+    <div class="add-form">
+      <div class="add-form-title">
+        <i class="ti ti-plus-circle" style="font-size:16px; color:#52b788;"></i>
+        Tambah Tugas Baru
+      </div>
+
+      <div class="add-form-row">
+        <input class="input" id="todo-input" placeholder="Apa yang ingin kamu kerjakan?"
+               style="flex:1;" onkeydown="if(event.key==='Enter') addTodo()">
+        <input class="input" id="todo-due" type="date" style="width:160px;">
+      </div>
+
+      <div class="add-form-label">Kategori:</div>
+      <div class="cat-select-wrap" id="cat-select"></div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div class="add-form-label">Prioritas:</div>
+          <div class="priority-wrap" id="pri-select"></div>
+        </div>
+        <button class="btn btn-primary" onclick="addTodo()">
+          <i class="ti ti-plus"></i> Tambah
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" id="filter-bar"></div>
+
+    <!-- PROGRESS -->
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+      <div style="font-size:12px; color:var(--text-mid);" id="progress-label"></div>
+      <div style="font-size:12px; font-weight:700; color:var(--green-darkest);" id="progress-pct"></div>
+    </div>
+    <div class="progress-bar" style="margin-bottom:18px;">
+      <div class="progress-fill" id="main-bar" style="width:0%;"></div>
+    </div>
+
+    <!-- TODO LISTS -->
+    <div>
+      <div class="section-head">
+        <span class="section-label">Belum Selesai</span>
+        <span class="section-count" id="pending-count">0</span>
+      </div>
+      <div id="todo-pending"></div>
+
+      <div class="section-head" style="margin-top:20px;">
+        <span class="section-label" style="color:var(--green-pale);">Selesai ✓</span>
+        <span class="section-count" id="done-count">0</span>
+      </div>
+      <div id="todo-done"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- DATA ---- */
+    const CATS = [
+      { name: 'Ibadah',    emoji: '🕌', cls: 'cat-ibadah'    },
+      { name: 'Kuliah',    emoji: '📚', cls: 'cat-kuliah'    },
+      { name: 'Kesehatan', emoji: '💊', cls: 'cat-kesehatan' },
+      { name: 'Pribadi',   emoji: '🌱', cls: 'cat-pribadi'   },
+      { name: 'Sosial',    emoji: '👥', cls: 'cat-sosial'    },
+      { name: 'Lainnya',   emoji: '📌', cls: 'cat-lainnya'   },
+    ];
+
+    const PRIORITIES = [
+      { name: 'Tinggi', color: '#e74c3c', bg: '#fde8e8' },
+      { name: 'Sedang', color: '#e8923a', bg: '#fff3e0' },
+      { name: 'Rendah', color: '#52b788', bg: '#d8f3dc' },
+    ];
+
+    const FILTERS = ['Semua', 'Hari Ini', 'Ibadah', 'Kuliah', 'Kesehatan', 'Pribadi', 'Selesai'];
+
+    let todos = [
+      { id: 1, title: 'Sholat Dhuha + Dzikir Pagi',            cat: 'Ibadah',    priority: 'Tinggi', due: '2026-05-19', done: true  },
+      { id: 2, title: 'Mengerjakan tugas metodologi penelitian', cat: 'Kuliah',    priority: 'Tinggi', due: '2026-05-20', done: false },
+      { id: 3, title: 'Olahraga 30 menit',                      cat: 'Kesehatan', priority: 'Sedang', due: '2026-05-19', done: false },
+      { id: 4, title: 'Membaca Al-Qur\'an 1 halaman',            cat: 'Ibadah',    priority: 'Tinggi', due: '2026-05-19', done: true  },
+      { id: 5, title: 'Hubungi orang tua',                       cat: 'Sosial',    priority: 'Sedang', due: '2026-05-19', done: false },
+      { id: 6, title: 'Review materi ujian psikologi',           cat: 'Kuliah',    priority: 'Tinggi', due: '2026-05-21', done: false },
+      { id: 7, title: 'Minum air putih 8 gelas',                 cat: 'Kesehatan', priority: 'Rendah', due: '2026-05-19', done: false },
+      { id: 8, title: 'Menulis jurnal muhasabah',                cat: 'Pribadi',   priority: 'Sedang', due: '2026-05-19', done: false },
+    ];
+
+    let nextId       = 9;
+    let activeFilter = 'Semua';
+    let selectedCat  = 'Ibadah';
+    let selectedPri  = 'Sedang';
+
+    /* ---- INIT ---- */
+    window.onload = () => {
+      setDate();
+      renderCatSelect();
+      renderPriSelect();
+      renderFilters();
+      render();
+      document.getElementById('todo-due').valueAsDate = new Date();
+    };
+
+    /* ---- HELPERS ---- */
+    function setDate() {
+      const n = new Date();
+      const days   = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+      const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      document.getElementById('datestr').textContent =
+        days[n.getDay()] + ', ' + n.getDate() + ' ' + months[n.getMonth()] + ' ' + n.getFullYear();
+    }
+
+    function catCls(cat)  { return 'cat-' + cat.toLowerCase(); }
+    function priColor(pri) { return PRIORITIES.find(p => p.name === pri)?.color || '#95d5b2'; }
+    function today()       { return new Date().toISOString().split('T')[0]; }
+
+    /* ---- RENDERERS ---- */
+    function renderCatSelect() {
+      const el = document.getElementById('cat-select');
+      el.innerHTML = '';
+      CATS.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-btn' + (selectedCat === c.name ? ' selected' : '');
+        btn.textContent = c.emoji + ' ' + c.name;
+        btn.onclick = () => { selectedCat = c.name; renderCatSelect(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderPriSelect() {
+      const el = document.getElementById('pri-select');
+      el.innerHTML = '';
+      PRIORITIES.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'pri-btn' + (selectedPri === p.name ? ' selected' : '');
+        btn.style.setProperty('--c',  p.color);
+        btn.style.setProperty('--bg', p.bg);
+        if (selectedPri === p.name) {
+          btn.style.borderColor = p.color;
+          btn.style.background  = p.bg;
+          btn.style.color       = p.color;
+        }
+        btn.textContent = p.name;
+        btn.onclick = () => { selectedPri = p.name; renderPriSelect(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderFilters() {
+      const el = document.getElementById('filter-bar');
+      el.innerHTML = '';
+      FILTERS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (activeFilter === f ? ' active' : '');
+        btn.textContent = f;
+        btn.onclick = () => { activeFilter = f; renderFilters(); render(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function getFiltered() {
+      const t = today();
+      return todos.filter(item => {
+        if (activeFilter === 'Semua')   return true;
+        if (activeFilter === 'Hari Ini') return item.due === t;
+        if (activeFilter === 'Selesai') return item.done;
+        return item.cat === activeFilter;
+      });
+    }
+
+    function render() {
+      const filtered  = getFiltered();
+      const pending   = filtered.filter(t => !t.done);
+      const done      = filtered.filter(t =>  t.done);
+      const total     = todos.length;
+      const doneAll   = todos.filter(t => t.done).length;
+      const pct       = Math.round(doneAll / total * 100) || 0;
+
+      // Stats
+      document.getElementById('todo-stats').innerHTML = `
+        <div class="todo-stat">
+          <div class="todo-stat-num">${total}</div>
+          <div class="todo-stat-label">Total Tugas</div>
+        </div>
+        <div class="todo-stat">
+          <div class="todo-stat-num" style="color:#52b788;">${doneAll}</div>
+          <div class="todo-stat-label">Selesai</div>
+        </div>
+        <div class="todo-stat">
+          <div class="todo-stat-num" style="color:#e8923a;">${total - doneAll}</div>
+          <div class="todo-stat-label">Belum Selesai</div>
+        </div>
+        <div class="todo-stat">
+          <div class="todo-stat-num" style="color:#1B4332;">${pct}%</div>
+          <div class="todo-stat-label">Progress</div>
+        </div>
+      `;
+
+      // Progress
+      document.getElementById('progress-label').textContent = `${doneAll} dari ${total} tugas selesai`;
+      document.getElementById('progress-pct').textContent   = pct + '%';
+      document.getElementById('main-bar').style.width       = pct + '%';
+
+      // Counts
+      document.getElementById('pending-count').textContent = pending.length;
+      document.getElementById('done-count').textContent    = done.length;
+
+      // Lists
+      document.getElementById('todo-pending').innerHTML = pending.length
+        ? pending.map(todoHtml).join('')
+        : `<div class="empty-state">
+             <div class="empty-state-icon">🎉</div>
+             <div style="font-size:13px;">Semua tugas selesai! Alhamdulillah</div>
+           </div>`;
+
+      document.getElementById('todo-done').innerHTML = done.length
+        ? done.map(todoHtml).join('')
+        : `<div style="font-size:12px; color:var(--green-pale); padding:8px 0;">Belum ada tugas yang selesai.</div>`;
+    }
+
+    function todoHtml(t) {
+      const cat      = CATS.find(c => c.name === t.cat) || CATS[5];
+      const priClr   = priColor(t.priority);
+      const isOverdue = t.due < today() && !t.done;
+
+      return `
+        <div class="todo-item${t.done ? ' done' : ''}">
+          <div style="width:6px; height:6px; border-radius:50%; background:${priClr}; flex-shrink:0; margin-top:8px;"></div>
+          <div class="todo-check${t.done ? ' checked' : ''}" onclick="toggleTodo(${t.id})">
+            ${t.done ? '<i class="ti ti-check" style="font-size:12px;"></i>' : ''}
+          </div>
+          <div class="todo-body">
+            <div class="todo-title">${t.title}</div>
+            <div class="todo-meta">
+              <span class="todo-cat ${catCls(t.cat)}">${cat.emoji} ${t.cat}</span>
+              ${t.due ? `<span class="todo-due${isOverdue ? ' overdue' : ''}">
+                <i class="ti ti-calendar" style="font-size:10px;"></i> ${t.due}
+              </span>` : ''}
+              <span style="font-size:10px; color:${priClr}; font-weight:600;">${t.priority}</span>
+            </div>
+          </div>
+          <div class="todo-actions">
+            <button class="todo-btn del" onclick="deleteTodo(${t.id})">
+              <i class="ti ti-trash"></i>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    /* ---- ACTIONS ---- */
+    function toggleTodo(id) {
+      const t = todos.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      render();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(x => x.id !== id);
+      render();
+    }
+
+    function addTodo() {
+      const val = document.getElementById('todo-input').value.trim();
+      if (!val) return;
+      todos.unshift({
+        id:       nextId++,
+        title:    val,
+        cat:      selectedCat,
+        priority: selectedPri,
+        due:      document.getElementById('todo-due').value,
+        done:     false,
+      });
+      document.getElementById('todo-input').value = '';
+      render();
+    }
+  </script>
+</body>
+</html>

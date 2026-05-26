@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screening Stres — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-soft:#52b788;
+      --green-light:#74c69d;
+      --green-pale:#95d5b2;
+      --green-bg:#d8f3dc;
+      --green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;
+      --text-mid:#52796f;
+      --white:#fff;
+      --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
+      --sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+
+    /* SIDEBAR */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:none;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .usertag{font-size:11px;color:#95d5b2;}
+
+    /* MAIN */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+    .greeting{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .datestr{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+
+    /* CARD */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+
+    /* SCREENING */
+    .screening-intro{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-radius:14px;padding:18px 20px;margin-bottom:18px;border:.5px solid #b7e4c7;}
+    .screening-q{margin-bottom:20px;}
+    .screening-q-text{font-size:13.5px;font-weight:600;color:#1B4332;margin-bottom:10px;line-height:1.5;}
+    .screening-q-num{font-size:11px;color:#74c69d;margin-bottom:4px;}
+    .scale-wrap{display:flex;gap:6px;}
+    .scale-btn{flex:1;padding:8px 4px;border-radius:8px;border:.5px solid #c8e6c9;background:#fff;font-size:11px;font-weight:600;color:#52796f;cursor:pointer;text-align:center;transition:all .15s;}
+    .scale-btn:hover{background:#f0faf2;border-color:#74c69d;}
+    .scale-btn.selected{background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border-color:#40916c;}
+    .scale-labels{display:flex;justify-content:space-between;font-size:10px;color:#95d5b2;margin-top:4px;}
+    .result-box{border-radius:14px;padding:20px;text-align:center;margin-top:8px;}
+    .result-box.low{background:linear-gradient(135deg,#d8f3dc,#b7e4c7);}
+    .result-box.mid{background:linear-gradient(135deg,#fff9c4,#fff3e0);}
+    .result-box.high{background:linear-gradient(135deg,#fce4ec,#fff9c4);}
+    .result-level{font-size:22px;font-weight:700;margin-bottom:6px;}
+    .result-desc{font-size:13px;color:#52796f;line-height:1.6;}
+    .result-rec{font-size:12px;color:#40916c;margin-top:8px;font-style:italic;}
+
+    .btn-primary{background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border:none;border-radius:10px;padding:9px 20px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(64,145,108,0.35);}
+    .btn-outline{background:transparent;color:#40916c;border:1px solid #74c69d;border-radius:10px;padding:9px 20px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-outline:hover{background:#f0faf2;}
+
+    /* RIWAYAT */
+    .history-item{padding:14px 0;border-bottom:.5px solid #e8f5e9;}
+    .history-item:last-child{border-bottom:none;}
+    .history-date{font-size:11px;color:#74c69d;margin-bottom:6px;}
+    .history-badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:4px;}
+    .badge-low{background:#d8f3dc;color:#2d6a4f;}
+    .badge-mid{background:#fff9c4;color:#856404;}
+    .badge-high{background:#fce4ec;color:#b71c1c;}
+
+    /* PROGRESS STEPPER */
+    .stepper{display:flex;align-items:center;gap:0;margin-bottom:20px;}
+    .step{display:flex;align-items:center;gap:6px;font-size:11px;color:#95d5b2;}
+    .step.done{color:#52b788;}
+    .step.active{color:#1B4332;font-weight:700;}
+    .step-dot{width:22px;height:22px;border-radius:50%;background:#e8f5e9;border:2px solid #b7e4c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#95d5b2;flex-shrink:0;}
+    .step.done .step-dot{background:#52b788;border-color:#52b788;color:#fff;}
+    .step.active .step-dot{background:#1B4332;border-color:#1B4332;color:#fff;}
+    .step-line{flex:1;height:1px;background:#c8e6c9;margin:0 4px;}
+
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item active" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar">A</div>
+      <div>
+        <div class="username">Ahmad Fauzi</div>
+        <div class="usertag">Mahasiswa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="greeting">Screening Stres 📋</div>
+      <div class="datestr" id="datestr"></div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="screening-intro">
+    <div style="font-size:14px;font-weight:700;color:#1B4332;margin-bottom:6px;">📋 Perceived Stress Scale (PSS-10)</div>
+    <div style="font-size:12.5px;color:#52796f;line-height:1.6;">Kuesioner ini mengukur tingkat stres yang kamu rasakan dalam <b>sebulan terakhir</b>. Jawab dengan jujur sesuai kondisimu. Tidak ada jawaban benar atau salah. Hasil hanya untuk evaluasi diri, bukan diagnosis klinis.</div>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper"></div>
+
+  <!-- FORM -->
+  <div class="card" id="screening-form"></div>
+
+  <!-- RESULT -->
+  <div class="card" id="screening-result" style="display:none;margin-top:16px;"></div>
+
+  <!-- RIWAYAT -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-header">
+      <span class="card-title">Riwayat Screening</span>
+      <div class="card-icon"><i class="ti ti-history"></i></div>
+    </div>
+    <div id="riwayat-list">
+      <div style="font-size:12px;color:#95d5b2;text-align:center;padding:16px;">Belum ada riwayat screening</div>
+    </div>
+  </div>
+</main>
+
+<script>
+const PSS_QUESTIONS = [
+  'Dalam sebulan terakhir, seberapa sering kamu merasa tidak mampu mengendalikan hal penting dalam hidupmu?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa tidak mampu mengontrol rasa kesal?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa gugup dan stres?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa percaya diri dalam menangani masalah pribadimu?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa segalanya berjalan sesuai keinginanmu?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa tidak mampu mengatasi semua hal yang harus kamu lakukan?',
+  'Dalam sebulan terakhir, seberapa sering kamu mampu mengendalikan rasa kesal dalam hidupmu?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa bisa menangani berbagai masalah?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa marah karena sesuatu yang terjadi di luar kendalimu?',
+  'Dalam sebulan terakhir, seberapa sering kamu merasa kesulitan menumpuk sehingga tidak bisa mengatasinya?'
+];
+const PSS_REVERSED = [3,4,6,7];
+const LABELS = ['Tidak pernah','Hampir tidak pernah','Kadang-kadang','Cukup sering','Sangat sering'];
+
+let pssAnswers = new Array(10).fill(-1);
+let riwayat = [];
+
+window.onload = () => {
+  setDate();
+  renderStepper();
+  renderForm();
+  renderRiwayat();
+};
+
+function setDate(){
+  const now = new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+}
+
+function renderStepper(){
+  const answered = pssAnswers.filter(a => a !== -1).length;
+  const el = document.getElementById('stepper');
+  const steps = ['1-3','4-6','7-10'];
+  el.innerHTML = steps.map((s,i) => {
+    const from = i*3, to = Math.min(from+3, 10);
+    const allDone = pssAnswers.slice(from, to).every(a => a !== -1);
+    const anyDone = pssAnswers.slice(from, to).some(a => a !== -1);
+    const cls = allDone ? 'done' : anyDone ? 'active' : '';
+    return `${i>0?'<div class="step-line"></div>':''}
+    <div class="step ${cls}">
+      <div class="step-dot">${allDone?'<i class="ti ti-check" style="font-size:10px;"></i>':(i+1)}</div>
+      <span>Soal ${s}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderForm(){
+  const form = document.getElementById('screening-form');
+  form.innerHTML = `<div class="card-header"><span class="card-title">Pertanyaan PSS-10</span><div class="card-icon"><i class="ti ti-heart-rate-monitor"></i></div></div>`;
+
+  PSS_QUESTIONS.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'screening-q';
+    div.innerHTML = `
+      <div class="screening-q-num">Pertanyaan ${i+1} dari ${PSS_QUESTIONS.length}</div>
+      <div class="screening-q-text">${q}</div>
+      <div class="scale-wrap">
+        ${[0,1,2,3,4].map(v => `<div class="scale-btn ${pssAnswers[i]===v?'selected':''}" onclick="setPSS(${i},${v},this)">${v}</div>`).join('')}
+      </div>
+      <div class="scale-labels"><span>${LABELS[0]}</span><span>${LABELS[4]}</span></div>
+    `;
+    form.appendChild(div);
+  });
+
+  const answered = pssAnswers.filter(a => a !== -1).length;
+  const progress = Math.round(answered / 10 * 100);
+
+  const footer = document.createElement('div');
+  footer.innerHTML = `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#74c69d;margin-bottom:6px;">
+        <span>Progress</span><span>${answered}/10 terjawab</span>
+      </div>
+      <div style="height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;">
+        <div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .4s;"></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button class="btn-outline" onclick="resetForm()">Reset</button>
+      <button class="btn-primary" onclick="submitPSS()">Hitung Hasil</button>
+    </div>
+  `;
+  form.appendChild(footer);
+}
+
+function setPSS(q, v, el){
+  pssAnswers[q] = v;
+  el.closest('.scale-wrap').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  renderStepper();
+  // update progress bar
+  const answered = pssAnswers.filter(a => a !== -1).length;
+  const progress = Math.round(answered / 10 * 100);
+  const bar = document.querySelector('.card#screening-form div[style*="width:"]');
+  if(bar) bar.style.width = progress + '%';
+  const progText = document.querySelector('.card#screening-form span:last-of-type');
+  renderForm(); // re-render to update progress
+}
+
+function resetForm(){
+  pssAnswers = new Array(10).fill(-1);
+  document.getElementById('screening-result').style.display = 'none';
+  renderStepper();
+  renderForm();
+}
+
+function submitPSS(){
+  if(pssAnswers.includes(-1)){
+    alert('Harap jawab semua pertanyaan terlebih dahulu.');
+    return;
+  }
+  let total = 0;
+  pssAnswers.forEach((v,i) => { total += PSS_REVERSED.includes(i) ? (4-v) : v; });
+
+  let level, colorClass, desc, rec, badge;
+  if(total <= 13){
+    level = 'Stres Rendah 🌿';
+    colorClass = 'low';
+    badge = 'badge-low';
+    desc = `Skor kamu ${total}/40. Kamu dalam kondisi yang cukup baik! Pertahankan kebiasaan positifmu dan terus jaga konsistensi ibadah.`;
+    rec = 'Rekomendasi: Lanjutkan dzikir pagi & petang, jurnal muhasabah harian.';
+  } else if(total <= 26){
+    level = 'Stres Sedang ⚠️';
+    colorClass = 'mid';
+    badge = 'badge-mid';
+    desc = `Skor kamu ${total}/40. Kamu mengalami stres tingkat sedang. Wajar dialami oleh mahasiswa, namun perlu perhatian lebih.`;
+    rec = 'Rekomendasi: Perbanyak istighfar, kurangi multitasking, dan sempatkan olahraga ringan.';
+  } else {
+    level = 'Stres Tinggi 🔴';
+    colorClass = 'high';
+    badge = 'badge-high';
+    desc = `Skor kamu ${total}/40. Kamu mengalami stres yang cukup tinggi. Penting untuk segera mencari dukungan dari orang terpercaya.`;
+    rec = 'Rekomendasi: Hubungi konselor kampus atau ustadz, istirahat lebih banyak, dan perbanyak tawakkal.';
+  }
+
+  const res = document.getElementById('screening-result');
+  res.style.display = 'block';
+  res.innerHTML = `
+    <div class="card-header"><span class="card-title">Hasil Screening Stresmu</span><div class="card-icon"><i class="ti ti-chart-pie"></i></div></div>
+    <div class="result-box ${colorClass}">
+      <div class="result-level">${level}</div>
+      <div style="font-size:28px;font-weight:700;color:#1B4332;margin:6px 0;">${total} <span style="font-size:14px;color:#74c69d;">/ 40</span></div>
+      <div style="height:8px;background:rgba(255,255,255,0.5);border-radius:99px;margin:10px auto;max-width:280px;overflow:hidden;">
+        <div style="height:100%;width:${Math.round(total/40*100)}%;background:#2d6a4f;border-radius:99px;transition:width .6s;"></div>
+      </div>
+      <div class="result-desc">${desc}</div>
+      <div class="result-rec">${rec}</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+      <button class="btn-outline" onclick="resetForm()">Isi Ulang</button>
+      <button class="btn-primary" onclick="saveRiwayat('${level}','${badge}',${total})">Simpan Hasil</button>
+    </div>
+  `;
+  res.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function saveRiwayat(level, badge, score){
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  riwayat.unshift({level, badge, score, date: dateStr});
+  renderRiwayat();
+  alert('Hasil berhasil disimpan!');
+}
+
+function renderRiwayat(){
+  const el = document.getElementById('riwayat-list');
+  if(!riwayat.length){
+    el.innerHTML = '<div style="font-size:12px;color:#95d5b2;text-align:center;padding:16px;">Belum ada riwayat screening</div>';
+    return;
+  }
+  el.innerHTML = riwayat.map(r => `
+    <div class="history-item">
+      <div class="history-date">${r.date}</div>
+      <span class="history-badge ${r.badge}">${r.level}</span>
+      <div style="font-size:12px;color:#52796f;margin-top:4px;">Skor: <b>${r.score}/40</b></div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>

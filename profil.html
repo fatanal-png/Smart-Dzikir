@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;--green-dark:#2d6a4f;--green-mid:#40916c;--green-soft:#52b788;
+      --green-light:#74c69d;--green-pale:#95d5b2;--green-bg:#d8f3dc;--green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;--text-mid:#52796f;--white:#fff;--card-bg:linear-gradient(135deg,#fff,#f6fbf7);--sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+
+    /* SIDEBAR */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:none;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar-sm{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+
+    /* MAIN */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+    .greeting{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .datestr{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+
+    /* CARDS */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+    .grid-full{margin-bottom:18px;}
+
+    /* PROFILE HERO */
+    .profile-hero{background:linear-gradient(120deg,#1B4332 0%,#2d6a4f 50%,#40916c 100%);border-radius:20px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;}
+    .profile-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05);}
+    .profile-hero::after{content:'';position:absolute;right:80px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04);}
+    .avatar-lg{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#52b788,#95d5b2);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,0.3);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s;}
+    .avatar-lg:hover{transform:scale(1.05);}
+    .avatar-lg .avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:18px;}
+    .avatar-lg:hover .avatar-overlay{opacity:1;}
+    .profile-info{flex:1;position:relative;z-index:1;}
+    .profile-name{font-size:22px;font-weight:700;color:#fff;margin-bottom:3px;}
+    .profile-tag{font-size:12px;color:#95d5b2;}
+    .profile-join{font-size:11px;color:#74c69d;margin-top:6px;display:flex;align-items:center;gap:4px;}
+    .profile-badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+    .pbadge{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:600;}
+    .pbadge.green{background:rgba(82,183,136,0.25);color:#d8f3dc;border:.5px solid rgba(116,198,157,0.4);}
+
+    /* FORM */
+    .form-group{margin-bottom:14px;}
+    .form-label{font-size:12px;font-weight:600;color:#52796f;margin-bottom:5px;display:block;}
+    .form-input{width:100%;border:.5px solid #c8e6c9;border-radius:10px;padding:10px 14px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:#1B4332;background:#f9fdf9;outline:none;transition:border-color .15s;}
+    .form-input:focus{border-color:#52b788;background:#fff;}
+    .form-input[readonly]{background:#f0faf2;color:#74c69d;cursor:default;}
+    .form-select{width:100%;border:.5px solid #c8e6c9;border-radius:10px;padding:10px 14px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:#1B4332;background:#f9fdf9;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2374c69d' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+    .form-select:focus{border-color:#52b788;background-color:#fff;}
+
+    /* BUTTONS */
+    .btn-primary{background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(64,145,108,0.35);}
+    .btn-outline{background:transparent;color:#40916c;border:1px solid #74c69d;border-radius:10px;padding:10px 22px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-outline:hover{background:#f0faf2;}
+    .btn-danger{background:transparent;color:#ef4444;border:1px solid #fca5a5;border-radius:10px;padding:10px 22px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
+    .btn-danger:hover{background:#fff1f2;}
+
+    /* PROGRESS */
+    .progress-bar{height:8px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .6s ease;}
+
+    /* STAT CARDS */
+    .stat-mini{text-align:center;padding:14px 10px;}
+    .stat-mini-num{font-size:26px;font-weight:700;color:#1B4332;}
+    .stat-mini-label{font-size:11px;color:#74c69d;margin-top:3px;}
+
+    /* TARGET HARIAN */
+    .target-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:.5px solid #e8f5e9;}
+    .target-row:last-child{border-bottom:none;}
+    .target-name{font-size:13px;font-weight:600;color:#1B4332;}
+    .target-sub{font-size:11px;color:#74c69d;margin-top:2px;}
+    .target-input{width:70px;border:.5px solid #c8e6c9;border-radius:8px;padding:6px 10px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:#1B4332;background:#f9fdf9;outline:none;text-align:center;}
+    .target-input:focus{border-color:#52b788;}
+
+    /* TOGGLE */
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:.5px solid #e8f5e9;}
+    .toggle-row:last-child{border-bottom:none;}
+    .toggle{position:relative;width:40px;height:22px;flex-shrink:0;}
+    .toggle input{opacity:0;width:0;height:0;}
+    .toggle-slider{position:absolute;inset:0;background:#c8e6c9;border-radius:99px;cursor:pointer;transition:.3s;}
+    .toggle-slider:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;}
+    .toggle input:checked + .toggle-slider{background:#52b788;}
+    .toggle input:checked + .toggle-slider:before{transform:translateX(18px);}
+    .toggle-label{font-size:13px;font-weight:600;color:#1B4332;}
+    .toggle-sub{font-size:11px;color:#74c69d;margin-top:2px;}
+
+    /* ACHIEVEMENT */
+    .achievement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px;}
+    .ach-item{text-align:center;padding:12px 8px;border-radius:12px;border:.5px solid #c8e6c9;background:#fff;}
+    .ach-item.unlocked{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-color:#74c69d;}
+    .ach-item.locked{opacity:.4;filter:grayscale(1);}
+    .ach-icon{font-size:24px;margin-bottom:4px;}
+    .ach-name{font-size:10px;font-weight:600;color:#1B4332;}
+    .ach-desc{font-size:9px;color:#74c69d;margin-top:2px;}
+
+    /* SAVE MSG */
+    .save-msg{font-size:12px;color:#52b788;text-align:center;margin-top:8px;min-height:16px;transition:opacity .3s;}
+
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+    <a class="nav-item active" href="profil.html"><i class="ti ti-user"></i> Profil</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar-sm" id="sidebar-avatar">A</div>
+      <div>
+        <div style="font-size:13px;color:#d8f3dc;font-weight:600;" id="sidebar-name">Ahmad Fauzi</div>
+        <div style="font-size:11px;color:#95d5b2;" id="sidebar-role">Mahasiswa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="greeting">Profil & Pengaturan 👤</div>
+      <div class="datestr" id="datestr"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE HERO -->
+  <div class="profile-hero">
+    <div class="avatar-lg" onclick="changeAvatar()" title="Ganti foto profil">
+      <span id="avatar-letter">A</span>
+      <div class="avatar-overlay"><i class="ti ti-camera"></i></div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-name" id="hero-name">Ahmad Fauzi</div>
+      <div class="profile-tag" id="hero-role">🎓 Mahasiswa • Universitas Islam Indonesia</div>
+      <div class="profile-join"><i class="ti ti-calendar" style="font-size:12px;"></i> <span id="hero-join">Bergabung Mei 2026</span></div>
+      <div class="profile-badges">
+        <span class="pbadge green">🔥 12 Hari Streak</span>
+        <span class="pbadge green">📿 4.821 Dzikir</span>
+        <span class="pbadge green">⭐ Konsisten</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATISTIK RINGKAS -->
+  <div class="card grid-full" style="margin-bottom:18px;">
+    <div class="card-header">
+      <span class="card-title">Ringkasan Ibadah</span>
+      <div class="card-icon"><i class="ti ti-chart-bar"></i></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:10px;overflow:hidden;border:.5px solid #e8f5e9;">
+      <div class="stat-mini" style="border-right:.5px solid #e8f5e9;">
+        <div class="stat-mini-num">12</div>
+        <div class="stat-mini-label">🔥 Streak Hari</div>
+      </div>
+      <div class="stat-mini" style="border-right:.5px solid #e8f5e9;">
+        <div class="stat-mini-num">4.821</div>
+        <div class="stat-mini-label">📿 Total Dzikir</div>
+      </div>
+      <div class="stat-mini" style="border-right:.5px solid #e8f5e9;">
+        <div class="stat-mini-num">32</div>
+        <div class="stat-mini-label">🕌 Sholat Minggu Ini</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-num">7</div>
+        <div class="stat-mini-label">📓 Jurnal</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#52796f;margin-bottom:6px;">
+        <span>Progress Target Bulanan</span><span style="color:#52b788;font-weight:600;">54%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:54%;"></div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- DATA DIRI -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Data Diri</span>
+        <div class="card-icon"><i class="ti ti-user-edit"></i></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nama Lengkap</label>
+        <input class="form-input" id="inp-nama" type="text" value="Ahmad Fauzi" oninput="previewProfile()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="inp-email" type="email" value="ahmad.fauzi@uii.ac.id">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Peran / Status</label>
+        <select class="form-select" id="inp-role" onchange="previewProfile()">
+          <option value="Mahasiswa" selected>🎓 Mahasiswa</option>
+          <option value="Santri">🕌 Santri</option>
+          <option value="Guru / Dosen">👨‍🏫 Guru / Dosen</option>
+          <option value="Karyawan">💼 Karyawan</option>
+          <option value="Ibu Rumah Tangga">🏠 Ibu Rumah Tangga</option>
+          <option value="Lainnya">✨ Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Institusi / Universitas</label>
+        <input class="form-input" id="inp-institusi" type="text" value="Universitas Islam Indonesia" oninput="previewProfile()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kota</label>
+        <input class="form-input" id="inp-kota" type="text" value="Yogyakarta">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button class="btn-outline" onclick="resetForm()">Reset</button>
+        <button class="btn-primary" onclick="saveProfile()">Simpan</button>
+      </div>
+      <div class="save-msg" id="save-msg"></div>
+    </div>
+
+    <!-- TARGET HARIAN -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Target Harian</span>
+          <div class="card-icon"><i class="ti ti-target"></i></div>
+        </div>
+        <div class="target-row">
+          <div>
+            <div class="target-name">📿 Dzikir</div>
+            <div class="target-sub">Total hitungan per hari</div>
+          </div>
+          <input class="target-input" id="t-dzikir" type="number" value="300" min="33" max="9999">
+        </div>
+        <div class="target-row">
+          <div>
+            <div class="target-name">🕌 Sholat</div>
+            <div class="target-sub">Waktu sholat per hari</div>
+          </div>
+          <input class="target-input" id="t-sholat" type="number" value="5" min="1" max="5">
+        </div>
+        <div class="target-row">
+          <div>
+            <div class="target-name">📖 Al-Quran</div>
+            <div class="target-sub">Halaman per hari</div>
+          </div>
+          <input class="target-input" id="t-quran" type="number" value="1" min="1" max="100">
+        </div>
+        <div class="target-row">
+          <div>
+            <div class="target-name">📓 Muhasabah</div>
+            <div class="target-sub">Kali per minggu</div>
+          </div>
+          <input class="target-input" id="t-muhasabah" type="number" value="3" min="1" max="7">
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button class="btn-primary" onclick="saveTargets()">Simpan Target</button>
+        </div>
+        <div class="save-msg" id="target-msg"></div>
+      </div>
+
+      <!-- NOTIFIKASI -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Notifikasi & Pengingat</span>
+          <div class="card-icon"><i class="ti ti-bell"></i></div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Pengingat Sholat</div>
+            <div class="toggle-sub">Notifikasi 10 menit sebelum</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Pengingat Dzikir Pagi</div>
+            <div class="toggle-sub">Setiap hari jam 05:00</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Pengingat Dzikir Petang</div>
+            <div class="toggle-sub">Setiap hari jam 16:00</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Pengingat Muhasabah</div>
+            <div class="toggle-sub">Setiap malam jam 21:00</div>
+          </div>
+          <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENCAPAIAN -->
+  <div class="card grid-full">
+    <div class="card-header">
+      <span class="card-title">Pencapaian (Badges)</span>
+      <div class="card-icon"><i class="ti ti-award"></i></div>
+    </div>
+    <div class="achievement-grid">
+      <div class="ach-item unlocked">
+        <div class="ach-icon">🌟</div>
+        <div class="ach-name">Pemula Dzikir</div>
+        <div class="ach-desc">100 dzikir pertama</div>
+      </div>
+      <div class="ach-item unlocked">
+        <div class="ach-icon">🔥</div>
+        <div class="ach-name">Streak 7 Hari</div>
+        <div class="ach-desc">Ibadah 7 hari berturut</div>
+      </div>
+      <div class="ach-item unlocked">
+        <div class="ach-icon">🕌</div>
+        <div class="ach-name">Sholat Sempurna</div>
+        <div class="ach-desc">5 waktu dalam sehari</div>
+      </div>
+      <div class="ach-item unlocked">
+        <div class="ach-icon">📿</div>
+        <div class="ach-name">Dzikir 1000x</div>
+        <div class="ach-desc">Total 1.000 dzikir</div>
+      </div>
+      <div class="ach-item locked">
+        <div class="ach-icon">💎</div>
+        <div class="ach-name">Streak 30 Hari</div>
+        <div class="ach-desc">Ibadah 30 hari berturut</div>
+      </div>
+      <div class="ach-item locked">
+        <div class="ach-icon">🌙</div>
+        <div class="ach-name">Ramadhan Mode</div>
+        <div class="ach-desc">Aktif selama Ramadhan</div>
+      </div>
+      <div class="ach-item locked">
+        <div class="ach-icon">📖</div>
+        <div class="ach-name">Hafidz Dzikir</div>
+        <div class="ach-desc">10.000 total dzikir</div>
+      </div>
+      <div class="ach-item locked">
+        <div class="ach-icon">🤲</div>
+        <div class="ach-name">Muhasabah Rutin</div>
+        <div class="ach-desc">30 jurnal tersimpan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEAMANAN & AKUN -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Ubah Password</span>
+        <div class="card-icon"><i class="ti ti-lock"></i></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password Lama</label>
+        <input class="form-input" type="password" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password Baru</label>
+        <input class="form-input" type="password" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Konfirmasi Password Baru</label>
+        <input class="form-input" type="password" placeholder="••••••••">
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn-primary" onclick="showMsg('pw-msg','Password berhasil diubah! 🔒')">Ubah Password</button>
+      </div>
+      <div class="save-msg" id="pw-msg"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Pengaturan Akun</span>
+        <div class="card-icon"><i class="ti ti-settings"></i></div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Mode Privat</div>
+          <div class="toggle-sub">Sembunyikan statistik dari publik</div>
+        </div>
+        <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Backup Data Otomatis</div>
+          <div class="toggle-sub">Sinkron ke cloud setiap hari</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Tema Gelap</div>
+          <div class="toggle-sub">Aktifkan mode malam</div>
+        </div>
+        <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+      </div>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-outline" style="width:100%;text-align:left;display:flex;align-items:center;gap:8px;" onclick="showMsg('acc-msg','Data berhasil diekspor! 📊')">
+          <i class="ti ti-download"></i> Ekspor Data Ibadah
+        </button>
+        <button class="btn-danger" style="width:100%;text-align:left;display:flex;align-items:center;gap:8px;" onclick="confirmLogout()">
+          <i class="ti ti-logout"></i> Keluar dari Akun
+        </button>
+      </div>
+      <div class="save-msg" id="acc-msg"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// DATE
+window.onload = () => {
+  const now = new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+  document.getElementById('hero-join').textContent = 'Bergabung '+months[now.getMonth()]+' '+now.getFullYear();
+};
+
+// PREVIEW PROFIL REALTIME
+function previewProfile() {
+  const nama = document.getElementById('inp-nama').value || 'Nama';
+  const role = document.getElementById('inp-role').options[document.getElementById('inp-role').selectedIndex].text;
+  const institusi = document.getElementById('inp-institusi').value;
+  document.getElementById('hero-name').textContent = nama;
+  document.getElementById('hero-role').textContent = role + (institusi ? ' • ' + institusi : '');
+  document.getElementById('avatar-letter').textContent = nama.charAt(0).toUpperCase();
+  document.getElementById('sidebar-name').textContent = nama;
+  document.getElementById('sidebar-avatar').textContent = nama.charAt(0).toUpperCase();
+  document.getElementById('sidebar-role').textContent = role.replace(/[^\w\s]/gi,'').trim();
+}
+
+// SAVE PROFIL
+function saveProfile() {
+  showMsg('save-msg', 'Profil berhasil disimpan! ✅');
+  previewProfile();
+}
+
+// RESET FORM
+function resetForm() {
+  document.getElementById('inp-nama').value = 'Ahmad Fauzi';
+  document.getElementById('inp-email').value = 'ahmad.fauzi@uii.ac.id';
+  document.getElementById('inp-role').value = 'Mahasiswa';
+  document.getElementById('inp-institusi').value = 'Universitas Islam Indonesia';
+  document.getElementById('inp-kota').value = 'Yogyakarta';
+  previewProfile();
+}
+
+// SAVE TARGETS
+function saveTargets() {
+  showMsg('target-msg', 'Target harian berhasil diperbarui! 🎯');
+}
+
+// SHOW MSG HELPER
+function showMsg(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.opacity = '1';
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.textContent = '', 300); }, 2500);
+}
+
+// CHANGE AVATAR
+function changeAvatar() {
+  const colors = [
+    'linear-gradient(135deg,#52b788,#95d5b2)',
+    'linear-gradient(135deg,#2d6a4f,#52b788)',
+    'linear-gradient(135deg,#40916c,#74c69d)',
+    'linear-gradient(135deg,#1B4332,#40916c)',
+    'linear-gradient(135deg,#74c69d,#d8f3dc)',
+  ];
+  const el = document.querySelector('.avatar-lg');
+  const cur = el.dataset.colorIdx || 0;
+  const next = (parseInt(cur) + 1) % colors.length;
+  el.style.background = colors[next];
+  el.dataset.colorIdx = next;
+}
+
+// LOGOUT
+function confirmLogout() {
+  if(confirm('Yakin ingin keluar dari akun?')) {
+    alert('Sampai jumpa! Semoga ibadahmu selalu istiqomah 🌿');
+    // window.location.href = 'index.html';
+  }
+}
+</script>
+</body>
+</html>

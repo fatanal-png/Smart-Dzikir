@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dzikir Digital — Smart Dzikir</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --green-darkest:#1B4332;
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-soft:#52b788;
+      --green-light:#74c69d;
+      --green-pale:#95d5b2;
+      --green-bg:#d8f3dc;
+      --green-bglite:#f0faf2;
+      --text-dark:#1a3a1a;
+      --text-mid:#52796f;
+      --text-soft:#74c69d;
+      --white:#fff;
+      --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
+      --sidebar-w:224px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
+
+    /* ===== SIDEBAR ===== */
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
+    .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
+    .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
+    .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:none;}
+    .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
+    .nav-item i{font-size:17px;flex-shrink:0;}
+    .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
+    .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .usertag{font-size:11px;color:#95d5b2;}
+
+    /* ===== MAIN ===== */
+    .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+    .greeting{font-size:22px;font-weight:700;color:var(--green-darkest);}
+    .datestr{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+    .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;}
+    .notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#52b788;border-radius:50%;border:1.5px solid #fff;}
+
+    /* ===== CARDS ===== */
+    .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
+    .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
+    .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
+    .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+
+    /* ===== GRIDS ===== */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+    .grid-full{margin-bottom:18px;}
+
+    /* ===== PROGRESS ===== */
+    .progress-bar{height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .5s ease;}
+
+    /* ===== TABS ===== */
+    .tabs{display:flex;gap:6px;margin-bottom:16px;background:#e8f5e9;border-radius:12px;padding:4px;}
+    .tab{flex:1;padding:8px;border-radius:9px;border:none;background:none;font-size:12.5px;font-family:'Plus Jakarta Sans',sans-serif;color:#52796f;cursor:pointer;font-weight:500;transition:all .15s;}
+    .tab.active{background:#fff;color:#1B4332;font-weight:700;box-shadow:0 1px 6px rgba(27,67,50,0.1);}
+
+    /* ===== DZIKIR ===== */
+    .dzikir-arab{font-family:'Amiri',serif;font-size:28px;color:#1B4332;text-align:center;margin:10px 0 4px;line-height:1.7;direction:rtl;}
+    .dzikir-latin{font-size:13px;color:#40916c;text-align:center;font-weight:500;}
+    .dzikir-arti{font-size:12px;color:#74c69d;text-align:center;margin-top:2px;margin-bottom:14px;}
+    .dzikir-keutamaan{font-size:11.5px;color:#52796f;text-align:center;background:#f0faf2;border-radius:8px;padding:8px 12px;margin-bottom:12px;line-height:1.6;border:.5px solid #d8f3dc;font-style:italic;}
+    .counter-wrap{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0;}
+    .counter-num{font-size:52px;font-weight:700;color:#1B4332;min-width:90px;text-align:center;transition:transform .1s;}
+    .counter-num.bump{transform:scale(1.15);}
+    .counter-btn{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .15s;background:#e8f5e9;color:#2d6a4f;}
+    .counter-btn:hover{background:#d8f3dc;}
+    .counter-btn.main{background:linear-gradient(135deg,#52b788,#40916c);color:#fff;width:64px;height:64px;font-size:26px;box-shadow:0 4px 18px rgba(82,183,136,0.45);}
+    .counter-btn.main:hover{transform:scale(1.07);}
+    .counter-btn.main:active{transform:scale(0.97);}
+    .dzikir-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:420px;overflow-y:auto;padding-right:4px;}
+    .dzikir-item{padding:10px 14px;border-radius:10px;border:.5px solid #c8e6c9;background:#fff;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:space-between;}
+    .dzikir-item:hover{background:#f0faf2;border-color:#74c69d;}
+    .dzikir-item.active{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-color:#52b788;}
+    .dzikir-item.done-item{opacity:.55;}
+    .dzikir-item-name{font-size:13px;font-weight:600;color:#1B4332;}
+    .dzikir-item-arab{font-family:'Amiri',serif;font-size:14px;color:#40916c;}
+    .dzikir-badge{font-size:10px;color:#74c69d;background:#e8f5e9;padding:2px 8px;border-radius:99px;white-space:nowrap;}
+    .dzikir-badge.done{background:#d8f3dc;color:#2d6a4f;}
+
+    /* ===== MOOD RECOMMENDATION ===== */
+    .mood-rec-banner{border-radius:14px;padding:16px 18px;margin-bottom:16px;border:.5px solid transparent;position:relative;overflow:hidden;}
+    .mood-rec-banner::before{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;opacity:.15;}
+    .mood-rec-title{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+    .mood-rec-desc{font-size:12.5px;line-height:1.6;}
+    .mood-rec-ayat{font-family:'Amiri',serif;font-size:16px;margin-top:8px;direction:rtl;text-align:right;}
+    .mood-rec-src{font-size:11px;margin-top:3px;text-align:right;}
+
+    /* ===== MOOD PICKER (untuk rekomendasi) ===== */
+    .mood-selector{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+    .mood-chip{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;border:.5px solid #c8e6c9;background:#fff;cursor:pointer;transition:all .15s;font-size:12.5px;color:#52796f;font-weight:500;}
+    .mood-chip:hover{background:#f0faf2;border-color:#74c69d;}
+    .mood-chip.active{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-color:#52b788;color:#1B4332;font-weight:700;}
+    .mood-chip-icon{font-size:16px;}
+
+    /* ===== COMPLETION ===== */
+    .completion-badge{display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);border-radius:12px;margin-top:8px;text-align:center;}
+    .completion-badge.show{display:flex;}
+    .completion-badge-icon{font-size:32px;margin-bottom:6px;}
+    .completion-badge-text{font-size:13px;font-weight:700;color:#1B4332;}
+    .completion-badge-sub{font-size:12px;color:#52796f;margin-top:3px;}
+
+    /* ===== TOTAL COUNTER ===== */
+    .total-bar{display:flex;align-items:center;justify-content:space-between;background:#f0faf2;border-radius:10px;padding:10px 14px;margin-bottom:12px;border:.5px solid #d8f3dc;}
+    .total-label{font-size:11px;color:#74c69d;font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+    .total-num{font-size:18px;font-weight:700;color:#1B4332;}
+
+    /* scrollbar */
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-title">☪ Smart Dzikir</div>
+    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Utama</div>
+    <a class="nav-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+    <a class="nav-item active" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+    <div class="nav-section">Kesehatan Mental</div>
+    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+    <div class="nav-section">Lainnya</div>
+    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+  </nav>
+  <div class="user-area">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar">A</div>
+      <div>
+        <div class="username">Ahmad Fauzi</div>
+        <div class="usertag">Mahasiswa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="greeting">Dzikir Digital 📿</div>
+      <div class="datestr" id="datestr"></div>
+    </div>
+    <div class="notif-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
+  </div>
+
+  <!-- MOOD RECOMMENDATION SECTION -->
+  <div class="card grid-full">
+    <div class="card-header">
+      <span class="card-title">Bagaimana perasaanmu sekarang?</span>
+      <div class="card-icon"><i class="ti ti-heart"></i></div>
+    </div>
+    <div class="mood-selector" id="mood-selector">
+      <div class="mood-chip" onclick="selectMood('bahagia',this)"><span class="mood-chip-icon">😊</span> Bahagia</div>
+      <div class="mood-chip" onclick="selectMood('tenang',this)"><span class="mood-chip-icon">😌</span> Tenang</div>
+      <div class="mood-chip" onclick="selectMood('sedih',this)"><span class="mood-chip-icon">😢</span> Sedih</div>
+      <div class="mood-chip" onclick="selectMood('stres',this)"><span class="mood-chip-icon">😤</span> Stres</div>
+      <div class="mood-chip" onclick="selectMood('cemas',this)"><span class="mood-chip-icon">😰</span> Cemas</div>
+      <div class="mood-chip" onclick="selectMood('marah',this)"><span class="mood-chip-icon">😠</span> Marah</div>
+      <div class="mood-chip" onclick="selectMood('lelah',this)"><span class="mood-chip-icon">😔</span> Lelah</div>
+      <div class="mood-chip" onclick="selectMood('bersyukur',this)"><span class="mood-chip-icon">🤲</span> Bersyukur</div>
+    </div>
+    <div id="mood-rec-banner" style="display:none;"></div>
+  </div>
+
+  <!-- TABS + DZIKIR UTAMA -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('pagi',this)">🌅 Dzikir Pagi</button>
+    <button class="tab" onclick="switchTab('petang',this)">🌆 Dzikir Petang</button>
+    <button class="tab" onclick="switchTab('bebas',this)">📿 Dzikir Bebas</button>
+    <button class="tab" onclick="switchTab('mood',this)" id="tab-mood" style="display:none;">💚 Sesuai Mood</button>
+  </div>
+
+  <div class="grid-2">
+    <!-- KIRI: DAFTAR DZIKIR -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title" id="list-title">Pilih Dzikir Pagi</span>
+        <div class="card-icon"><i class="ti ti-list"></i></div>
+      </div>
+      <div class="total-bar">
+        <span class="total-label">Total dzikir hari ini</span>
+        <span class="total-num" id="total-today">0x</span>
+      </div>
+      <div class="dzikir-list" id="dzikir-list"></div>
+    </div>
+
+    <!-- KANAN: COUNTER -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Dzikir Aktif</span>
+        <div class="card-icon"><i class="ti ti-player-play"></i></div>
+      </div>
+      <div class="dzikir-arab" id="dz-arab" style="color:#95d5b2;font-size:22px;">بِسْمِ اللَّهِ</div>
+      <div class="dzikir-latin" id="dz-latin" style="color:#95d5b2;">Pilih dzikir di sebelah kiri</div>
+      <div class="dzikir-arti" id="dz-arti"></div>
+      <div class="dzikir-keutamaan" id="dz-keutamaan" style="display:none;"></div>
+      <div class="counter-wrap">
+        <button class="counter-btn" onclick="resetCounter()" title="Reset"><i class="ti ti-refresh"></i></button>
+        <div class="counter-num" id="counter">0</div>
+        <button class="counter-btn main" onclick="tapDzikir()" title="Tap dzikir"><i class="ti ti-plus"></i></button>
+      </div>
+      <div style="font-size:12px;color:#74c69d;text-align:center;margin-bottom:8px;" id="target-txt">Pilih dzikir terlebih dahulu</div>
+      <div class="progress-bar"><div class="progress-fill" id="dz-progress" style="width:0%"></div></div>
+
+      <div class="completion-badge" id="completion-badge">
+        <div class="completion-badge-icon">🎉</div>
+        <div class="completion-badge-text">Alhamdulillah! Target tercapai</div>
+        <div class="completion-badge-sub">Semoga dzikir ini mendekatkan kita kepada Allah 🌿</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ===== DATA DZIKIR =====
+const DZIKIR_PAGI = [
+  {arab:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',latin:"A'udzubillahi minasy-syaithanir rajim",arti:'Aku berlindung kepada Allah dari setan yang terkutuk',target:3,keutamaan:'Perlindungan dari gangguan setan di pagi hari.'},
+  {arab:'آيَةُ الْكُرْسِي',latin:'Ayat Kursi (QS. Al-Baqarah: 255)',arti:'Bacaan penjaga diri dari jin dan setan',target:1,keutamaan:'Barangsiapa membaca Ayat Kursi setiap pagi, ia akan selalu dalam penjagaan Allah. (HR. Al-Hakim)'},
+  {arab:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',latin:'Subhanallahi wa bihamdih',arti:'Maha Suci Allah dan segala puji bagi-Nya',target:100,keutamaan:'Siapa yang mengucapkan ini 100x di pagi hari, dosa-dosanya diampuni walaupun sebanyak buih lautan. (HR. Muslim)'},
+  {arab:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',latin:'Laa ilaaha illallah wahdahu laa syariika lah',arti:'Tiada Tuhan selain Allah, Dia sendiri, tiada sekutu bagi-Nya',target:10,keutamaan:'Seperti memerdekakan 4 orang budak dari keturunan Nabi Ismail, ditulis 100 kebaikan. (HR. Bukhari)'},
+  {arab:'اللَّهُ أَكْبَرُ',latin:'Allahu Akbar',arti:'Allah Maha Besar',target:33,keutamaan:'Kalimat yang dicintai Allah dan menjadi perhiasan di surga.'},
+  {arab:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ',latin:"Astaghfirullahal 'adzim",arti:'Aku memohon ampun kepada Allah Yang Maha Agung',target:33,keutamaan:'Istighfar di pagi hari menghapus dosa-dosa malam dan membuka pintu rezeki.'},
+  {arab:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ',latin:"Allahumma anta rabbi laa ilaaha illa anta",arti:'Ya Allah, Engkau adalah Tuhanku, tiada Tuhan selain Engkau',target:1,keutamaan:'Sayyidul Istighfar — Pemimpin bacaan istighfar. Jika dibaca pagi lalu meninggal, masuk surga. (HR. Bukhari)'},
+];
+
+const DZIKIR_PETANG = [
+  {arab:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ',latin:'Amsayna wa amsal mulku lillah',arti:'Kami memasuki petang hari dan segala kekuasaan hanya milik Allah',target:1,keutamaan:'Dzikir pembuka petang yang diajarkan Nabi ﷺ.'},
+  {arab:'سُبْحَانَ اللَّهِ',latin:'Subhanallah',arti:'Maha Suci Allah',target:33,keutamaan:'Kalimat yang ringan di lisan, berat di timbangan, dicintai Allah Yang Maha Pengasih. (HR. Bukhari)'},
+  {arab:'الْحَمْدُ لِلَّهِ',latin:'Alhamdulillah',arti:'Segala puji bagi Allah',target:33,keutamaan:'Kalimat yang paling dicintai Allah setelah Subhanallah.'},
+  {arab:'اللَّهُ أَكْبَرُ',latin:'Allahu Akbar',arti:'Allah Maha Besar',target:33,keutamaan:'Kalimat takbir yang mengisi langit dan bumi dengan kemuliaan.'},
+  {arab:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',latin:'La hawla wa la quwwata illa billah',arti:'Tiada daya dan kekuatan kecuali dengan pertolongan Allah',target:10,keutamaan:'Obat dari 99 penyakit, yang paling ringan adalah kegelisahan. (HR. Thabrani)'},
+  {arab:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',latin:"Hasbunallah wa ni'mal wakil",arti:'Cukuplah Allah sebagai penolong kami',target:7,keutamaan:'Kalimat yang diucapkan Nabi Ibrahim saat dilempar ke api. Allah menjadi pelindung terbaik.'},
+  {arab:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ',latin:"Bismillahilladzi la yadhurru",arti:'Dengan nama Allah yang tidak memberi mudharat',target:3,keutamaan:'Barangsiapa membaca ini 3x pagi dan petang, tidak ada sesuatu pun yang memudharatinya. (HR. Abu Dawud)'},
+];
+
+const DZIKIR_BEBAS = [
+  {arab:'سُبْحَانَ اللَّهِ',latin:'Subhanallah',arti:'Maha Suci Allah',target:33,keutamaan:'Kalimat yang ringan di lisan namun berat di timbangan amal.'},
+  {arab:'الْحَمْدُ لِلَّهِ',latin:'Alhamdulillah',arti:'Segala puji bagi Allah',target:33,keutamaan:'Kalimat syukur yang mengundang bertambahnya nikmat Allah.'},
+  {arab:'اللَّهُ أَكْبَرُ',latin:'Allahu Akbar',arti:'Allah Maha Besar',target:33,keutamaan:'Kalimat kebesaran Allah yang memenuhi seluruh penjuru langit.'},
+  {arab:'لَا إِلَهَ إِلَّا اللَّهُ',latin:'Laa ilaaha illallah',arti:'Tiada Tuhan selain Allah',target:100,keutamaan:'Kalimat terbaik yang diucapkan oleh para nabi. Menghapus dosa sebanyak buih lautan.'},
+  {arab:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ',latin:"Astaghfirullahal 'adzim",arti:'Aku memohon ampun kepada Allah Yang Maha Agung',target:70,keutamaan:'Nabi ﷺ beristighfar lebih dari 70x setiap hari. Membuka pintu rezeki dan menghilangkan kesedihan.'},
+  {arab:'صَلَّى اللَّهُ عَلَى مُحَمَّد',latin:"Shallallahu 'ala Muhammad",arti:'Semoga Allah bershalawat kepada Muhammad',target:100,keutamaan:'Satu shalawat dibalas dengan 10 rahmat, dihapus 10 dosa, diangkat 10 derajat. (HR. Ahmad)'},
+  {arab:'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ',latin:'Subhanallah walhamdulillah wa laa ilaaha illallah wallahu akbar',arti:'Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, Allah Maha Besar',target:33,keutamaan:'Empat kalimat yang lebih dicintai Allah daripada seluruh isi dunia. (HR. Muslim)'},
+];
+
+// ===== DATA REKOMENDASI MOOD =====
+const MOOD_REC = {
+  sedih: {
+    color:'#3b82f6',bg:'linear-gradient(135deg,#eff6ff,#dbeafe)',border:'#bfdbfe',textColor:'#1e3a5f',
+    icon:'💙',
+    title:'Dzikir untuk Hati yang Sedih',
+    desc:'Kesedihan adalah ujian dari Allah. Ingatlah, "Sesungguhnya bersama kesulitan ada kemudahan" (QS. Al-Insyirah: 5-6).',
+    ayat:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+    ayatLatin:'La hawla wa la quwwata illa billah',
+    ayatArti:'Tiada daya dan kekuatan kecuali dengan pertolongan Allah',
+    src:'(HR. Thabrani — obat dari 99 penyakit, paling ringan adalah kegelisahan)',
+    dzikir:[
+      {arab:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',latin:'La hawla wa la quwwata illa billah',arti:'Tiada daya dan kekuatan kecuali dengan pertolongan Allah',target:100,keutamaan:'Obat dari 99 penyakit, yang paling ringan adalah kegelisahan dan kesedihan.'},
+      {arab:'اللَّهُمَّ إِنِّي عَبْدُكَ',latin:"Allahumma inni 'abduk",arti:'Ya Allah, sungguh aku adalah hamba-Mu',target:1,keutamaan:'Doa menghilangkan kesedihan yang diajarkan Rasulullah ﷺ. Tidak ada seorangpun yang membacanya kecuali Allah gantikan kesedihannya dengan kegembiraan.'},
+      {arab:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',latin:"Hasbunallah wa ni'mal wakil",arti:'Cukuplah Allah sebagai penolong kami',target:7,keutamaan:'Kalimat Nabi Ibrahim saat menghadapi ujian terberat. Allah adalah sebaik-baik pelindung.'},
+      {arab:'إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ',latin:"Inna lillahi wa inna ilaihi raji'un",arti:'Sesungguhnya kami milik Allah dan kepada-Nya kami kembali',target:10,keutamaan:'Allah akan memberi rahmat, berkah, dan petunjuk bagi yang mengucapkannya dalam musibah. (QS. Al-Baqarah: 156)'},
+    ]
+  },
+  stres: {
+    color:'#f59e0b',bg:'linear-gradient(135deg,#fffbeb,#fef3c7)',border:'#fde68a',textColor:'#78350f',
+    icon:'🌿',
+    title:'Dzikir untuk Meredakan Stres',
+    desc:'Stres adalah sinyal untuk berhenti sejenak dan kembali kepada Allah. Ingat Allah, hati menjadi tenang.',
+    ayat:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
+    ayatLatin:'Alaa bidzikrillaahi tathma-innal quluub',
+    ayatArti:'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram',
+    src:'(QS. Ar-Ra\'d: 28)',
+    dzikir:[
+      {arab:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ',latin:"Astaghfirullahal 'adzim",arti:'Aku memohon ampun kepada Allah Yang Maha Agung',target:70,keutamaan:'Istighfar adalah kunci kelapangan. Siapa memperbanyak istighfar, Allah beri jalan keluar dari setiap kesempitan.'},
+      {arab:'لَا إِلَهَ إِلَّا اللَّهُ',latin:'Laa ilaaha illallah',arti:'Tiada Tuhan selain Allah',target:100,keutamaan:'Dzikir terbaik yang menenangkan jiwa dan mengingatkan kita bahwa hanya Allah yang Maha Kuasa.'},
+      {arab:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',latin:'Subhanallahi wa bihamdih',arti:'Maha Suci Allah dan segala puji bagi-Nya',target:100,keutamaan:'Menghapus dosa sebanyak buih lautan. Ringan di lisan, berat di timbangan.'},
+      {arab:'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا',latin:"Allahumma laa sahla illa maa ja'altahu sahla",arti:'Ya Allah, tidak ada kemudahan kecuali yang Engkau jadikan mudah',target:3,keutamaan:'Doa memohon kemudahan dari Allah atas segala urusan yang terasa berat.'},
+    ]
+  },
+  cemas: {
+    color:'#8b5cf6',bg:'linear-gradient(135deg,#f5f3ff,#ede9fe)',border:'#c4b5fd',textColor:'#4c1d95',
+    icon:'🕊️',
+    title:'Dzikir untuk Menenangkan Kecemasan',
+    desc:'Kecemasan datang karena kita lupa bahwa Allah Maha Mengatur segalanya. Serahkan urusanmu kepada-Nya.',
+    ayat:'وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا',
+    ayatLatin:"Wa tawakkal 'alallah, wa kafaa billahi wakiilaa",
+    ayatArti:'Dan bertawakkallah kepada Allah, cukuplah Allah sebagai pelindung',
+    src:'(QS. An-Nisa: 81)',
+    dzikir:[
+      {arab:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ',latin:"Hasbiyallah laa ilaaha illa huwa 'alaihi tawakkaltu",arti:'Cukuplah Allah bagiku, tiada Tuhan selain Dia, kepada-Nya aku bertawakkal',target:7,keutamaan:'Barangsiapa membaca ini 7x pagi dan petang, Allah cukupkan semua urusannya. (HR. Abu Dawud)'},
+      {arab:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',latin:'La hawla wa la quwwata illa billah',arti:'Tiada daya dan kekuatan kecuali dengan pertolongan Allah',target:40,keutamaan:'Harta karun surga yang mengingatkan kita bahwa semua kekuatan hanya dari Allah.'},
+      {arab:'رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا',latin:"Radhiitu billaahi rabban wa bil-islaami diinaa",arti:'Aku ridha Allah sebagai Tuhanku dan Islam sebagai agamaku',target:3,keutamaan:'Siapa membaca ini 3x saat pagi dan petang, berhak mendapat keridhaan Allah. (HR. Ahmad)'},
+      {arab:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ',latin:"Allahumma inni a'uudzubika minal hammi wal hazani",arti:'Ya Allah, aku berlindung kepada-Mu dari kegelisahan dan kesedihan',target:3,keutamaan:'Doa Nabi ﷺ untuk berlindung dari kegelisahan, kecemasan, dan rasa takut.'},
+    ]
+  },
+  marah: {
+    color:'#ef4444',bg:'linear-gradient(135deg,#fff1f2,#ffe4e6)',border:'#fecdd3',textColor:'#7f1d1d',
+    icon:'❄️',
+    title:'Dzikir untuk Meredam Amarah',
+    desc:'Marah adalah bara api. Padamkan dengan mengingat Allah. Nabi ﷺ bersabda: "Jika marah, bacalah ta\'awudz."',
+    ayat:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+    ayatLatin:"A'uudzubillahi minasy-syaithanir rajiim",
+    ayatArti:'Aku berlindung kepada Allah dari setan yang terkutuk',
+    src:'(HR. Bukhari & Muslim — diajarkan Nabi ﷺ saat marah)',
+    dzikir:[
+      {arab:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',latin:"A'uudzubillahi minasy-syaithanir rajiim",arti:'Aku berlindung kepada Allah dari setan yang terkutuk',target:3,keutamaan:'Diajarkan Nabi ﷺ khusus saat marah. Marah berasal dari setan, dan ta\'awudz adalah tamengnya.'},
+      {arab:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ',latin:"Astaghfirullahal 'adzim",arti:'Aku memohon ampun kepada Allah Yang Maha Agung',target:33,keutamaan:'Istighfar meredakan api kemarahan dan mengingatkan kita akan kelemahan sebagai hamba.'},
+      {arab:'سُبْحَانَ اللَّهِ',latin:'Subhanallah',arti:'Maha Suci Allah',target:33,keutamaan:'Kalimat yang membawa ketenangan jiwa dan mengalihkan fokus dari amarah kepada keagungan Allah.'},
+      {arab:'الصَّلَاةُ عَلَى النَّبِيِّ',latin:"Shallallahu 'ala an-nabi",arti:'Shalawat kepada Nabi',target:10,keutamaan:'Shalawat meredakan amarah dan mendatangkan ketenangan serta syafaat Nabi ﷺ.'},
+    ]
+  },
+  lelah: {
+    color:'#0891b2',bg:'linear-gradient(135deg,#ecfeff,#cffafe)',border:'#a5f3fc',textColor:'#164e63',
+    icon:'🌙',
+    title:'Dzikir untuk Jiwa yang Kelelahan',
+    desc:'Kelelahan adalah tanda kamu telah berjuang. Istirahatkan jiwamu dengan mengingat Allah, sumber ketenangan sejati.',
+    ayat:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',
+    ayatLatin:"Wa man yatawakkal 'alallahi fahuwa hasbuh",
+    ayatArti:'Barangsiapa bertawakkal kepada Allah, maka Allah cukupkan urusannya',
+    src:'(QS. Ath-Thalaq: 3)',
+    dzikir:[
+      {arab:'سُبْحَانَ اللَّهِ',latin:'Subhanallah',arti:'Maha Suci Allah',target:33,keutamaan:'Dzikir ringan yang bisa dibaca bahkan dalam kondisi lelah. Nilainya besar di sisi Allah.'},
+      {arab:'الْحَمْدُ لِلَّهِ',latin:'Alhamdulillah',arti:'Segala puji bagi Allah',target:33,keutamaan:'Syukur kepada Allah atas kekuatan yang telah diberikan, walau terasa kurang.'},
+      {arab:'اللَّهُ أَكْبَرُ',latin:'Allahu Akbar',arti:'Allah Maha Besar',target:33,keutamaan:'Mengingatkan bahwa beban yang kita pikul jauh lebih kecil dari kebesaran Allah.'},
+      {arab:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ',latin:"Allahumma a'inni 'ala dzikrika",arti:'Ya Allah, tolong bantu aku untuk senantiasa mengingat-Mu',target:1,keutamaan:'Doa yang diajarkan Nabi ﷺ kepada Muadz bin Jabal agar selalu kuat beribadah. (HR. Abu Dawud)'},
+    ]
+  },
+  bahagia: {
+    color:'#10b981',bg:'linear-gradient(135deg,#ecfdf5,#d1fae5)',border:'#6ee7b7',textColor:'#064e3b',
+    icon:'🌟',
+    title:'Dzikir untuk Hati yang Bahagia',
+    desc:'Alhamdulillah atas kebahagiaan ini! Jaga syukurmu agar nikmat Allah terus bertambah.',
+    ayat:'لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ',
+    ayatLatin:"La-in syakartum la-aziidannakum",
+    ayatArti:'Jika kamu bersyukur, pasti Aku tambahkan nikmat kepadamu',
+    src:'(QS. Ibrahim: 7)',
+    dzikir:[
+      {arab:'الْحَمْدُ لِلَّهِ',latin:'Alhamdulillah',arti:'Segala puji bagi Allah',target:33,keutamaan:'Kalimat syukur terbaik. Mengisi timbangan amal dan mengundang bertambahnya nikmat Allah.'},
+      {arab:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',latin:'Subhanallahi wa bihamdih',arti:'Maha Suci Allah dan segala puji bagi-Nya',target:100,keutamaan:'Dua kalimat yang ringan di lisan tapi berat di timbangan dan dicintai Allah. (HR. Bukhari)'},
+      {arab:'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ فَمِنْكَ',latin:"Allahumma maa ashbaha bi min ni'matin faminka",arti:'Ya Allah, nikmat apapun yang aku dapatkan pagi ini, semuanya dari-Mu',target:1,keutamaan:'Barangsiapa membaca ini, ia telah menunaikan syukur hari itu. (HR. Abu Dawud)'},
+      {arab:'صَلَّى اللَّهُ عَلَى مُحَمَّد',latin:"Shallallahu 'ala Muhammad",arti:'Semoga Allah bershalawat kepada Muhammad',target:100,keutamaan:'Berbagi kebahagiaan dengan bershalawat untuk Nabi ﷺ yang telah membimbing kita.'},
+    ]
+  },
+  tenang: {
+    color:'#059669',bg:'linear-gradient(135deg,#f0fdf4,#dcfce7)',border:'#86efac',textColor:'#14532d',
+    icon:'🌿',
+    title:'Dzikir untuk Mempertahankan Ketenangan',
+    desc:'Ketenangan hati adalah nikmat besar dari Allah. Jaga dengan terus mengingat-Nya.',
+    ayat:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
+    ayatLatin:'Alaa bidzikrillaahi tathma-innal quluub',
+    ayatArti:'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram',
+    src:"(QS. Ar-Ra'd: 28)",
+    dzikir:[
+      {arab:'سُبْحَانَ اللَّهِ',latin:'Subhanallah',arti:'Maha Suci Allah',target:33,keutamaan:'Kalimat pensucian yang mempertahankan ketenangan jiwa dan kedekatan dengan Allah.'},
+      {arab:'الْحَمْدُ لِلَّهِ',latin:'Alhamdulillah',arti:'Segala puji bagi Allah',target:33,keutamaan:'Syukur adalah kunci bertahannya nikmat ketenangan dari Allah.'},
+      {arab:'لَا إِلَهَ إِلَّا اللَّهُ',latin:'Laa ilaaha illallah',arti:'Tiada Tuhan selain Allah',target:100,keutamaan:'Kalimat tauhid yang menjaga hati tetap tenang dan fokus pada Allah semata.'},
+      {arab:'رَضِيتُ بِاللَّهِ رَبًّا',latin:"Radhiitu billaahi rabban",arti:'Aku ridha Allah sebagai Tuhanku',target:3,keutamaan:'Ridha terhadap Allah adalah puncak ketenangan jiwa seorang mukmin.'},
+    ]
+  },
+  bersyukur: {
+    color:'#d97706',bg:'linear-gradient(135deg,#fffbeb,#fef3c7)',border:'#fcd34d',textColor:'#78350f',
+    icon:'🤲',
+    title:'Dzikir untuk Jiwa yang Bersyukur',
+    desc:'MasyaAllah! Rasa syukur adalah tanda hati yang sehat. Perbanyak dzikir untuk melanggengkan syukurmu.',
+    ayat:'وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',
+    ayatLatin:'Wasykuruu lii wa laa takfuruun',
+    ayatArti:'Bersyukurlah kepada-Ku dan jangan ingkar',
+    src:'(QS. Al-Baqarah: 152)',
+    dzikir:[
+      {arab:'الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ',latin:"Alhamdulillah hamdan katsiiran thayyiban mubaarakan fiih",arti:'Segala puji bagi Allah dengan pujian yang banyak, baik, dan penuh keberkahan',target:3,keutamaan:'Didengar Nabi ﷺ dari seorang sahabat dan beliau takjub dengan kalimat ini. (HR. Bukhari)'},
+      {arab:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',latin:'Subhanallahi wa bihamdih',arti:'Maha Suci Allah dan segala puji bagi-Nya',target:100,keutamaan:'Menghapus dosa sebanyak buih lautan. Ungkapan syukur terlengkap.'},
+      {arab:'صَلَّى اللَّهُ عَلَى مُحَمَّد',latin:"Shallallahu 'ala Muhammad",arti:'Semoga Allah bershalawat kepada Muhammad',target:100,keutamaan:'Satu shalawat dibalas 10 rahmat. Cara terbaik mensyukuri nikmat iman.'},
+      {arab:'اللَّهُمَّ أَعِنِّي عَلَى شُكْرِكَ',latin:"Allahumma a'inni 'ala syukrik",arti:'Ya Allah, tolong bantu aku untuk bersyukur kepada-Mu',target:1,keutamaan:'Doa agar Allah membantu kita mempertahankan rasa syukur. (HR. Abu Dawud)'},
+    ]
+  }
+};
+
+// ===== STATE =====
+let currentTab = 'pagi';
+let currentIdx = -1;
+let counter = 0;
+let currentTarget = 33;
+let totalToday = 0;
+let currentMood = null;
+let dzikirs = {pagi:[...DZIKIR_PAGI], petang:[...DZIKIR_PETANG], bebas:[...DZIKIR_BEBAS], mood:[]};
+let counts = {pagi:[], petang:[], bebas:[], mood:[]};
+
+// init counts
+['pagi','petang','bebas'].forEach(t=>{
+  counts[t] = dzikirs[t].map(()=>0);
+});
+
+// ===== DATE & AUTO WAKTU =====
+function getWaktuTab() {
+  const h = new Date().getHours();
+  // Pagi: 04:00 - 11:59 | Petang: 15:00 - 19:59 | Bebas: lainnya
+  if (h >= 4 && h < 12) return 'pagi';
+  if (h >= 15 && h < 20) return 'petang';
+  return 'bebas';
+}
+
+function getWaktuLabel() {
+  const h = new Date().getHours();
+  if (h >= 4 && h < 12) return '🌅 Waktu Dzikir Pagi';
+  if (h >= 12 && h < 15) return '☀️ Waktu Istirahat Siang';
+  if (h >= 15 && h < 20) return '🌆 Waktu Dzikir Petang';
+  if (h >= 20) return '🌙 Waktu Malam';
+  return '🌙 Waktu Malam';
+}
+
+window.onload = () => {
+  const now = new Date();
+  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+
+  // Auto-set tab sesuai waktu
+  const autoTab = getWaktuTab();
+  currentTab = autoTab;
+  const tabMap = {pagi:0, petang:1, bebas:2};
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  tabs[tabMap[autoTab]].classList.add('active');
+  const titles = {pagi:'Pilih Dzikir Pagi',petang:'Pilih Dzikir Petang',bebas:'Pilih Dzikir Bebas'};
+  document.getElementById('list-title').textContent = titles[autoTab];
+
+  // Tampilkan banner waktu
+  const waktuLabel = getWaktuLabel();
+  const waktuBanner = document.createElement('div');
+  waktuBanner.style = 'background:linear-gradient(135deg,#1B4332,#2d6a4f);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;';
+  waktuBanner.innerHTML = `<span style="font-size:18px;">${waktuLabel.split(' ')[0]}</span><div><div style="font-size:13px;font-weight:700;color:#d8f3dc;">${waktuLabel.substring(2)}</div><div style="font-size:11px;color:#95d5b2;margin-top:2px;">Tab dzikir otomatis disesuaikan dengan waktu sekarang</div></div>`;
+  document.querySelector('.tabs').before(waktuBanner);
+
+  renderDzikirList();
+};
+
+// ===== MOOD SELECTION =====
+function selectMood(mood, el) {
+  document.querySelectorAll('.mood-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentMood = mood;
+
+  const rec = MOOD_REC[mood];
+  const banner = document.getElementById('mood-rec-banner');
+  banner.style.display = 'block';
+  banner.innerHTML = `
+    <div class="mood-rec-banner" style="background:${rec.bg};border-color:${rec.border};">
+      <div class="mood-rec-title" style="color:${rec.color};">${rec.icon} ${rec.title}</div>
+      <div class="mood-rec-desc" style="color:${rec.textColor};">${rec.desc}</div>
+      <div class="mood-rec-ayat" style="color:${rec.color};">${rec.ayat}</div>
+      <div style="font-size:12px;color:${rec.textColor};text-align:right;margin-top:2px;font-style:italic;">${rec.ayatLatin} — "${rec.ayatArti}"</div>
+      <div class="mood-rec-src" style="color:${rec.color};opacity:.8;">${rec.src}</div>
+      <div style="margin-top:10px;">
+        <button onclick="goToMoodDzikir()" style="background:${rec.color};color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;cursor:pointer;">
+          📿 Lihat Dzikir Rekomendasi
+        </button>
+      </div>
+    </div>`;
+
+  // load mood dzikir
+  dzikirs.mood = rec.dzikir;
+  counts.mood = rec.dzikir.map(()=>0);
+}
+
+function goToMoodDzikir() {
+  if(!currentMood) return;
+  const tabBtn = document.getElementById('tab-mood');
+  tabBtn.style.display = 'block';
+  tabBtn.textContent = `💚 Dzikir ${currentMood.charAt(0).toUpperCase()+currentMood.slice(1)}`;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tabBtn.classList.add('active');
+  currentTab = 'mood';
+  currentIdx = -1;
+  counter = 0;
+  document.getElementById('counter').textContent = '0';
+  document.getElementById('dz-progress').style.width = '0%';
+  document.getElementById('dz-arab').textContent = '—';
+  document.getElementById('dz-arab').style.color = '#95d5b2';
+  document.getElementById('dz-latin').textContent = 'Pilih dzikir di bawah';
+  document.getElementById('dz-latin').style.color = '#95d5b2';
+  document.getElementById('dz-arti').textContent = '';
+  document.getElementById('dz-keutamaan').style.display = 'none';
+  document.getElementById('target-txt').textContent = 'Pilih dzikir terlebih dahulu';
+  document.getElementById('completion-badge').classList.remove('show');
+  document.getElementById('list-title').textContent = `Dzikir untuk ${currentMood.charAt(0).toUpperCase()+currentMood.slice(1)}`;
+  renderDzikirList();
+}
+
+// ===== TAB SWITCH =====
+function switchTab(tab, el) {
+  currentTab = tab;
+  currentIdx = -1;
+  counter = 0;
+  document.getElementById('counter').textContent = '0';
+  document.getElementById('dz-progress').style.width = '0%';
+  document.getElementById('dz-arab').textContent = '—';
+  document.getElementById('dz-arab').style.color = '#95d5b2';
+  document.getElementById('dz-latin').textContent = 'Pilih dzikir di sebelah kiri';
+  document.getElementById('dz-latin').style.color = '#95d5b2';
+  document.getElementById('dz-arti').textContent = '';
+  document.getElementById('dz-keutamaan').style.display = 'none';
+  document.getElementById('target-txt').textContent = 'Pilih dzikir terlebih dahulu';
+  document.getElementById('completion-badge').classList.remove('show');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const titles = {pagi:'Pilih Dzikir Pagi',petang:'Pilih Dzikir Petang',bebas:'Pilih Dzikir Bebas'};
+  document.getElementById('list-title').textContent = titles[tab] || 'Pilih Dzikir';
+  renderDzikirList();
+}
+
+// ===== RENDER LIST =====
+function renderDzikirList() {
+  const data = dzikirs[currentTab] || [];
+  const el = document.getElementById('dzikir-list');
+  el.innerHTML = '';
+  data.forEach((d, i) => {
+    const cnt = counts[currentTab][i] || 0;
+    const done = cnt >= d.target;
+    const div = document.createElement('div');
+    div.className = 'dzikir-item' + (i === currentIdx ? ' active' : '') + (done ? ' done-item' : '');
+    div.innerHTML = `
+      <div style="flex:1;min-width:0;">
+        <div class="dzikir-item-name">${done ? '✅ ' : ''}${d.latin}</div>
+        <div class="dzikir-item-arab">${d.arab.length > 30 ? d.arab.substring(0,30)+'...' : d.arab}</div>
+      </div>
+      <span class="dzikir-badge ${done?'done':''}">${done ? cnt+'/'+d.target+'✓' : (cnt>0?cnt+'/':'')+d.target+'x'}</span>`;
+    div.onclick = () => selectDzikir(i);
+    el.appendChild(div);
+  });
+}
+
+// ===== SELECT DZIKIR =====
+function selectDzikir(idx) {
+  currentIdx = idx;
+  const data = dzikirs[currentTab];
+  const d = data[idx];
+  currentTarget = d.target;
+  counter = counts[currentTab][idx] || 0;
+
+  document.getElementById('dz-arab').textContent = d.arab;
+  document.getElementById('dz-arab').style.color = '#1B4332';
+  document.getElementById('dz-latin').textContent = d.latin;
+  document.getElementById('dz-latin').style.color = '#40916c';
+  document.getElementById('dz-arti').textContent = d.arti;
+  document.getElementById('counter').textContent = counter;
+
+  if(d.keutamaan) {
+    document.getElementById('dz-keutamaan').textContent = '💡 ' + d.keutamaan;
+    document.getElementById('dz-keutamaan').style.display = 'block';
+  } else {
+    document.getElementById('dz-keutamaan').style.display = 'none';
+  }
+
+  const pct = Math.min(Math.round(counter/currentTarget*100), 100);
+  document.getElementById('dz-progress').style.width = pct + '%';
+
+  const rem = currentTarget - counter;
+  if(counter >= currentTarget) {
+    document.getElementById('target-txt').textContent = 'Alhamdulillah! Target tercapai 🎉';
+    document.getElementById('completion-badge').classList.add('show');
+  } else {
+    document.getElementById('target-txt').textContent = `${currentTarget}x target • ${rem} lagi`;
+    document.getElementById('completion-badge').classList.remove('show');
+  }
+
+  renderDzikirList();
+}
+
+// ===== TAP DZIKIR =====
+function tapDzikir() {
+  if(currentIdx < 0) return;
+  counter++;
+  counts[currentTab][currentIdx] = counter;
+  totalToday++;
+  document.getElementById('total-today').textContent = totalToday + 'x';
+
+  // bump animation
+  const el = document.getElementById('counter');
+  el.textContent = counter;
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 120);
+
+  const pct = Math.min(Math.round(counter/currentTarget*100), 100);
+  document.getElementById('dz-progress').style.width = pct + '%';
+
+  const rem = currentTarget - counter;
+  if(counter >= currentTarget) {
+    document.getElementById('target-txt').textContent = 'Alhamdulillah! Target tercapai 🎉';
+    document.getElementById('completion-badge').classList.add('show');
+  } else {
+    document.getElementById('target-txt').textContent = `${currentTarget}x target • ${rem} lagi`;
+  }
+
+  renderDzikirList();
+}
+
+// ===== RESET =====
+function resetCounter() {
+  if(currentIdx < 0) return;
+  counter = 0;
+  counts[currentTab][currentIdx] = 0;
+  document.getElementById('counter').textContent = '0';
+  document.getElementById('dz-progress').style.width = '0%';
+  document.getElementById('target-txt').textContent = `${currentTarget}x target • tekan tombol +`;
+  document.getElementById('completion-badge').classList.remove('show');
+  renderDzikirList();
+}
+</script>
+</body>
+</html>
