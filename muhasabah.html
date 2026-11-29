@@ -477,7 +477,7 @@
     </div>
     <nav class="nav">
       <div class="nav-section">Utama</div>
-      <a class="nav-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+      <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
       <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
       <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
 
@@ -494,12 +494,15 @@
     </nav>
     <div class="user-area">
       <div style="display:flex; align-items:center; gap:10px;">
-        <div class="avatar-sm">A</div>
+        <div class="avatar-sm" id="userAvatar">?</div>
         <div>
-          <div style="font-size:13px; color:#d8f3dc; font-weight:600;">Ahmad Fauzi</div>
-          <div style="font-size:11px; color:#95d5b2;">Mahasiswa</div>
+          <div style="font-size:13px; color:#d8f3dc; font-weight:600;" id="userName">Memuat...</div>
+          <div style="font-size:11px; color:#95d5b2;" id="userTag">Mahasiswa</div>
         </div>
       </div>
+      <a class="nav-item" href="#" id="btnLogout" style="margin-top:12px; padding-left:0;">
+        <i class="ti ti-logout"></i> Keluar
+      </a>
     </div>
   </div>
 
@@ -1174,5 +1177,8 @@
       `).join('');
     }
   </script>
+
+  <!-- CEK LOGIN: isi nama user, tombol Keluar, redirect ke login.html kalau belum login -->
+  <script type="module" src="auth-guard.js"></script>
 </body>
 </html>
