@@ -24,7 +24,7 @@
       --sidebar-w:224px;
     }
     body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
- 
+
     /* SIDEBAR */
     .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:24px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);}
     .logo{padding:0 20px 24px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:12px;}
@@ -40,7 +40,7 @@
     .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
     .username{font-size:13px;color:#d8f3dc;font-weight:600;}
     .usertag{font-size:11px;color:#95d5b2;}
- 
+
     /* MAIN */
     .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
     .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
@@ -48,23 +48,23 @@
     .datestr{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
     .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;}
     .notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#52b788;border-radius:50%;border:1.5px solid #fff;}
- 
+
     /* CARDS */
     .card{background:var(--card-bg);border-radius:16px;border:.5px solid #c8e6c9;padding:18px 20px;box-shadow:0 2px 14px rgba(27,67,50,0.07);}
     .card-title{font-size:13px;color:var(--text-mid);font-weight:600;}
     .card-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:flex;align-items:center;justify-content:center;color:#2d6a4f;font-size:16px;}
     .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
- 
+
     /* GRIDS */
     .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
- 
+
     /* STAT */
     .stat-num{font-size:32px;font-weight:700;color:var(--green-darkest);line-height:1;}
     .stat-sub{font-size:12px;color:var(--text-mid);margin-top:4px;margin-bottom:8px;}
     .progress-bar{height:6px;background:#e8f5e9;border-radius:99px;overflow:hidden;}
     .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .5s ease;}
- 
+
     /* PRAYER BANNER */
     .prayer-banner{background:linear-gradient(120deg,#1B4332 0%,#2d6a4f 40%,#52b788 100%);border-radius:18px;padding:22px 28px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 24px rgba(27,67,50,0.18);position:relative;overflow:hidden;}
     .prayer-banner::before{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.06);}
@@ -81,7 +81,7 @@
     .pill.done{background:linear-gradient(135deg,#d8f3dc,#b7e4c7);}
     .pill.done .pill-t{color:#2d6a4f;text-decoration:line-through;opacity:.7;}
     .pill.next{border-color:#52b788;box-shadow:0 0 0 2px #52b78830;}
- 
+
     /* DZIKIR */
     .dzikir-arab{font-family:'Amiri',serif;font-size:26px;color:#1B4332;text-align:center;margin:10px 0 4px;line-height:1.6;}
     .dzikir-latin{font-size:13px;color:#40916c;text-align:center;font-weight:500;}
@@ -92,7 +92,7 @@
     .counter-btn:hover{background:#d8f3dc;}
     .counter-btn.main{background:linear-gradient(135deg,#52b788,#40916c);color:#fff;width:56px;height:56px;font-size:22px;box-shadow:0 4px 14px rgba(82,183,136,0.4);}
     .counter-btn.main:hover{transform:scale(1.07);}
- 
+
     /* MOOD */
     .mood-grid{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
     .mood-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px;border-radius:12px;border:.5px solid #c8e6c9;background:#fff;cursor:pointer;transition:all .15s;flex:1;min-width:70px;}
@@ -100,21 +100,50 @@
     .mood-btn.active{background:linear-gradient(135deg,#d8f3dc,#f0faf2);border-color:#52b788;}
     .mood-icon{font-size:22px;}
     .mood-label{font-size:11px;color:#52796f;font-weight:500;}
- 
+
     /* QUOTE */
     .quote-card{background:linear-gradient(120deg,#1B4332,#2d6a4f);border-radius:16px;padding:20px 24px;margin-top:4px;position:relative;overflow:hidden;}
     .quote-card::before{content:'\201C';position:absolute;top:-10px;left:16px;font-size:80px;color:rgba(255,255,255,0.07);font-family:'Amiri',serif;line-height:1;}
     .quote-label{font-size:10px;color:#74c69d;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
     .quote-text{font-family:'Amiri',serif;font-size:18px;color:#d8f3dc;line-height:1.6;}
     .quote-source{font-size:11px;color:#74c69d;margin-top:8px;}
- 
+
     ::-webkit-scrollbar{width:4px;}
     ::-webkit-scrollbar-track{background:transparent;}
     ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
+
+    /* LOGIN OVERLAY */
+    #loginView{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f5e9,#f1f8e9 50%,#e0f2f1);padding:20px;}
+    #loginView.hidden{display:none;}
+    .login-box{width:100%;max-width:380px;background:#fff;border-radius:18px;padding:32px 28px;box-shadow:0 4px 24px rgba(27,67,50,.12);border:.5px solid #c8e6c9;}
+    .login-box h1{font-family:'Amiri',serif;color:#1B4332;font-size:26px;text-align:center;}
+    .login-sub{font-size:11px;color:#52b788;letter-spacing:.08em;text-align:center;margin:2px 0 22px;}
+    .login-box input{width:100%;padding:11px 13px;margin-bottom:10px;border:.5px solid #b7e4c7;border-radius:10px;font:inherit;font-size:13px;outline:none;}
+    .login-box input:focus{border-color:#52b788;}
+    .login-box button{width:100%;padding:11px;border:none;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;}
+    .btn-primary{background:linear-gradient(135deg,#52b788,#40916c);color:#fff;margin-top:4px;}
+    .btn-primary:disabled{opacity:.6;cursor:wait;}
+    .btn-link{background:none;color:#40916c;margin-top:10px;font-weight:500;}
+    #loginMsg{font-size:12px;color:#c0392b;text-align:center;margin-top:10px;min-height:16px;}
+    #namaWrap{display:none;}
   </style>
 </head>
 <body>
- 
+
+<!-- LOGIN (tampil kalau belum login) -->
+<div id="loginView">
+  <div class="login-box">
+    <h1>☪ Smart Dzikir</h1>
+    <div class="login-sub">IBADAH & KESEHATAN MENTAL</div>
+    <div id="namaWrap"><input id="loginNama" type="text" placeholder="Nama lengkap" autocomplete="name"></div>
+    <input id="loginEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="loginPass" type="password" placeholder="Password (min. 6 karakter)" autocomplete="current-password">
+    <button class="btn-primary" id="btnUtama">Masuk</button>
+    <button class="btn-link" id="btnToggle">Belum punya akun? Daftar</button>
+    <div id="loginMsg"></div>
+  </div>
+</div>
+
 <!-- SIDEBAR -->
 <div class="sidebar">
   <div class="logo">
@@ -126,38 +155,41 @@
     <a class="nav-item active" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
     <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
     <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
- 
+
     <div class="nav-section">Kesehatan Mental</div>
     <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
     <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
     <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
     <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
- 
+
     <div class="nav-section">Lainnya</div>
     <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
     <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
   </nav>
   <div class="user-area">
     <div style="display:flex;align-items:center;gap:10px;">
-      <div class="avatar">A</div>
+      <div class="avatar" id="userAvatar">?</div>
       <div>
-        <div class="username">Ahmad Fauzi</div>
+        <div class="username" id="userName">Memuat...</div>
         <div class="usertag">Mahasiswa</div>
       </div>
     </div>
+    <a class="nav-item" href="#" id="btnLogout" style="margin-top:12px;padding-left:0;">
+      <i class="ti ti-logout"></i> Keluar
+    </a>
   </div>
 </div>
- 
+
 <!-- MAIN -->
 <main class="main">
   <div class="topbar">
     <div>
-      <div class="greeting" id="greeting">Assalamu'alaikum, Ahmad 👋</div>
+      <div class="greeting" id="greeting">Assalamu'alaikum 👋</div>
       <div class="datestr" id="datestr"></div>
     </div>
     <div class="notif-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
   </div>
- 
+
   <!-- PRAYER BANNER -->
   <div class="prayer-banner">
     <div style="position:relative;z-index:1;">
@@ -168,9 +200,9 @@
     </div>
     <div class="prayer-time" id="next-prayer-time" style="position:relative;z-index:1;">—</div>
   </div>
- 
+
   <div class="prayer-pills" id="prayer-pills"></div>
- 
+
   <!-- STATS -->
   <div class="grid-3">
     <div class="card">
@@ -192,7 +224,7 @@
       <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
     </div>
   </div>
- 
+
   <!-- DZIKIR + MOOD -->
   <div class="grid-2">
     <div class="card">
@@ -220,7 +252,7 @@
       <div id="dash-mood-msg" style="font-size:12px;color:#74c69d;text-align:center;margin-top:8px;min-height:16px;"></div>
     </div>
   </div>
- 
+
   <!-- QUOTE -->
   <div class="quote-card">
     <div class="quote-label">QUOTES ISLAMI HARI INI</div>
@@ -228,7 +260,8 @@
     <div class="quote-source" id="daily-quote-src"></div>
   </div>
 </main>
- 
+
+<!-- ============ SCRIPT DASHBOARD ============ -->
 <script>
 const PRAYERS = ['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
 // Waktu sholat Wonosobo, Jawa Tengah
@@ -247,39 +280,36 @@ const MOOD_MSG = {
   Stres:'Ambil napas, baca istighfar. Kamu kuat! 🤲',
   Bersyukur:'Syukur adalah kunci bertambahnya nikmat 🌙',
 };
- 
+
 let dzikirCount = 0;
 const dzikirTarget = 33;
- 
+
 window.onload = () => {
   setDate();
   setQuote();
   renderPrayerPills();
-  tick(); // jalankan pertama kali
-  setInterval(tick, 1000); // update tiap detik
+  tick();
+  setInterval(tick, 1000);
 };
- 
-// ===== TICK: update setiap detik =====
-function tick() {
-  renderPrayerBanner();
-}
- 
+
+function tick() { renderPrayerBanner(); }
+
 function setDate(){
   const now = new Date();
   const days = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
 }
- 
+
 function setQuote(){
   const q = QUOTES[Math.floor(Math.random()*QUOTES.length)];
   document.getElementById('daily-quote').textContent = '"'+q.text+'"';
   document.getElementById('daily-quote-src').textContent = '— '+q.src;
 }
- 
+
 function pMins(name){ const t=PRAYER_TIMES[name].split(':'); return parseInt(t[0])*60+parseInt(t[1]); }
 function nowMins(){ const n=new Date(); return n.getHours()*60+n.getMinutes(); }
- 
+
 function renderPrayerBanner(){
   const now = nowMins();
   const nowDate = new Date();
@@ -288,12 +318,11 @@ function renderPrayerBanner(){
   const h = Math.floor(diff/60), m = diff%60;
   document.getElementById('next-prayer-name').textContent = next;
   document.getElementById('next-prayer-time').textContent = PRAYER_TIMES[next];
-  document.getElementById('next-prayer-countdown').textContent = `dalam ${h>0?h+' jam ':''} ${m} menit lagi`;
-  // Live clock update tiap detik
+  document.getElementById('next-prayer-countdown').textContent = `dalam ${h>0?h+' jam ':''}${m} menit lagi`;
   document.getElementById('live-clock').textContent =
     `Waktu sekarang: ${String(nowDate.getHours()).padStart(2,'0')}:${String(nowDate.getMinutes()).padStart(2,'0')}:${String(nowDate.getSeconds()).padStart(2,'0')}`;
 }
- 
+
 function renderPrayerPills(){
   const now = nowMins();
   const el = document.getElementById('prayer-pills');
@@ -307,7 +336,7 @@ function renderPrayerPills(){
     el.appendChild(div);
   });
 }
- 
+
 function tapDzikir(){
   dzikirCount++;
   document.getElementById('counter').textContent = dzikirCount;
@@ -318,19 +347,106 @@ function tapDzikir(){
   const rem = dzikirTarget - dzikirCount;
   document.getElementById('dzikir-target').textContent = rem > 0 ? `${dzikirTarget}x target • ${rem} lagi` : 'Alhamdulillah! Target tercapai 🎉';
 }
- 
+
 function resetDzikir(){
   dzikirCount = 0;
   document.getElementById('counter').textContent = '0';
   document.getElementById('dz-bar').style.width = '0%';
   document.getElementById('dzikir-target').textContent = dzikirTarget+'x target • tekan tombol +';
 }
- 
+
 function pickMood(el, mood){
   document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   document.getElementById('dash-mood-msg').textContent = MOOD_MSG[mood] || '';
 }
+</script>
+
+<!-- ============ SCRIPT LOGIN (FIREBASE) ============ -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword,
+           createUserWithEmailAndPassword, updateProfile }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  // ⚠️ GANTI dengan config dari Firebase Console → Project settings → Your apps
+  const firebaseConfig = {
+    apiKey: "ISI_API_KEY",
+    authDomain: "ISI_PROJECT.firebaseapp.com",
+    projectId: "ISI_PROJECT_ID",
+    storageBucket: "ISI_PROJECT.appspot.com",
+    messagingSenderId: "ISI_SENDER_ID",
+    appId: "ISI_APP_ID"
+  };
+
+  const auth = getAuth(initializeApp(firebaseConfig));
+  const $ = (id) => document.getElementById(id);
+  let modeDaftar = false;
+
+  function tampilkanUser(user){
+    const nama = user.displayName || user.email.split("@")[0];
+    $("userName").textContent = nama;
+    $("userAvatar").textContent = nama.charAt(0).toUpperCase();
+    $("greeting").textContent = `Assalamu'alaikum, ${nama.split(" ")[0]} 👋`;
+  }
+
+  // Cek status login: belum login -> tampilkan form, sudah -> sembunyikan
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      $("loginView").classList.remove("hidden");
+      $("userName").textContent = "Memuat...";
+      $("userAvatar").textContent = "?";
+      return;
+    }
+    $("loginView").classList.add("hidden");
+    tampilkanUser(user);
+  });
+
+  // Toggle Masuk / Daftar
+  $("btnToggle").onclick = () => {
+    modeDaftar = !modeDaftar;
+    $("namaWrap").style.display = modeDaftar ? "block" : "none";
+    $("btnUtama").textContent = modeDaftar ? "Daftar" : "Masuk";
+    $("btnToggle").textContent = modeDaftar ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+    $("loginPass").autocomplete = modeDaftar ? "new-password" : "current-password";
+    $("loginMsg").textContent = "";
+  };
+
+  // Masuk / Daftar
+  async function submitLogin(){
+    const email = $("loginEmail").value.trim(), pw = $("loginPass").value;
+    $("loginMsg").textContent = "";
+    $("btnUtama").disabled = true;
+    try {
+      if (modeDaftar) {
+        const nama = $("loginNama").value.trim();
+        if (!nama) { $("loginMsg").textContent = "Nama lengkap wajib diisi."; return; }
+        const cred = await createUserWithEmailAndPassword(auth, email, pw);
+        await updateProfile(cred.user, { displayName: nama });
+        tampilkanUser(auth.currentUser); // updateProfile tidak memicu onAuthStateChanged
+      } else {
+        await signInWithEmailAndPassword(auth, email, pw);
+      }
+    } catch (e) {
+      const map = {
+        "auth/invalid-credential": "Email atau password salah.",
+        "auth/email-already-in-use": "Email sudah terdaftar.",
+        "auth/weak-password": "Password minimal 6 karakter.",
+        "auth/invalid-email": "Format email tidak valid.",
+        "auth/network-request-failed": "Koneksi bermasalah. Coba lagi.",
+        "auth/unauthorized-domain": "Domain belum diizinkan di Firebase (Authorized domains)."
+      };
+      $("loginMsg").textContent = map[e.code] || e.message;
+    } finally {
+      $("btnUtama").disabled = false;
+    }
+  }
+  $("btnUtama").onclick = submitLogin;
+  ["loginEmail","loginPass","loginNama"].forEach(id =>
+    $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") submitLogin(); }));
+
+  // Keluar
+  $("btnLogout").onclick = (e) => { e.preventDefault(); signOut(auth); };
 </script>
 </body>
 </html>
