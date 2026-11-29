@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="cek">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -112,37 +112,10 @@
     ::-webkit-scrollbar-track{background:transparent;}
     ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
 
-    /* LOGIN OVERLAY */
-    #loginView{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f5e9,#f1f8e9 50%,#e0f2f1);padding:20px;}
-    #loginView.hidden{display:none;}
-    .login-box{width:100%;max-width:380px;background:#fff;border-radius:18px;padding:32px 28px;box-shadow:0 4px 24px rgba(27,67,50,.12);border:.5px solid #c8e6c9;}
-    .login-box h1{font-family:'Amiri',serif;color:#1B4332;font-size:26px;text-align:center;}
-    .login-sub{font-size:11px;color:#52b788;letter-spacing:.08em;text-align:center;margin:2px 0 22px;}
-    .login-box input{width:100%;padding:11px 13px;margin-bottom:10px;border:.5px solid #b7e4c7;border-radius:10px;font:inherit;font-size:13px;outline:none;}
-    .login-box input:focus{border-color:#52b788;}
-    .login-box button{width:100%;padding:11px;border:none;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;}
-    .btn-primary{background:linear-gradient(135deg,#52b788,#40916c);color:#fff;margin-top:4px;}
-    .btn-primary:disabled{opacity:.6;cursor:wait;}
-    .btn-link{background:none;color:#40916c;margin-top:10px;font-weight:500;}
-    #loginMsg{font-size:12px;color:#c0392b;text-align:center;margin-top:10px;min-height:16px;}
-    #namaWrap{display:none;}
+    html.cek body{visibility:hidden;}
   </style>
 </head>
 <body>
-
-<!-- LOGIN (tampil kalau belum login) -->
-<div id="loginView">
-  <div class="login-box">
-    <h1>☪ Smart Dzikir</h1>
-    <div class="login-sub">IBADAH & KESEHATAN MENTAL</div>
-    <div id="namaWrap"><input id="loginNama" type="text" placeholder="Nama lengkap" autocomplete="name"></div>
-    <input id="loginEmail" type="email" placeholder="Email" autocomplete="email">
-    <input id="loginPass" type="password" placeholder="Password (min. 6 karakter)" autocomplete="current-password">
-    <button class="btn-primary" id="btnUtama">Masuk</button>
-    <button class="btn-link" id="btnToggle">Belum punya akun? Daftar</button>
-    <div id="loginMsg"></div>
-  </div>
-</div>
 
 <!-- SIDEBAR -->
 <div class="sidebar">
@@ -171,7 +144,7 @@
       <div class="avatar" id="userAvatar">?</div>
       <div>
         <div class="username" id="userName">Memuat...</div>
-        <div class="usertag">Mahasiswa</div>
+        <div class="usertag" id="userTag">Mahasiswa</div>
       </div>
     </div>
     <a class="nav-item" href="#" id="btnLogout" style="margin-top:12px;padding-left:0;">
@@ -362,14 +335,13 @@ function pickMood(el, mood){
 }
 </script>
 
-<!-- ============ SCRIPT LOGIN (FIREBASE) ============ -->
+<!-- ============ CEK LOGIN (FIREBASE) ============ -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword,
-           createUserWithEmailAndPassword, updateProfile }
+  import { getAuth, onAuthStateChanged, signOut }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-  // ⚠️ GANTI dengan config dari Firebase Console → Project settings → Your apps
+  // ⚠️ Config HARUS sama persis dengan yang di login.html
   const firebaseConfig = {
     apiKey: "ISI_API_KEY",
     authDomain: "ISI_PROJECT.firebaseapp.com",
@@ -381,72 +353,31 @@ function pickMood(el, mood){
 
   const auth = getAuth(initializeApp(firebaseConfig));
   const $ = (id) => document.getElementById(id);
-  let modeDaftar = false;
 
-  function tampilkanUser(user){
-    const nama = user.displayName || user.email.split("@")[0];
+  function tampil(nama, tag){
     $("userName").textContent = nama;
+    $("userTag").textContent = tag;
     $("userAvatar").textContent = nama.charAt(0).toUpperCase();
     $("greeting").textContent = `Assalamu'alaikum, ${nama.split(" ")[0]} 👋`;
+    document.documentElement.classList.remove("cek");
   }
 
-  // Cek status login: belum login -> tampilkan form, sudah -> sembunyikan
   onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      $("loginView").classList.remove("hidden");
-      $("userName").textContent = "Memuat...";
-      $("userAvatar").textContent = "?";
-      return;
+    if (user) {
+      localStorage.removeItem("sd_guest");
+      tampil(user.displayName || user.email.split("@")[0], "Mahasiswa");
+    } else if (localStorage.getItem("sd_guest")) {
+      tampil("Tamu", "Mode tamu");
+    } else {
+      location.replace("login.html");
     }
-    $("loginView").classList.add("hidden");
-    tampilkanUser(user);
   });
 
-  // Toggle Masuk / Daftar
-  $("btnToggle").onclick = () => {
-    modeDaftar = !modeDaftar;
-    $("namaWrap").style.display = modeDaftar ? "block" : "none";
-    $("btnUtama").textContent = modeDaftar ? "Daftar" : "Masuk";
-    $("btnToggle").textContent = modeDaftar ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
-    $("loginPass").autocomplete = modeDaftar ? "new-password" : "current-password";
-    $("loginMsg").textContent = "";
+  $("btnLogout").onclick = (e) => {
+    e.preventDefault();
+    localStorage.removeItem("sd_guest");
+    signOut(auth).finally(() => location.replace("login.html"));
   };
-
-  // Masuk / Daftar
-  async function submitLogin(){
-    const email = $("loginEmail").value.trim(), pw = $("loginPass").value;
-    $("loginMsg").textContent = "";
-    $("btnUtama").disabled = true;
-    try {
-      if (modeDaftar) {
-        const nama = $("loginNama").value.trim();
-        if (!nama) { $("loginMsg").textContent = "Nama lengkap wajib diisi."; return; }
-        const cred = await createUserWithEmailAndPassword(auth, email, pw);
-        await updateProfile(cred.user, { displayName: nama });
-        tampilkanUser(auth.currentUser); // updateProfile tidak memicu onAuthStateChanged
-      } else {
-        await signInWithEmailAndPassword(auth, email, pw);
-      }
-    } catch (e) {
-      const map = {
-        "auth/invalid-credential": "Email atau password salah.",
-        "auth/email-already-in-use": "Email sudah terdaftar.",
-        "auth/weak-password": "Password minimal 6 karakter.",
-        "auth/invalid-email": "Format email tidak valid.",
-        "auth/network-request-failed": "Koneksi bermasalah. Coba lagi.",
-        "auth/unauthorized-domain": "Domain belum diizinkan di Firebase (Authorized domains)."
-      };
-      $("loginMsg").textContent = map[e.code] || e.message;
-    } finally {
-      $("btnUtama").disabled = false;
-    }
-  }
-  $("btnUtama").onclick = submitLogin;
-  ["loginEmail","loginPass","loginNama"].forEach(id =>
-    $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") submitLogin(); }));
-
-  // Keluar
-  $("btnLogout").onclick = (e) => { e.preventDefault(); signOut(auth); };
 </script>
 </body>
 </html>
