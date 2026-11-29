@@ -135,7 +135,7 @@
   </div>
   <nav class="nav">
     <div class="nav-section">Utama</div>
-    <a class="nav-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
     <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
     <a class="nav-item active" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
     <div class="nav-section">Kesehatan Mental</div>
@@ -149,12 +149,15 @@
   </nav>
   <div class="user-area">
     <div style="display:flex;align-items:center;gap:10px;">
-      <div class="avatar">A</div>
+      <div class="avatar" id="userAvatar">?</div>
       <div>
-        <div class="username">Ahmad Fauzi</div>
-        <div class="usertag">Mahasiswa</div>
+        <div class="username" id="userName">Memuat...</div>
+        <div class="usertag" id="userTag">Mahasiswa</div>
       </div>
     </div>
+    <a class="nav-item" href="#" id="btnLogout" style="margin-top:12px;padding-left:0;">
+      <i class="ti ti-logout"></i> Keluar
+    </a>
   </div>
 </div>
 
@@ -631,5 +634,8 @@ function resetCounter() {
   renderDzikirList();
 }
 </script>
+
+<!-- CEK LOGIN: isi nama user, tombol Keluar, redirect ke login.html kalau belum login -->
+<script type="module" src="auth-guard.js"></script>
 </body>
 </html>
