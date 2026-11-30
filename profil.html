@@ -43,11 +43,15 @@
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
     .grid-full{margin-bottom:18px;}
 
+    /* BANNER TAMU */
+    .guest-banner{display:none;background:#fff8e6;border:.5px solid #f6d58b;color:#7a5a00;border-radius:12px;padding:12px 16px;font-size:12.5px;line-height:1.6;margin-bottom:18px;}
+    .guest-banner a{color:#2d6a4f;font-weight:700;}
+
     /* PROFILE HERO */
     .profile-hero{background:linear-gradient(120deg,#1B4332 0%,#2d6a4f 50%,#40916c 100%);border-radius:20px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;}
     .profile-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05);}
     .profile-hero::after{content:'';position:absolute;right:80px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04);}
-    .avatar-lg{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#52b788,#95d5b2);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,0.3);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s;}
+    .avatar-lg{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#52b788,#95d5b2);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,0.3);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s;z-index:1;}
     .avatar-lg:hover{transform:scale(1.05);}
     .avatar-lg .avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:18px;}
     .avatar-lg:hover .avatar-overlay{opacity:1;}
@@ -58,6 +62,11 @@
     .profile-badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
     .pbadge{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:600;}
     .pbadge.green{background:rgba(82,183,136,0.25);color:#d8f3dc;border:.5px solid rgba(116,198,157,0.4);}
+    .hero-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;}
+    .hero-btn{background:rgba(255,255,255,0.12);border:.5px solid rgba(255,255,255,0.3);color:#d8f3dc;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .15s;}
+    .hero-btn:hover{background:rgba(255,255,255,0.22);}
+    .hero-msg{font-size:11.5px;color:#d8f3dc;min-height:14px;transition:opacity .3s;}
+    .hero-msg.err{color:#ffb4b4;}
 
     /* FORM */
     .form-group{margin-bottom:14px;}
@@ -71,6 +80,7 @@
     /* BUTTONS */
     .btn-primary{background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
     .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(64,145,108,0.35);}
+    .btn-primary:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none;}
     .btn-outline{background:transparent;color:#40916c;border:1px solid #74c69d;border-radius:10px;padding:10px 22px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
     .btn-outline:hover{background:#f0faf2;}
     .btn-danger{background:transparent;color:#ef4444;border:1px solid #fca5a5;border-radius:10px;padding:10px 22px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;}
@@ -116,6 +126,7 @@
 
     /* SAVE MSG */
     .save-msg{font-size:12px;color:#52b788;text-align:center;margin-top:8px;min-height:16px;transition:opacity .3s;}
+    .save-msg.err{color:#c0392b;}
 
     ::-webkit-scrollbar{width:4px;}
     ::-webkit-scrollbar-track{background:transparent;}
@@ -132,7 +143,7 @@
   </div>
   <nav class="nav">
     <div class="nav-section">Utama</div>
-    <a class="nav-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a class="nav-item" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
     <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
     <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
     <div class="nav-section">Kesehatan Mental</div>
@@ -147,12 +158,15 @@
   </nav>
   <div class="user-area">
     <div style="display:flex;align-items:center;gap:10px;">
-      <div class="avatar-sm" id="sidebar-avatar">A</div>
+      <div class="avatar-sm" id="userAvatar">?</div>
       <div>
-        <div style="font-size:13px;color:#d8f3dc;font-weight:600;" id="sidebar-name">Ahmad Fauzi</div>
-        <div style="font-size:11px;color:#95d5b2;" id="sidebar-role">Mahasiswa</div>
+        <div style="font-size:13px;color:#d8f3dc;font-weight:600;" id="userName">Memuat...</div>
+        <div style="font-size:11px;color:#95d5b2;" id="userTag">Mahasiswa</div>
       </div>
     </div>
+    <a class="nav-item" href="#" id="btnLogout" style="margin-top:12px;padding-left:0;">
+      <i class="ti ti-logout"></i> Keluar
+    </a>
   </div>
 </div>
 
@@ -165,20 +179,32 @@
     </div>
   </div>
 
+  <!-- BANNER MODE TAMU -->
+  <div class="guest-banner" id="guest-banner">
+    👋 Kamu masuk sebagai <b>Tamu</b>. Profil dan foto tidak bisa disimpan.
+    <a href="login.html" id="link-daftar">Masuk / daftar akun</a> dulu supaya datamu tersimpan.
+  </div>
+
   <!-- PROFILE HERO -->
   <div class="profile-hero">
-    <div class="avatar-lg" onclick="changeAvatar()" title="Ganti foto profil">
-      <span id="avatar-letter">A</span>
+    <div class="avatar-lg" id="avatar-lg" onclick="pilihFoto()" title="Ganti foto profil">
+      <span id="avatar-letter">?</span>
       <div class="avatar-overlay"><i class="ti ti-camera"></i></div>
     </div>
+    <input type="file" id="file-foto" accept="image/*" style="display:none;">
     <div class="profile-info">
-      <div class="profile-name" id="hero-name">Ahmad Fauzi</div>
-      <div class="profile-tag" id="hero-role">🎓 Mahasiswa • Universitas Islam Indonesia</div>
-      <div class="profile-join"><i class="ti ti-calendar" style="font-size:12px;"></i> <span id="hero-join">Bergabung Mei 2026</span></div>
+      <div class="profile-name" id="hero-name">Memuat...</div>
+      <div class="profile-tag" id="hero-role">🎓 Mahasiswa</div>
+      <div class="profile-join"><i class="ti ti-calendar" style="font-size:12px;"></i> <span id="hero-join">Bergabung</span></div>
       <div class="profile-badges">
         <span class="pbadge green">🔥 12 Hari Streak</span>
         <span class="pbadge green">📿 4.821 Dzikir</span>
         <span class="pbadge green">⭐ Konsisten</span>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-btn" onclick="pilihFoto()"><i class="ti ti-camera"></i> Ganti foto</button>
+        <button class="hero-btn" onclick="hapusFoto()"><i class="ti ti-trash"></i> Hapus foto</button>
+        <span class="hero-msg" id="foto-msg"></span>
       </div>
     </div>
   </div>
@@ -224,11 +250,11 @@
       </div>
       <div class="form-group">
         <label class="form-label">Nama Lengkap</label>
-        <input class="form-input" id="inp-nama" type="text" value="Ahmad Fauzi" oninput="previewProfile()">
+        <input class="form-input" id="inp-nama" type="text" oninput="previewProfile()">
       </div>
       <div class="form-group">
         <label class="form-label">Email</label>
-        <input class="form-input" id="inp-email" type="email" value="ahmad.fauzi@uii.ac.id">
+        <input class="form-input" id="inp-email" type="email" readonly>
       </div>
       <div class="form-group">
         <label class="form-label">Peran / Status</label>
@@ -243,15 +269,15 @@
       </div>
       <div class="form-group">
         <label class="form-label">Institusi / Universitas</label>
-        <input class="form-input" id="inp-institusi" type="text" value="Universitas Islam Indonesia" oninput="previewProfile()">
+        <input class="form-input" id="inp-institusi" type="text" placeholder="mis. Universitas Sains Al-Qur'an" oninput="previewProfile()">
       </div>
       <div class="form-group">
         <label class="form-label">Kota</label>
-        <input class="form-input" id="inp-kota" type="text" value="Yogyakarta">
+        <input class="form-input" id="inp-kota" type="text" placeholder="mis. Wonosobo">
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
         <button class="btn-outline" onclick="resetForm()">Reset</button>
-        <button class="btn-primary" onclick="saveProfile()">Simpan</button>
+        <button class="btn-primary" id="btn-simpan" onclick="saveProfile()">Simpan</button>
       </div>
       <div class="save-msg" id="save-msg"></div>
     </div>
@@ -394,18 +420,18 @@
       </div>
       <div class="form-group">
         <label class="form-label">Password Lama</label>
-        <input class="form-input" type="password" placeholder="••••••••">
+        <input class="form-input" id="pw-old" type="password" placeholder="••••••••" autocomplete="current-password">
       </div>
       <div class="form-group">
         <label class="form-label">Password Baru</label>
-        <input class="form-input" type="password" placeholder="••••••••">
+        <input class="form-input" id="pw-new" type="password" placeholder="••••••••" autocomplete="new-password">
       </div>
       <div class="form-group">
         <label class="form-label">Konfirmasi Password Baru</label>
-        <input class="form-input" type="password" placeholder="••••••••">
+        <input class="form-input" id="pw-new2" type="password" placeholder="••••••••" autocomplete="new-password">
       </div>
       <div style="display:flex;justify-content:flex-end;">
-        <button class="btn-primary" onclick="showMsg('pw-msg','Password berhasil diubah! 🔒')">Ubah Password</button>
+        <button class="btn-primary" onclick="ubahPassword()">Ubah Password</button>
       </div>
       <div class="save-msg" id="pw-msg"></div>
     </div>
@@ -450,81 +476,233 @@
 
 </main>
 
-<script>
-// DATE
-window.onload = () => {
+<!-- ============ LOGIKA PROFIL (login + Firestore) ============ -->
+<script type="module">
+  import { auth, db, ready, terapkanFoto } from "./auth-guard.js";
+  import { updateProfile, updatePassword, reauthenticateWithCredential, EmailAuthProvider, signOut }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { doc, setDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const $ = (id) => document.getElementById(id);
+  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const HARI  = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+  let user = null, data = null, guest = false;
+  const refUser = () => doc(db, "users", user.uid);
+
+  // ---------- tanggal ----------
   const now = new Date();
-  const days=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-  document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
-  document.getElementById('hero-join').textContent = 'Bergabung '+months[now.getMonth()]+' '+now.getFullYear();
-};
+  $("datestr").textContent = `${HARI[now.getDay()]}, ${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}`;
 
-// PREVIEW PROFIL REALTIME
-function previewProfile() {
-  const nama = document.getElementById('inp-nama').value || 'Nama';
-  const role = document.getElementById('inp-role').options[document.getElementById('inp-role').selectedIndex].text;
-  const institusi = document.getElementById('inp-institusi').value;
-  document.getElementById('hero-name').textContent = nama;
-  document.getElementById('hero-role').textContent = role + (institusi ? ' • ' + institusi : '');
-  document.getElementById('avatar-letter').textContent = nama.charAt(0).toUpperCase();
-  document.getElementById('sidebar-name').textContent = nama;
-  document.getElementById('sidebar-avatar').textContent = nama.charAt(0).toUpperCase();
-  document.getElementById('sidebar-role').textContent = role.replace(/[^\w\s]/gi,'').trim();
-}
-
-// SAVE PROFIL
-function saveProfile() {
-  showMsg('save-msg', 'Profil berhasil disimpan! ✅');
-  previewProfile();
-}
-
-// RESET FORM
-function resetForm() {
-  document.getElementById('inp-nama').value = 'Ahmad Fauzi';
-  document.getElementById('inp-email').value = 'ahmad.fauzi@uii.ac.id';
-  document.getElementById('inp-role').value = 'Mahasiswa';
-  document.getElementById('inp-institusi').value = 'Universitas Islam Indonesia';
-  document.getElementById('inp-kota').value = 'Yogyakarta';
-  previewProfile();
-}
-
-// SAVE TARGETS
-function saveTargets() {
-  showMsg('target-msg', 'Target harian berhasil diperbarui! 🎯');
-}
-
-// SHOW MSG HELPER
-function showMsg(id, msg) {
-  const el = document.getElementById(id);
-  el.textContent = msg;
-  el.style.opacity = '1';
-  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.textContent = '', 300); }, 2500);
-}
-
-// CHANGE AVATAR
-function changeAvatar() {
-  const colors = [
-    'linear-gradient(135deg,#52b788,#95d5b2)',
-    'linear-gradient(135deg,#2d6a4f,#52b788)',
-    'linear-gradient(135deg,#40916c,#74c69d)',
-    'linear-gradient(135deg,#1B4332,#40916c)',
-    'linear-gradient(135deg,#74c69d,#d8f3dc)',
-  ];
-  const el = document.querySelector('.avatar-lg');
-  const cur = el.dataset.colorIdx || 0;
-  const next = (parseInt(cur) + 1) % colors.length;
-  el.style.background = colors[next];
-  el.dataset.colorIdx = next;
-}
-
-// LOGOUT
-function confirmLogout() {
-  if(confirm('Yakin ingin keluar dari akun?')) {
-    alert('Sampai jumpa! Semoga ibadahmu selalu istiqomah 🌿');
-    // window.location.href = 'index.html';
+  // ---------- pesan ----------
+  function showMsg(id, msg, err = false) {
+    const el = $(id);
+    el.textContent = msg;
+    el.classList.toggle("err", err);
+    el.style.opacity = "1";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.textContent = "", 300); }, 3500);
   }
-}
+  function pesanError(e) {
+    const peta = {
+      "permission-denied": "Ditolak oleh aturan Firestore. Cek Rules di Firebase Console.",
+      "unavailable": "Koneksi bermasalah. Coba lagi.",
+      "auth/wrong-password": "Password lama salah.",
+      "auth/invalid-credential": "Password lama salah.",
+      "auth/weak-password": "Password baru minimal 6 karakter.",
+      "auth/too-many-requests": "Terlalu banyak percobaan. Tunggu sebentar.",
+      "auth/requires-recent-login": "Silakan keluar lalu masuk lagi, kemudian coba kembali."
+    };
+    return peta[e.code] || e.message || "Terjadi kesalahan.";
+  }
+  function butuhAkun(id) {
+    if (!guest) return false;
+    showMsg(id, "Masuk dengan akun dulu untuk menyimpan.", true);
+    return true;
+  }
+
+  // ---------- tampilan profil ----------
+  function tampilFoto(url) {
+    const av = $("avatar-lg");
+    if (url) {
+      av.style.backgroundImage = `url("${url}")`;
+      $("avatar-letter").style.display = "none";
+    } else {
+      av.style.backgroundImage = "";
+      $("avatar-letter").style.display = "";
+    }
+    terapkanFoto(url || "");
+  }
+
+  window.previewProfile = function () {
+    const nama = $("inp-nama").value.trim() || "Nama";
+    const sel = $("inp-role");
+    const roleTeks = sel.options[sel.selectedIndex].text;
+    const inst = $("inp-institusi").value.trim();
+    $("hero-name").textContent = nama;
+    $("hero-role").textContent = roleTeks + (inst ? " • " + inst : "");
+    $("avatar-letter").textContent = nama.charAt(0).toUpperCase();
+    $("userName").textContent = nama;
+    $("userTag").textContent = sel.value;
+    if (!$("avatar-lg").style.backgroundImage) $("userAvatar").textContent = nama.charAt(0).toUpperCase();
+  };
+
+  function isiForm() {
+    const nama = guest ? "Tamu" : (user.displayName || user.email.split("@")[0]);
+    $("inp-nama").value = nama;
+    $("inp-email").value = guest ? "" : user.email;
+    $("inp-role").value = (data && data.role) || "Mahasiswa";
+    $("inp-institusi").value = (data && data.institusi) || "";
+    $("inp-kota").value = (data && data.kota) || "";
+    const t = (data && data.target) || {};
+    $("t-dzikir").value = t.dzikir ?? 300;
+    $("t-sholat").value = t.sholat ?? 5;
+    $("t-quran").value = t.quran ?? 1;
+    $("t-muhasabah").value = t.muhasabah ?? 3;
+    previewProfile();
+  }
+
+  // ---------- simpan data diri ----------
+  window.saveProfile = async function () {
+    if (butuhAkun("save-msg")) return;
+    const nama = $("inp-nama").value.trim();
+    if (!nama) { showMsg("save-msg", "Nama tidak boleh kosong.", true); return; }
+    $("btn-simpan").disabled = true;
+    try {
+      await updateProfile(user, { displayName: nama });
+      await setDoc(refUser(), {
+        role: $("inp-role").value,
+        institusi: $("inp-institusi").value.trim(),
+        kota: $("inp-kota").value.trim(),
+        diperbarui: serverTimestamp()
+      }, { merge: true });
+      data = { ...(data || {}), role: $("inp-role").value, institusi: $("inp-institusi").value.trim(), kota: $("inp-kota").value.trim() };
+      previewProfile();
+      showMsg("save-msg", "Profil berhasil disimpan! ✅");
+    } catch (e) {
+      showMsg("save-msg", pesanError(e), true);
+    } finally {
+      $("btn-simpan").disabled = false;
+    }
+  };
+
+  window.resetForm = function () { isiForm(); };
+
+  // ---------- simpan target ----------
+  window.saveTargets = async function () {
+    if (butuhAkun("target-msg")) return;
+    const target = {
+      dzikir: +$("t-dzikir").value || 300,
+      sholat: +$("t-sholat").value || 5,
+      quran: +$("t-quran").value || 1,
+      muhasabah: +$("t-muhasabah").value || 3
+    };
+    try {
+      await setDoc(refUser(), { target, diperbarui: serverTimestamp() }, { merge: true });
+      data = { ...(data || {}), target };
+      showMsg("target-msg", "Target harian berhasil diperbarui! 🎯");
+    } catch (e) {
+      showMsg("target-msg", pesanError(e), true);
+    }
+  };
+
+  // ---------- FOTO PROFIL ----------
+  // Foto dikecilkan jadi 256x256 JPEG (±15–30 KB) lalu disimpan di Firestore (gratis, tanpa Cloud Storage).
+  function kecilkanFoto(file, ukuran = 256) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const s = Math.min(img.width, img.height);          // potong persegi dari tengah
+        const sx = (img.width - s) / 2, sy = (img.height - s) / 2;
+        const c = document.createElement("canvas");
+        c.width = c.height = ukuran;
+        c.getContext("2d").drawImage(img, sx, sy, s, s, 0, 0, ukuran, ukuran);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Gambar tidak bisa dibaca. Coba format JPG atau PNG.")); };
+      img.src = url;
+    });
+  }
+
+  window.pilihFoto = function () {
+    if (butuhAkun("foto-msg")) return;
+    $("file-foto").click();
+  };
+
+  $("file-foto").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { showMsg("foto-msg", "File harus berupa gambar.", true); return; }
+    if (file.size > 10 * 1024 * 1024) { showMsg("foto-msg", "Ukuran foto maksimal 10 MB.", true); return; }
+    showMsg("foto-msg", "Memproses foto...");
+    try {
+      const url = await kecilkanFoto(file);
+      tampilFoto(url);                                   // tampil dulu, simpan di belakang
+      await setDoc(refUser(), { foto: url, diperbarui: serverTimestamp() }, { merge: true });
+      data = { ...(data || {}), foto: url };
+      showMsg("foto-msg", "Foto profil disimpan ✅");
+    } catch (err) {
+      tampilFoto((data && data.foto) || "");             // batalkan tampilan kalau gagal
+      showMsg("foto-msg", pesanError(err), true);
+    }
+  });
+
+  window.hapusFoto = async function () {
+    if (butuhAkun("foto-msg")) return;
+    if (!(data && data.foto)) { showMsg("foto-msg", "Belum ada foto."); return; }
+    if (!confirm("Hapus foto profil?")) return;
+    try {
+      await setDoc(refUser(), { foto: "", diperbarui: serverTimestamp() }, { merge: true });
+      data = { ...data, foto: "" };
+      tampilFoto("");
+      showMsg("foto-msg", "Foto dihapus.");
+    } catch (err) {
+      showMsg("foto-msg", pesanError(err), true);
+    }
+  };
+
+  // ---------- ubah password ----------
+  window.ubahPassword = async function () {
+    if (butuhAkun("pw-msg")) return;
+    const lama = $("pw-old").value, baru = $("pw-new").value, baru2 = $("pw-new2").value;
+    if (!lama || !baru) { showMsg("pw-msg", "Isi password lama dan baru.", true); return; }
+    if (baru.length < 6) { showMsg("pw-msg", "Password baru minimal 6 karakter.", true); return; }
+    if (baru !== baru2) { showMsg("pw-msg", "Konfirmasi password tidak sama.", true); return; }
+    try {
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, lama));
+      await updatePassword(user, baru);
+      $("pw-old").value = $("pw-new").value = $("pw-new2").value = "";
+      showMsg("pw-msg", "Password berhasil diubah! 🔒");
+    } catch (e) {
+      showMsg("pw-msg", pesanError(e), true);
+    }
+  };
+
+  window.showMsg = showMsg;
+
+  window.confirmLogout = function () {
+    if (!confirm("Yakin ingin keluar dari akun?")) return;
+    localStorage.removeItem("sd_guest");
+    signOut(auth).finally(() => location.replace("login.html"));
+  };
+
+  // ---------- mulai: tunggu status login ----------
+  ready.then((r) => {
+    user = r.user; data = r.data; guest = r.guest;
+    if (guest) $("guest-banner").style.display = "block";
+    isiForm();
+    tampilFoto((data && data.foto) || "");
+    if (user && user.metadata && user.metadata.creationTime) {
+      const d = new Date(user.metadata.creationTime);
+      $("hero-join").textContent = `Bergabung ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+    } else {
+      $("hero-join").textContent = "Mode tamu";
+    }
+  });
 </script>
 </body>
 </html>
