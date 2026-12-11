@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartDzikir — Masuk</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -16,12 +16,19 @@
 body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-dark);}
 
 /* SPLASH */
-.splash{position:fixed;inset:0;background:linear-gradient(135deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .6s;gap:10px;}
+.splash{position:fixed;inset:0;background:linear-gradient(180deg,#ffffff 0%,#f0faf2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .6s ease;padding:24px;}
 .splash.hidden{opacity:0;pointer-events:none;}
-.splash-clock{font-size:52px;font-weight:700;color:#d8f3dc;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:2px;}
-.splash-moon{font-size:32px;margin-top:4px;}
-.splash-greeting{font-size:13px;color:#95d5b2;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;}
-.splash-sub{font-size:12px;color:#74c69d;margin-top:4px;}
+.splash-logo{width:220px;max-width:68vw;height:auto;object-fit:contain;animation:floatLogo 2.2s ease-in-out infinite;}
+@keyframes floatLogo{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* LOADING BAR & TEKS */
+.loading-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px;width:200px;}
+.loading-bar{width:100%;height:5px;background:#d8f3dc;border-radius:99px;overflow:hidden;}
+.loading-fill{height:100%;width:0%;background:linear-gradient(90deg,#2d6a4f,#52b788,#eab308);border-radius:99px;animation:loadProgress 2.6s ease-out forwards;}
+@keyframes loadProgress{0%{width:0%;}70%{width:85%;}100%{width:100%;}}
+.splash-sub{font-size:12px;font-weight:600;color:#2d6a4f;letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
+.spinner{width:13px;height:13px;border:2px solid #95d5b2;border-top-color:#1B4332;border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
 
 /* CONTAINER */
 .page-wrap{display:flex;width:100%;max-width:960px;min-height:100vh;align-items:stretch;}
@@ -58,10 +65,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135de
 .form-label{font-size:11px;font-weight:700;color:#52796f;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;display:block;}
 .input-wrap{position:relative;}
 .input-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:#95d5b2;pointer-events:none;}
-.form-input{width:100%;border:.5px solid #c8e6c9;border-radius:10px;padding:10px 14px 10px 38px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:#1B4332;background:#f9fdf9;outline:none;transition:border-color .15s,background .15s;}
+.form-input{width:100%;border:.5px solid #c8e6c9;border-radius:10px;padding:10px 38px 10px 38px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:#1B4332;background:#f9fdf9;outline:none;transition:border-color .15s,background .15s;}
 .form-input:focus{border-color:#52b788;background:#fff;box-shadow:0 0 0 3px rgba(82,183,136,0.1);}
 .form-input::placeholder{color:#b7e4c7;}
-.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#95d5b2;font-size:16px;padding:0;}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#95d5b2;font-size:16px;padding:0;display:flex;align-items:center;}
 .eye-btn:hover{color:#52b788;}
 .register-only{display:none;}
 .show-register .register-only{display:block;}
@@ -82,10 +89,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135de
 .btn-main{width:100%;background:linear-gradient(135deg,#40916c,#52b788);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.02em;}
 .btn-main:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(64,145,108,0.35);}
 .btn-main:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none;}
-.divider{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:11px;color:#b7e4c7;}
-.divider::before,.divider::after{content:'';flex:1;height:.5px;background:#c8e6c9;}
-.btn-guest{width:100%;background:#f9fdf9;color:#52796f;border:.5px solid #c8e6c9;border-radius:10px;padding:11px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;}
-.btn-guest:hover{background:#f0faf2;border-color:#74c69d;}
 .tos{font-size:10.5px;color:#95d5b2;text-align:center;margin-top:16px;line-height:1.6;}
 .tos a{color:#52b788;text-decoration:none;font-weight:600;}
 .tos a:hover{color:#1B4332;}
@@ -102,10 +105,16 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135de
 
 <!-- SPLASH -->
 <div class="splash" id="splash">
-  <div class="splash-clock" id="splash-clock">⏰ --:--:--</div>
-  <div class="splash-moon">🌙</div>
-  <div class="splash-greeting">Ahlan wa Sahlan!</div>
-  <div class="splash-sub">Selamat datang, memuat SmartDzikir...</div>
+  <img src="logo-smartdzikir.png" alt="Logo Smart Dzikir" class="splash-logo">
+  <div class="loading-wrap">
+    <div class="loading-bar">
+      <div class="loading-fill"></div>
+    </div>
+    <div class="splash-sub">
+      <span class="spinner"></span>
+      <span>Sedang memuat...</span>
+    </div>
+  </div>
 </div>
 
 <!-- MAIN PAGE -->
@@ -170,46 +179,45 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135de
 
     <!-- FORM WRAPPER -->
     <div id="form-wrap">
-      <!-- Nama (daftar only) -->
       <div class="form-group register-only">
         <label class="form-label" for="inp-nama">Nama Lengkap</label>
         <div class="input-wrap">
-          <i class="ti ti-user input-icon"></i>
-          <input class="form-input" type="text" id="inp-nama" placeholder="Nama lengkapmu" autocomplete="name">
+          <span class="input-icon"><i class="ti ti-user"></i></span>
+          <input class="form-input" id="inp-nama" type="text" placeholder="Masukkan nama lengkap" autocomplete="name">
         </div>
       </div>
 
-      <!-- Email -->
       <div class="form-group">
         <label class="form-label" for="inp-email">Email</label>
         <div class="input-wrap">
-          <i class="ti ti-mail input-icon"></i>
-          <input class="form-input" type="email" id="inp-email" placeholder="emailmu@contoh.com" autocomplete="email">
+          <span class="input-icon"><i class="ti ti-mail"></i></span>
+          <input class="form-input" id="inp-email" type="email" placeholder="nama@email.com" autocomplete="email">
         </div>
       </div>
 
-      <!-- Password -->
       <div class="form-group">
         <label class="form-label" for="inp-pass">Password</label>
         <div class="input-wrap">
-          <i class="ti ti-lock input-icon"></i>
-          <input class="form-input" type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password">
-          <button class="eye-btn" type="button" onclick="togglePass('inp-pass',this)" tabindex="-1"><i class="ti ti-eye"></i></button>
+          <span class="input-icon"><i class="ti ti-lock"></i></span>
+          <input class="form-input" id="inp-pass" type="password" placeholder="Minimal 8 karakter" autocomplete="current-password">
+          <button class="eye-btn" type="button" onclick="togglePass('inp-pass', this)" aria-label="Tampilkan atau sembunyikan password">
+            <i class="ti ti-eye-off"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Konfirmasi (daftar only) -->
       <div class="form-group register-only">
         <label class="form-label" for="inp-pass2">Konfirmasi Password</label>
         <div class="input-wrap">
-          <i class="ti ti-lock input-icon"></i>
-          <input class="form-input" type="password" id="inp-pass2" placeholder="••••••••" autocomplete="new-password">
-          <button class="eye-btn" type="button" onclick="togglePass('inp-pass2',this)" tabindex="-1"><i class="ti ti-eye"></i></button>
+          <span class="input-icon"><i class="ti ti-lock-check"></i></span>
+          <input class="form-input" id="inp-pass2" type="password" placeholder="Ulangi password" autocomplete="new-password">
+          <button class="eye-btn" type="button" onclick="togglePass('inp-pass2', this)" aria-label="Tampilkan atau sembunyikan konfirmasi password">
+            <i class="ti ti-eye-off"></i>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- REMEMBER ROW (masuk only) -->
     <div class="remember-row" id="remember-row">
       <label class="remember-label">
         <input type="checkbox" id="inp-remember" checked> Ingat saya
@@ -217,176 +225,169 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135de
       <a href="#" class="forgot-link" id="link-lupa">Lupa password?</a>
     </div>
 
-    <!-- PESAN ERROR / INFO -->
-    <div class="msg" id="msg" role="alert"></div>
+    <div class="msg" id="msg"></div>
 
-    <!-- SUBMIT -->
-    <button class="btn-main" id="btn-submit">Masuk ke Dashboard</button>
+    <button class="btn-main" id="btn-submit" type="button">Masuk ke Dashboard</button>
 
-    <!-- DIVIDER + GUEST -->
-    <div class="divider">atau</div>
-    <button class="btn-guest" id="btn-guest">
-      <i class="ti ti-user" style="font-size:16px;"></i>
-      Lanjutkan sebagai Tamu
-    </button>
-
-    <!-- TOS -->
     <div class="tos">
-      Dengan masuk, kamu menyetujui<br>
-      <a href="#">Syarat Ketentuan</a> &amp; <a href="#">Kebijakan Privasi</a> kami
+      Dengan masuk, kamu menyetujui <a href="#">Syarat Ketentuan</a> &amp; <a href="#">Kebijakan Privasi</a> kami.
     </div>
   </div>
+
 </div>
 
-<!-- ============ UI (splash, tab, show/hide password) ============ -->
 <script>
-// SPLASH CLOCK
-function updateClock(){
-  const now=new Date();
-  const h=String(now.getHours()).padStart(2,'0');
-  const m=String(now.getMinutes()).padStart(2,'0');
-  const s=String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('splash-clock').textContent='⏰ '+h+':'+m+':'+s;
-}
-updateClock();
-const clockInt=setInterval(updateClock,1000);
-setTimeout(()=>{
-  clearInterval(clockInt);
-  document.getElementById('splash').classList.add('hidden');
-  setTimeout(()=>document.getElementById('splash').remove(),700);
-},2800);
+// SPLASH SCREEN TIMER
+setTimeout(() => {
+  const splash = document.getElementById('splash');
+  if (splash) {
+    splash.classList.add('hidden');
+    setTimeout(() => splash.remove(), 600);
+  }
+}, 2800);
 
 // TABS
 let modeDaftar = false;
-function switchTab(t){
-  modeDaftar = (t==='daftar');
-  const wrap=document.getElementById('form-wrap');
-  const remRow=document.getElementById('remember-row');
-  const btn=document.getElementById('btn-submit');
-  document.getElementById('tab-masuk').classList.toggle('active',!modeDaftar);
-  document.getElementById('tab-daftar').classList.toggle('active',modeDaftar);
+function switchTab(t) {
+  modeDaftar = (t === 'daftar');
+  const wrap = document.getElementById('form-wrap');
+  const remRow = document.getElementById('remember-row');
+  const btn = document.getElementById('btn-submit');
+  document.getElementById('tab-masuk').classList.toggle('active', !modeDaftar);
+  document.getElementById('tab-daftar').classList.toggle('active', modeDaftar);
   document.getElementById('inp-pass').autocomplete = modeDaftar ? 'new-password' : 'current-password';
-  document.getElementById('msg').textContent='';
-  if(modeDaftar){
+  document.getElementById('msg').textContent = '';
+
+  // Reset visibilitas password saat berpindah tab
+  ['inp-pass', 'inp-pass2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.type = 'password';
+      const icon = el.parentElement.querySelector('.eye-btn i');
+      if (icon) icon.className = 'ti ti-eye-off';
+    }
+  });
+
+  if (modeDaftar) {
     wrap.classList.add('show-register');
-    remRow.style.display='none';
-    btn.textContent='Buat Akun';
+    remRow.style.display = 'none';
+    btn.textContent = 'Buat Akun';
   } else {
     wrap.classList.remove('show-register');
-    remRow.style.display='flex';
-    btn.textContent='Masuk ke Dashboard';
+    remRow.style.display = 'flex';
+    btn.textContent = 'Masuk ke Dashboard';
   }
 }
 
-// TOGGLE PASSWORD
-function togglePass(id,btn){
-  const inp=document.getElementById(id);
-  const icon=btn.querySelector('i');
-  if(inp.type==='password'){inp.type='text';icon.className='ti ti-eye-off';}
-  else{inp.type='password';icon.className='ti ti-eye';}
+// TOGGLE PASSWORD (ti-eye-off = tersembunyi, ti-eye = terlihat)
+function togglePass(id, btn) {
+  const inp = document.getElementById(id);
+  const icon = btn.querySelector('i');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'ti ti-eye';
+  } else {
+    inp.type = 'password';
+    icon.className = 'ti ti-eye-off';
+  }
 }
 </script>
 
-<!-- ============ FIREBASE AUTH ============ -->
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-           createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail,
-           setPersistence, browserLocalPersistence, browserSessionPersistence }
-    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+         createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail,
+         setPersistence, browserLocalPersistence, browserSessionPersistence }
+       from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-  // ⚠️ GANTI dengan config dari Firebase Console → Project settings → Your apps
-  // (harus sama persis dengan yang di index.html)
-  const firebaseConfig = {
-    apiKey: "ISI_API_KEY",
-    authDomain: "ISI_PROJECT.firebaseapp.com",
-    projectId: "ISI_PROJECT_ID",
-    storageBucket: "ISI_PROJECT.appspot.com",
-    messagingSenderId: "ISI_SENDER_ID",
-    appId: "ISI_APP_ID"
-  };
+// GANTI dengan config dari Firebase Console -> Project settings -> Your apps
+// (harus sama persis dengan yang di index.html)
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "ISI_firebaseapp.com",
+  projectId: "ISI_PROJECT_ID",
+  storageBucket: "ISI_appspot.com",
+  messagingSenderId: "ISI_SENDER_ID",
+  appId: "ISI_APP_ID"
+};
 
-  const auth = getAuth(initializeApp(firebaseConfig));
-  const $ = (id) => document.getElementById(id);
-  let sedangDaftar = false; // cegah redirect dobel sebelum updateProfile selesai
+const auth = getAuth(initializeApp(firebaseConfig));
+const $ = (id) => document.getElementById(id);
+let sedangDaftar = false;
 
-  // Sudah login / mode tamu -> langsung ke dashboard
-  onAuthStateChanged(auth, (user) => {
-    if (user && !sedangDaftar) location.replace("index.html");
-  });
-  if (localStorage.getItem("sd_guest")) location.replace("index.html");
+// Sudah login -> langsung ke dashboard
+onAuthStateChanged(auth, (user) => {
+  if (user && !sedangDaftar) location.replace("index.html");
+});
 
-  const ERR = {
-    "auth/invalid-credential": "Email atau password salah.",
-    "auth/user-not-found": "Akun tidak ditemukan.",
-    "auth/wrong-password": "Email atau password salah.",
-    "auth/email-already-in-use": "Email sudah terdaftar. Coba masuk.",
-    "auth/weak-password": "Password minimal 6 karakter.",
-    "auth/invalid-email": "Format email tidak valid.",
-    "auth/too-many-requests": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
-    "auth/network-request-failed": "Koneksi bermasalah. Coba lagi.",
-    "auth/unauthorized-domain": "Domain ini belum diizinkan di Firebase (Authorized domains).",
-    "auth/operation-not-allowed": "Metode Email/Password belum di-enable di Firebase."
-  };
-  const tampilPesan = (teks, tipe = "error") => {
-    const el = $("msg");
-    el.textContent = teks;
-    el.className = "msg " + tipe;
-  };
+const ERR = {
+  "auth/invalid-credential": "Email atau password salah.",
+  "auth/user-not-found": "Akun tidak ditemukan.",
+  "auth/wrong-password": "Email atau password salah.",
+  "auth/email-already-in-use": "Email sudah terdaftar. Coba masuk.",
+  "auth/weak-password": "Password minimal 8 karakter.",
+  "auth/invalid-email": "Format email tidak valid.",
+  "auth/too-many-requests": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+  "auth/network-request-failed": "Koneksi bermasalah. Coba lagi.",
+  "auth/unauthorized-domain": "Domain ini belum diizinkan di Firebase (Authorized domains).",
+  "auth/operation-not-allowed": "Metode Email/Password belum di-enable di Firebase."
+};
 
-  async function submit(){
-    const email = $("inp-email").value.trim();
-    const pw = $("inp-pass").value;
-    if (!email || !pw) { tampilPesan("Mohon isi email dan password terlebih dahulu."); return; }
+const tampilPesan = (teks, tipe = "error") => {
+  const el = $("msg");
+  el.textContent = teks;
+  el.className = "msg " + tipe;
+};
 
-    $("btn-submit").disabled = true;
-    tampilPesan("");
-    try {
-      if (modeDaftar) {
-        const nama = $("inp-nama").value.trim();
-        if (!nama) { tampilPesan("Nama lengkap wajib diisi."); return; }
-        if (pw !== $("inp-pass2").value) { tampilPesan("Konfirmasi password tidak sama."); return; }
+async function submit() {
+  const email = $("inp-email").value.trim();
+  const pw = $("inp-pass").value;
+  if (!email || !pw) { tampilPesan("Mohon isi email dan password terlebih dahulu."); return; }
 
-        sedangDaftar = true;
-        await setPersistence(auth, browserLocalPersistence);
-        const cred = await createUserWithEmailAndPassword(auth, email, pw);
-        await updateProfile(cred.user, { displayName: nama });
-        location.replace("index.html");
-      } else {
-        await setPersistence(auth, $("inp-remember").checked ? browserLocalPersistence : browserSessionPersistence);
-        await signInWithEmailAndPassword(auth, email, pw);
-        // redirect ditangani onAuthStateChanged
-      }
-    } catch (e) {
-      sedangDaftar = false;
-      tampilPesan(ERR[e.code] || e.message);
-    } finally {
-      $("btn-submit").disabled = false;
+  $("btn-submit").disabled = true;
+  tampilPesan("");
+  try {
+    if (modeDaftar) {
+      const nama = $("inp-nama").value.trim();
+      if (!nama) { tampilPesan("Nama lengkap wajib diisi."); return; }
+      if (pw.length < 8) { tampilPesan("Password minimal 8 karakter."); return; }
+      if (pw !== $("inp-pass2").value) { tampilPesan("Konfirmasi password tidak cocok."); return; }
+
+      sedangDaftar = true;
+      await setPersistence(auth, browserLocalPersistence);
+      const cred = await createUserWithEmailAndPassword(auth, email, pw);
+      await updateProfile(cred.user, { displayName: nama });
+      location.replace("index.html");
+    } else {
+      await setPersistence(auth, $("inp-remember").checked ? browserLocalPersistence : browserSessionPersistence);
+      await signInWithEmailAndPassword(auth, email, pw);
     }
+  } catch (e) {
+    sedangDaftar = false;
+    tampilPesan(ERR[e.code] || e.message);
+  } finally {
+    $("btn-submit").disabled = false;
   }
+}
 
-  $("btn-submit").onclick = submit;
-  ["inp-nama","inp-email","inp-pass","inp-pass2"].forEach(id =>
-    $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); }));
+$("btn-submit").onclick = submit;
+["inp-nama","inp-email","inp-pass","inp-pass2"].forEach(id =>
+  $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); }));
 
-  // Lupa password
-  $("link-lupa").onclick = async (e) => {
-    e.preventDefault();
-    const email = $("inp-email").value.trim();
-    if (!email) { tampilPesan("Isi email dulu, lalu klik “Lupa password?”."); return; }
-    try {
-      await sendPasswordResetEmail(auth, email);
-      tampilPesan("Link reset password sudah dikirim ke emailmu. Cek juga folder spam.", "ok");
-    } catch (err) {
-      tampilPesan(ERR[err.code] || err.message);
-    }
-  };
-
-  // Tamu
-  $("btn-guest").onclick = () => {
-    localStorage.setItem("sd_guest", "1");
-    location.replace("index.html");
-  };
+// Lupa password
+$("link-lupa").onclick = async (e) => {
+  e.preventDefault();
+  const email = $("inp-email").value.trim();
+  if (!email) { tampilPesan("Isi email dulu, lalu klik “Lupa password?”."); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    tampilPesan("Link reset password sudah dikirim ke emailmu. Cek juga folder spam.", "ok");
+  } catch (err) {
+    tampilPesan(ERR[err.code] || err.message);
+  }
+};
 </script>
 </body>
 </html>
+login-v2.html
+Menampilkan login-v2.html.
