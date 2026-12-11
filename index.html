@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard — Smart Dzikir</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
@@ -23,6 +23,7 @@
       --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
       --sidebar-w:224px;
     }
+    html.cek body{visibility:hidden;}
     body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
 
     /* SIDEBAR */
@@ -31,15 +32,18 @@
     .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
     .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
     .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px;flex:1;overflow-y:auto;}
-    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;text-decoration:none;width:100%;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;color:#b7e4c7;cursor:pointer;transition:all .15s;text-decoration:none;width:100%;background:none;border:none;font-family:inherit;text-align:left;}
     .nav-item:hover{background:rgba(255,255,255,0.1);color:#d8f3dc;}
     .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));color:#d8f3dc;font-weight:600;border-left:3px solid #74c69d;}
     .nav-item i{font-size:17px;flex-shrink:0;}
     .nav-section{font-size:10px;color:#52b788;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px;margin-top:6px;}
     .user-area{padding:14px 20px 0;border-top:.5px solid rgba(255,255,255,0.13);margin-top:auto;}
+    .user-row{display:flex;align-items:center;gap:10px;}
     .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#52b788,#74c69d);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
-    .username{font-size:13px;color:#d8f3dc;font-weight:600;}
+    .username{font-size:13px;color:#d8f3dc;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;}
     .usertag{font-size:11px;color:#95d5b2;}
+    .logout-btn{margin-top:10px;width:100%;padding:8px 12px;border-radius:9px;border:.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#d8f3dc;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;font-family:inherit;}
+    .logout-btn:hover{background:rgba(220,53,69,0.28);border-color:rgba(255,150,150,0.45);color:#fff;}
 
     /* MAIN */
     .main{margin-left:var(--sidebar-w);padding:28px 28px 60px;min-height:100vh;}
@@ -105,279 +109,332 @@
     .quote-card{background:linear-gradient(120deg,#1B4332,#2d6a4f);border-radius:16px;padding:20px 24px;margin-top:4px;position:relative;overflow:hidden;}
     .quote-card::before{content:'\201C';position:absolute;top:-10px;left:16px;font-size:80px;color:rgba(255,255,255,0.07);font-family:'Amiri',serif;line-height:1;}
     .quote-label{font-size:10px;color:#74c69d;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
-    .quote-text{font-family:'Amiri',serif;font-size:18px;color:#d8f3dc;line-height:1.6;}
-    .quote-source{font-size:11px;color:#74c69d;margin-top:8px;}
+    .quote-text{font-family:'Amiri',serif;font-size:18px;color:#d8f3dc;line-height:1.7;margin-bottom:6px;}
+    .quote-source{font-size:11.5px;color:#95d5b2;}
 
-    ::-webkit-scrollbar{width:4px;}
-    ::-webkit-scrollbar-track{background:transparent;}
-    ::-webkit-scrollbar-thumb{background:#b7e4c7;border-radius:99px;}
-
-    html.cek body{visibility:hidden;}
+    @media(max-width:860px){
+      .sidebar{width:100%;position:static;flex-direction:row;flex-wrap:wrap;padding:12px;}
+      .main{margin-left:0;padding:18px;}
+      .grid-3,.grid-2{grid-template-columns:1fr;}
+      .prayer-pills{flex-wrap:wrap;}
+    }
   </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
-<div class="sidebar">
-  <div class="logo">
-    <div class="logo-title">☪ Smart Dzikir</div>
-    <div class="logo-sub">IBADAH & KESEHATAN MENTAL</div>
-  </div>
-  <nav class="nav">
-    <div class="nav-section">Utama</div>
-    <a class="nav-item active" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
-    <a class="nav-item" href="sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
-    <a class="nav-item" href="dzikir.html"><i class="ti ti-rosette"></i> Dzikir Digital</a>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-title">☪ Smart Dzikir</div>
+      <div class="logo-sub">IBADAH &amp; KESEHATAN MENTAL</div>
+    </div>
 
-    <div class="nav-section">Kesehatan Mental</div>
-    <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
-    <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
-    <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
-    <a class="nav-item" href="selfefficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+    <nav class="nav">
+      <div class="nav-section">Utama</div>
+      <a class="nav-item active" href="index.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+      <a class="nav-item" href="jadwal-sholat.html"><i class="ti ti-clock"></i> Jadwal Sholat</a>
+      <a class="nav-item" href="dzikir.html"><i class="ti ti-sparkles"></i> Dzikir Digital</a>
 
-    <div class="nav-section">Lainnya</div>
-    <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
-    <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
-  </nav>
-  <div class="user-area">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="avatar" id="userAvatar">?</div>
+      <div class="nav-section">Kesehatan Mental</div>
+      <a class="nav-item" href="mood.html"><i class="ti ti-mood-smile"></i> Mood Tracker</a>
+      <a class="nav-item" href="muhasabah.html"><i class="ti ti-notebook"></i> Muhasabah</a>
+      <a class="nav-item" href="screening.html"><i class="ti ti-heart-rate-monitor"></i> Screening Stres</a>
+      <a class="nav-item" href="self-efficacy.html"><i class="ti ti-brain"></i> Self Efficacy</a>
+
+      <div class="nav-section">Lainnya</div>
+      <a class="nav-item" href="todo.html"><i class="ti ti-checklist"></i> To-do List</a>
+      <a class="nav-item" href="statistik.html"><i class="ti ti-chart-bar"></i> Statistik</a>
+    </nav>
+
+    <div class="user-area">
+      <div class="user-row">
+        <div class="avatar" id="user-avatar">?</div>
+        <div>
+          <div class="username" id="user-name">Memuat...</div>
+          <div class="usertag" id="user-tag">Mahasiswa</div>
+        </div>
+      </div>
+      <button type="button" class="logout-btn" id="btn-logout">
+        <i class="ti ti-logout"></i> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
       <div>
-        <div class="username" id="userName">Memuat...</div>
-        <div class="usertag" id="userTag">Mahasiswa</div>
+        <div class="greeting" id="greeting-text">Assalamu'alaikum 👋</div>
+        <div class="datestr" id="date-str">Memuat tanggal...</div>
+      </div>
+      <button type="button" class="notif-btn" title="Notifikasi">
+        <i class="ti ti-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+    </div>
+
+    <!-- PRAYER BANNER -->
+    <div class="prayer-banner">
+      <div>
+        <div class="prayer-label">Sholat Berikutnya</div>
+        <div class="prayer-name" id="next-prayer-name">—</div>
+        <div class="prayer-countdown" id="next-prayer-countdown">Memuat jadwal...</div>
+        <div class="live-clock" id="live-clock">—</div>
+      </div>
+      <div class="prayer-time" id="next-prayer-time">—</div>
+    </div>
+
+    <div class="prayer-pills" id="prayer-pills">
+      <div class="pill" data-prayer="Subuh"><div class="pill-name">Subuh</div><div class="pill-t">04:32</div></div>
+      <div class="pill" data-prayer="Dzuhur"><div class="pill-name">Dzuhur</div><div class="pill-t">11:52</div></div>
+      <div class="pill" data-prayer="Ashar"><div class="pill-name">Ashar</div><div class="pill-t">15:12</div></div>
+      <div class="pill" data-prayer="Maghrib"><div class="pill-name">Maghrib</div><div class="pill-t">17:50</div></div>
+      <div class="pill" data-prayer="Isya"><div class="pill-name">Isya</div><div class="pill-t">19:03</div></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Dzikir Hari Ini</span>
+          <div class="card-icon"><i class="ti ti-sparkles"></i></div>
+        </div>
+        <div class="stat-num" id="stat-dzikir">0</div>
+        <div class="stat-sub">target 300x</div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-dzikir" style="width:0%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sholat Minggu Ini</span>
+          <div class="card-icon"><i class="ti ti-building-mosque"></i></div>
+        </div>
+        <div class="stat-num">32</div>
+        <div class="stat-sub">dari 35 waktu</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:91%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Streak Ibadah</span>
+          <div class="card-icon"><i class="ti ti-flame"></i></div>
+        </div>
+        <div class="stat-num">12</div>
+        <div class="stat-sub">hari berturut-turut 🔥</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
       </div>
     </div>
-    <a class="nav-item" href="#" id="btnLogout" style="margin-top:12px;padding-left:0;">
-      <i class="ti ti-logout"></i> Keluar
-    </a>
-  </div>
-</div>
 
-<!-- MAIN -->
-<main class="main">
-  <div class="topbar">
-    <div>
-      <div class="greeting" id="greeting">Assalamu'alaikum 👋</div>
-      <div class="datestr" id="datestr"></div>
-    </div>
-    <div class="notif-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
-  </div>
-
-  <!-- PRAYER BANNER -->
-  <div class="prayer-banner">
-    <div style="position:relative;z-index:1;">
-      <div class="prayer-label">Sholat Berikutnya</div>
-      <div class="prayer-name" id="next-prayer-name">—</div>
-      <div class="prayer-countdown" id="next-prayer-countdown">Memuat...</div>
-      <div class="live-clock" id="live-clock"></div>
-    </div>
-    <div class="prayer-time" id="next-prayer-time" style="position:relative;z-index:1;">—</div>
-  </div>
-
-  <div class="prayer-pills" id="prayer-pills"></div>
-
-  <!-- STATS -->
-  <div class="grid-3">
-    <div class="card">
-      <div class="card-header"><span class="card-title">Dzikir Hari Ini</span><div class="card-icon"><i class="ti ti-rosette"></i></div></div>
-      <div class="stat-num" id="dash-dzikir-count">0</div>
-      <div class="stat-sub">target 300x</div>
-      <div class="progress-bar"><div class="progress-fill" id="dash-dzikir-bar" style="width:0%"></div></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Sholat Minggu Ini</span><div class="card-icon"><i class="ti ti-check"></i></div></div>
-      <div class="stat-num">32</div>
-      <div class="stat-sub">dari 35 waktu</div>
-      <div class="progress-bar"><div class="progress-fill" style="width:91%"></div></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Streak Ibadah</span><div class="card-icon"><i class="ti ti-flame"></i></div></div>
-      <div class="stat-num">12</div>
-      <div class="stat-sub">hari berturut-turut 🔥</div>
-      <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
-    </div>
-  </div>
-
-  <!-- DZIKIR + MOOD -->
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-header"><span class="card-title">Dzikir Sekarang</span><div class="card-icon"><i class="ti ti-player-play"></i></div></div>
-      <div class="dzikir-arab" id="dash-dz-arab">سُبْحَانَ اللَّهِ</div>
-      <div class="dzikir-latin" id="dash-dz-latin">Subhanallah</div>
-      <div class="dzikir-arti" id="dash-dz-arti">Maha Suci Allah</div>
-      <div class="counter-wrap">
-        <button class="counter-btn" onclick="resetDzikir()"><i class="ti ti-refresh"></i></button>
-        <div class="counter-num" id="counter">0</div>
-        <button class="counter-btn main" onclick="tapDzikir()"><i class="ti ti-plus"></i></button>
+    <!-- DZIKIR & MOOD -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Dzikir Sekarang</span>
+          <button type="button" class="counter-btn" onclick="nextDzikir()" title="Ganti bacaan" style="width:32px;height:32px;font-size:15px;">
+            <i class="ti ti-refresh"></i>
+          </button>
+        </div>
+        <div class="dzikir-arab" id="dzikir-arab">سُبْحَانَ اللَّهِ</div>
+        <div class="dzikir-latin" id="dzikir-latin">Subhanallah</div>
+        <div class="dzikir-arti" id="dzikir-arti">Maha Suci Allah</div>
+        <div class="counter-wrap">
+          <button type="button" class="counter-btn" onclick="resetCounter()" title="Reset"><i class="ti ti-rotate"></i></button>
+          <div class="counter-num" id="counter-num">0</div>
+          <button type="button" class="counter-btn main" onclick="addCounter()" title="Tambah"><i class="ti ti-plus"></i></button>
+        </div>
+        <div style="text-align:center;font-size:11.5px;color:#74c69d;" id="counter-target">33x target • tekan tombol +</div>
       </div>
-      <div id="dzikir-target" style="font-size:12px;color:#74c69d;text-align:center;">33x target • tekan tombol +</div>
-      <div class="progress-bar" style="margin-top:8px;"><div class="progress-fill" id="dz-bar" style="width:0%"></div></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Perasaanmu Hari Ini?</span><div class="card-icon"><i class="ti ti-mood-smile"></i></div></div>
-      <div class="mood-grid">
-        <div class="mood-btn" onclick="pickMood(this,'Bahagia')"><span class="mood-icon">😊</span><span class="mood-label">Bahagia</span></div>
-        <div class="mood-btn" onclick="pickMood(this,'Tenang')"><span class="mood-icon">😌</span><span class="mood-label">Tenang</span></div>
-        <div class="mood-btn" onclick="pickMood(this,'Sedih')"><span class="mood-icon">😢</span><span class="mood-label">Sedih</span></div>
-        <div class="mood-btn" onclick="pickMood(this,'Stres')"><span class="mood-icon">😤</span><span class="mood-label">Stres</span></div>
-        <div class="mood-btn" onclick="pickMood(this,'Bersyukur')"><span class="mood-icon">🤲</span><span class="mood-label">Syukur</span></div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Perasaanmu Hari Ini?</span>
+          <div class="card-icon"><i class="ti ti-heart"></i></div>
+        </div>
+        <div class="mood-grid">
+          <button type="button" class="mood-btn" onclick="selectMood(this, 'Bahagia')">
+            <span class="mood-icon">😊</span><span class="mood-label">Bahagia</span>
+          </button>
+          <button type="button" class="mood-btn" onclick="selectMood(this, 'Tenang')">
+            <span class="mood-icon">😌</span><span class="mood-label">Tenang</span>
+          </button>
+          <button type="button" class="mood-btn" onclick="selectMood(this, 'Sedih')">
+            <span class="mood-icon">😢</span><span class="mood-label">Sedih</span>
+          </button>
+          <button type="button" class="mood-btn" onclick="selectMood(this, 'Stres')">
+            <span class="mood-icon">😤</span><span class="mood-label">Stres</span>
+          </button>
+          <button type="button" class="mood-btn" onclick="selectMood(this, 'Syukur')">
+            <span class="mood-icon">🤲</span><span class="mood-label">Syukur</span>
+          </button>
+        </div>
+        <div id="mood-feedback" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#f0faf2;border:.5px solid #c8e6c9;font-size:12.5px;color:#2d6a4f;line-height:1.6;">
+          Pilih suasana hatimu untuk mendapatkan rekomendasi dzikir penenang jiwa.
+        </div>
       </div>
-      <div id="dash-mood-msg" style="font-size:12px;color:#74c69d;text-align:center;margin-top:8px;min-height:16px;"></div>
     </div>
-  </div>
 
-  <!-- QUOTE -->
-  <div class="quote-card">
-    <div class="quote-label">QUOTES ISLAMI HARI INI</div>
-    <div class="quote-text" id="daily-quote"></div>
-    <div class="quote-source" id="daily-quote-src"></div>
-  </div>
-</main>
+    <!-- QUOTE -->
+    <div class="quote-card">
+      <div class="quote-label">Quotes Islami Hari Ini</div>
+      <div class="quote-text">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+      <div class="quote-source">"Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram." — QS. Ar-Ra'd: 28</div>
+    </div>
+  </main>
 
-<!-- ============ SCRIPT DASHBOARD ============ -->
 <script>
-const PRAYERS = ['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
-// Waktu sholat Wonosobo, Jawa Tengah
-const PRAYER_TIMES = {Subuh:'04:27',Dzuhur:'11:38',Ashar:'14:57',Maghrib:'17:34',Isya:'18:47'};
-const QUOTES = [
-  {text:'Sesungguhnya bersama kesulitan ada kemudahan.',src:'QS. Al-Insyirah: 6'},
-  {text:'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.',src:'QS. Al-Baqarah: 286'},
-  {text:'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.',src:'QS. Ar-Ra\'d: 28'},
-  {text:'Dan bertawakkallah kepada Allah. Cukuplah Allah sebagai pelindung.',src:'QS. An-Nisa: 81'},
-  {text:'Boleh jadi kamu membenci sesuatu, padahal itu baik bagimu.',src:'QS. Al-Baqarah: 216'},
-];
-const MOOD_MSG = {
-  Bahagia:'Alhamdulillah! Semoga kebahagiaan ini terus hadir 😊',
-  Tenang:'Hati yang tenang adalah anugerah dari Allah 🌿',
-  Sedih:'Ingatlah, setelah hujan pasti ada pelangi. Allah bersamamu 💚',
-  Stres:'Ambil napas, baca istighfar. Kamu kuat! 🤲',
-  Bersyukur:'Syukur adalah kunci bertambahnya nikmat 🌙',
-};
+  // TANGGAL & JAM REALTIME
+  function updateClock() {
+    const now = new Date();
+    const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('date-str').textContent = now.toLocaleDateString('id-ID', opsiTanggal);
+    document.getElementById('live-clock').textContent = 'Waktu sekarang: ' + now.toLocaleTimeString('id-ID');
+    updatePrayerBanner(now);
+  }
 
-let dzikirCount = 0;
-const dzikirTarget = 33;
+  function updatePrayerBanner(now) {
+    const jadwal = [
+      { nama: 'Subuh', waktu: '04:32' },
+      { nama: 'Dzuhur', waktu: '11:52' },
+      { nama: 'Ashar', waktu: '15:12' },
+      { nama: 'Maghrib', waktu: '17:50' },
+      { nama: 'Isya', waktu: '19:03' }
+    ];
+    const menitSekarang = now.getHours() * 60 + now.getMinutes();
+    let next = null;
 
-window.onload = () => {
-  setDate();
-  setQuote();
-  renderPrayerPills();
-  tick();
-  setInterval(tick, 1000);
-};
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('done', 'next'));
 
-function tick() { renderPrayerBanner(); }
+    for (const j of jadwal) {
+      const [h, m] = j.waktu.split(':').map(Number);
+      const menitSholat = h * 60 + m;
+      const pill = document.querySelector(`.pill[data-prayer="${j.nama}"]`);
+      if (menitSekarang >= menitSholat) {
+        if (pill) pill.classList.add('done');
+      } else if (!next) {
+        next = { ...j, menitSholat };
+        if (pill) pill.classList.add('next');
+      }
+    }
 
-function setDate(){
-  const now = new Date();
-  const days = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-  document.getElementById('datestr').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
-}
+    if (!next) {
+      const [h, m] = jadwal[0].waktu.split(':').map(Number);
+      next = { nama: jadwal[0].nama, waktu: jadwal[0].waktu, menitSholat: h * 60 + m + 1440 };
+      const pill = document.querySelector('.pill[data-prayer="Subuh"]');
+      if (pill) pill.classList.add('next');
+    }
 
-function setQuote(){
-  const q = QUOTES[Math.floor(Math.random()*QUOTES.length)];
-  document.getElementById('daily-quote').textContent = '"'+q.text+'"';
-  document.getElementById('daily-quote-src').textContent = '— '+q.src;
-}
+    const selisih = next.menitSholat - menitSekarang;
+    const jam = Math.floor(selisih / 60);
+    const menit = selisih % 60;
+    document.getElementById('next-prayer-name').textContent = next.nama;
+    document.getElementById('next-prayer-time').textContent = next.waktu;
+    document.getElementById('next-prayer-countdown').textContent =
+      (jam > 0 ? `${jam} jam ` : '') + `${menit} menit lagi`;
+  }
 
-function pMins(name){ const t=PRAYER_TIMES[name].split(':'); return parseInt(t[0])*60+parseInt(t[1]); }
-function nowMins(){ const n=new Date(); return n.getHours()*60+n.getMinutes(); }
+  setInterval(updateClock, 1000);
+  updateClock();
 
-function renderPrayerBanner(){
-  const now = nowMins();
-  const nowDate = new Date();
-  let next = PRAYERS.find(p => pMins(p) > now) || 'Subuh';
-  const diff = Math.max(pMins(next) - now + (pMins(next) <= now ? 24*60 : 0), 0);
-  const h = Math.floor(diff/60), m = diff%60;
-  document.getElementById('next-prayer-name').textContent = next;
-  document.getElementById('next-prayer-time').textContent = PRAYER_TIMES[next];
-  document.getElementById('next-prayer-countdown').textContent = `dalam ${h>0?h+' jam ':''}${m} menit lagi`;
-  document.getElementById('live-clock').textContent =
-    `Waktu sekarang: ${String(nowDate.getHours()).padStart(2,'0')}:${String(nowDate.getMinutes()).padStart(2,'0')}:${String(nowDate.getSeconds()).padStart(2,'0')}`;
-}
+  // DZIKIR COUNTER
+  const listDzikir = [
+    { arab: 'سُبْحَانَ اللَّهِ', latin: 'Subhanallah', arti: 'Maha Suci Allah', target: 33 },
+    { arab: 'الْحَمْدُ لِلَّهِ', latin: 'Alhamdulillah', arti: 'Segala Puji Bagi Allah', target: 33 },
+    { arab: 'اللَّهُ أَكْبَرُ', latin: 'Allahu Akbar', arti: 'Allah Maha Besar', target: 33 },
+    { arab: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', latin: 'Astaghfirullahal \'Adzim', arti: 'Aku memohon ampun kepada Allah Yang Maha Agung', target: 100 }
+  ];
+  let idxDzikir = 0;
+  let count = 0;
+  let totalHariIni = parseInt(localStorage.getItem('sd_dzikir_today') || '0', 10);
 
-function renderPrayerPills(){
-  const now = nowMins();
-  const el = document.getElementById('prayer-pills');
-  el.innerHTML = '';
-  PRAYERS.forEach(p => {
-    const isPast = pMins(p) < now;
-    const isNext = !isPast && PRAYERS.find(x => pMins(x) > now) === p;
-    const div = document.createElement('div');
-    div.className = 'pill'+(isPast?' done':isNext?' next':'');
-    div.innerHTML = `<div class="pill-name">${p}</div><div class="pill-t">${PRAYER_TIMES[p]}</div>`;
-    el.appendChild(div);
-  });
-}
+  function renderTotal() {
+    document.getElementById('stat-dzikir').textContent = totalHariIni;
+    const persen = Math.min(100, Math.round((totalHariIni / 300) * 100));
+    document.getElementById('prog-dzikir').style.width = persen + '%';
+  }
+  renderTotal();
 
-function tapDzikir(){
-  dzikirCount++;
-  document.getElementById('counter').textContent = dzikirCount;
-  const pct = Math.min(Math.round(dzikirCount/dzikirTarget*100),100);
-  document.getElementById('dz-bar').style.width = pct+'%';
-  document.getElementById('dash-dzikir-count').textContent = dzikirCount;
-  document.getElementById('dash-dzikir-bar').style.width = Math.min(Math.round(dzikirCount/300*100),100)+'%';
-  const rem = dzikirTarget - dzikirCount;
-  document.getElementById('dzikir-target').textContent = rem > 0 ? `${dzikirTarget}x target • ${rem} lagi` : 'Alhamdulillah! Target tercapai 🎉';
-}
+  function addCounter() {
+    count++;
+    totalHariIni++;
+    localStorage.setItem('sd_dzikir_today', totalHariIni);
+    document.getElementById('counter-num').textContent = count;
+    renderTotal();
+    if (navigator.vibrate) navigator.vibrate(20);
+  }
 
-function resetDzikir(){
-  dzikirCount = 0;
-  document.getElementById('counter').textContent = '0';
-  document.getElementById('dz-bar').style.width = '0%';
-  document.getElementById('dzikir-target').textContent = dzikirTarget+'x target • tekan tombol +';
-}
+  function resetCounter() {
+    count = 0;
+    document.getElementById('counter-num').textContent = 0;
+  }
 
-function pickMood(el, mood){
-  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('dash-mood-msg').textContent = MOOD_MSG[mood] || '';
-}
+  function nextDzikir() {
+    idxDzikir = (idxDzikir + 1) % listDzikir.length;
+    const d = listDzikir[idxDzikir];
+    document.getElementById('dzikir-arab').textContent = d.arab;
+    document.getElementById('dzikir-latin').textContent = d.latin;
+    document.getElementById('dzikir-arti').textContent = d.arti;
+    document.getElementById('counter-target').textContent = `${d.target}x target • tekan tombol +`;
+    resetCounter();
+  }
+
+  // MOOD TRACKER
+  const saranMood = {
+    'Bahagia': 'Alhamdulillah! Perbanyak bacaan <b>Alhamdulillah</b> untuk menjaga keberkahan rasa bahagiamu hari ini.',
+    'Tenang': 'MasyaAllah, pertahankan ketenangan hatimu dengan membaca <b>Subhanallah wa bihamdihi</b>.',
+    'Sedih': 'Jangan berkecil hati, Allah bersamamu. Bacalah <b>Hasbunallahu wa ni\'mal wakil</b> perlahan.',
+    'Stres': 'Tarik napas perlahan dan bacalah <b>Laa ilaaha illa anta subhanaka inni kuntu minadz-dzalimin</b>.',
+    'Syukur': 'Semoga Allah menambah nikmat-Nya kepadamu. Ucapkan <b>Allahumma a\'inni \'ala dzikrika wa syukrika</b>.'
+  };
+
+  function selectMood(btn, mood) {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('mood-feedback').innerHTML = saranMood[mood] || '';
+  }
 </script>
 
-<!-- ============ CEK LOGIN (FIREBASE) ============ -->
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signOut }
-    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-  // ⚠️ Config HARUS sama persis dengan yang di login.html
   const firebaseConfig = {
-    apiKey: "ISI_API_KEY",
-    authDomain: "ISI_PROJECT.firebaseapp.com",
-    projectId: "ISI_PROJECT_ID",
-    storageBucket: "ISI_PROJECT.appspot.com",
-    messagingSenderId: "ISI_SENDER_ID",
-    appId: "ISI_APP_ID"
+    apiKey: "AIzaSyCczcbE9pbSfvSpxTMUBZGEkFLB0vVAv1E",
+    authDomain: "smart-dzikir.firebaseapp.com",
+    projectId: "smart-dzikir",
+    storageBucket: "smart-dzikir.firebasestorage.app",
+    messagingSenderId: "463467078210",
+    appId: "1:463467078210:web:9fe2f021426475db4cc3db",
+    measurementId: "G-Y40W6ZCP7K"
   };
 
   const auth = getAuth(initializeApp(firebaseConfig));
-  const $ = (id) => document.getElementById(id);
 
-  function tampil(nama, tag){
-    $("userName").textContent = nama;
-    $("userTag").textContent = tag;
-    $("userAvatar").textContent = nama.charAt(0).toUpperCase();
-    $("greeting").textContent = `Assalamu'alaikum, ${nama.split(" ")[0]} 👋`;
-    document.documentElement.classList.remove("cek");
-  }
+  // Hapus sisa data tamu lama jika pernah tersimpan
+  localStorage.removeItem("sd_guest");
 
+  // Proteksi halaman dashboard: wajib login
   onAuthStateChanged(auth, (user) => {
-    if (user) {
-      localStorage.removeItem("sd_guest");
-      tampil(user.displayName || user.email.split("@")[0], "Mahasiswa");
-    } else if (localStorage.getItem("sd_guest")) {
-      tampil("Tamu", "Mode tamu");
-    } else {
+    if (!user) {
       location.replace("login.html");
+      return;
     }
+
+    const nama = user.displayName || user.email.split("@")[0];
+    document.getElementById("user-name").textContent = nama;
+    document.getElementById("user-avatar").textContent = nama.charAt(0).toUpperCase();
+    document.getElementById("greeting-text").textContent = `Assalamu'alaikum, ${nama} 👋`;
+
+    // Tampilkan halaman setelah verifikasi login selesai
+    document.documentElement.classList.remove("cek");
   });
 
-  $("btnLogout").onclick = (e) => {
-    e.preventDefault();
-    localStorage.removeItem("sd_guest");
-    signOut(auth).finally(() => location.replace("login.html"));
-  };
+  // Tombol Keluar (Logout)
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+    await signOut(auth);
+    location.replace("login.html");
+  });
 </script>
 </body>
 </html>
+index.html
+Menampilkan index.html.
