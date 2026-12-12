@@ -135,10 +135,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="logo">
       <img
+        id="brand-logo"
         src="logo%20dashboard.png"
         alt="Logo Smart Dzikir"
         class="logo-img"
-        onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo%20dashboard.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo%20dashboard.jpeg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo%20dashboard.webp';}else if(!this.dataset.t4){this.dataset.t4='1';this.src='logo%20dashboard.svg';}else{this.style.display='none';document.getElementById('logo-fallback').style.display='flex';}"
       >
       <div id="logo-fallback" class="logo-fallback" style="display:none;">☪</div>
       <div class="logo-title">Smart Dzikir</div>
@@ -150,7 +150,7 @@
       <a href="index.html" class="nav-item active"><i class="ti ti-smart-home"></i> Beranda</a>
       <a href="dzikir.html" class="nav-item"><i class="ti ti-sparkles"></i> Dzikir Digital</a>
       <a href="sholat.html" class="nav-item"><i class="ti ti-building-mosque"></i> Jadwal Sholat</a>
-      <a href="todohtml" class="nav-item"><i class="ti ti-checklist"></i> Target Ibadah</a>
+      <a href="todo.html" class="nav-item"><i class="ti ti-checklist"></i> Target Ibadah</a>
 
       <div class="nav-section">Refleksi &amp; Jiwa</div>
       <a href="suasana%20hati.html" class="nav-item"><i class="ti ti-mood-smile"></i> Suasana Hati</a>
@@ -167,8 +167,8 @@
       <a href="profil.html" class="user-row" title="Lihat Profil">
         <div class="avatar" id="user-avatar">U</div>
         <div>
-          <div class="username" id="user-name">Sahabat</div>
-          <div class="usertag" id="user-tag">Pengguna Smart Dzikir</div>
+          <div class="username" id="user-name">Mahasiswa</div>
+          <div class="usertag" id="user-tag">Mahasiswa</div>
         </div>
       </a>
       <button type="button" class="logout-btn" onclick="logoutSmartDzikir()">
@@ -185,7 +185,7 @@
           <i class="ti ti-menu-2"></i>
         </button>
         <div>
-          <div class="greeting">Assalamu'alaikum, <span id="greeting-name">Sahabat</span></div>
+          <div class="greeting">Assalamu'alaikum, <span id="greeting-name">Mahasiswa</span></div>
           <div class="datestr" id="date-str">Memuat tanggal...</div>
         </div>
       </div>
@@ -203,16 +203,16 @@
         <div class="prayer-countdown" id="prayer-countdown">Menghitung mundur waktu sholat...</div>
         <div class="live-clock" id="live-clock">00:00:00 WIB</div>
       </div>
-      <div class="prayer-time" id="next-prayer-time">17:55</div>
+      <div class="prayer-time" id="next-prayer-time">17:50</div>
     </div>
 
     <!-- 5 WAKTU SHOLAT PILLS -->
     <div class="prayer-pills" id="prayer-pills">
-      <div class="pill" data-sholat="Subuh" onclick="toggleSholat(this)"><div class="pill-name">Subuh</div><div class="pill-t" id="t-Subuh">04:15</div></div>
-      <div class="pill" data-sholat="Dzuhur" onclick="toggleSholat(this)"><div class="pill-name">Dzuhur</div><div class="pill-t" id="t-Dzuhur">11:45</div></div>
-      <div class="pill" data-sholat="Ashar" onclick="toggleSholat(this)"><div class="pill-name">Ashar</div><div class="pill-t" id="t-Ashar">15:10</div></div>
-      <div class="pill next" data-sholat="Maghrib" onclick="toggleSholat(this)"><div class="pill-name">Maghrib</div><div class="pill-t" id="t-Maghrib">17:55</div></div>
-      <div class="pill" data-sholat="Isya" onclick="toggleSholat(this)"><div class="pill-name">Isya</div><div class="pill-t" id="t-Isya">19:08</div></div>
+      <div class="pill" data-sholat="Subuh" onclick="toggleSholat(this)"><div class="pill-name">Subuh</div><div class="pill-t" id="t-Subuh">03:52</div></div>
+      <div class="pill" data-sholat="Dzuhur" onclick="toggleSholat(this)"><div class="pill-name">Dzuhur</div><div class="pill-t" id="t-Dzuhur">11:34</div></div>
+      <div class="pill" data-sholat="Ashar" onclick="toggleSholat(this)"><div class="pill-name">Ashar</div><div class="pill-t" id="t-Ashar">15:01</div></div>
+      <div class="pill next" data-sholat="Maghrib" onclick="toggleSholat(this)"><div class="pill-name">Maghrib</div><div class="pill-t" id="t-Maghrib">17:50</div></div>
+      <div class="pill" data-sholat="Isya" onclick="toggleSholat(this)"><div class="pill-name">Isya</div><div class="pill-t" id="t-Isya">19:07</div></div>
     </div>
     <div class="prayer-hint">Ketuk waktu sholat untuk menandai sudah dikerjakan.</div>
 
@@ -338,13 +338,42 @@
   </main>
 
   <script>
-    // Jadwal Sholat Real-Time (Default Wonosobo + Auto-Fetch API)
+    // Otomatis cari file "logo dashboard" di berbagai kemungkinan folder & ekstensi GitHub
+    (function loadBrandLogo() {
+      const img = document.getElementById('brand-logo');
+      const fallback = document.getElementById('logo-fallback');
+      const candidates = [
+        'logo%20dashboard.png',
+        'logo%20dashboard.jpg',
+        'logo%20dashboard.jpeg',
+        'logo%20dashboard.webp',
+        'logo%20dashboard.PNG',
+        'logo%20dashboard.JPG',
+        'img/logo%20dashboard.png',
+        'images/logo%20dashboard.png',
+        'assets/logo%20dashboard.png',
+        'logo-dashboard.png',
+        'logo_dashboard.png'
+      ];
+      let idx = 0;
+      img.onerror = function() {
+        idx++;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+        }
+      };
+    })();
+
+    // Jadwal Sholat Real-Time (Wonosobo)
     let jadwalSholat = [
-      { nama: 'Subuh', waktu: '04:15' },
-      { nama: 'Dzuhur', waktu: '11:45' },
-      { nama: 'Ashar', waktu: '15:10' },
-      { nama: 'Maghrib', waktu: '17:55' },
-      { nama: 'Isya', waktu: '19:08' }
+      { nama: 'Subuh', waktu: '03:52' },
+      { nama: 'Dzuhur', waktu: '11:34' },
+      { nama: 'Ashar', waktu: '15:01' },
+      { nama: 'Maghrib', waktu: '17:50' },
+      { nama: 'Isya', waktu: '19:07' }
     ];
 
     function terapkanJadwalKeUI() {
@@ -483,115 +512,77 @@
     }
   </script>
 
-  <!-- SINKRONISASI NAMA REGISTRASI -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut }
-      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc }
-      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  <!-- PEMBACAAN NAMA LOGIN & STATUS MAHASISWA DARI SEMUA STORAGE / URL -->
+  <script>
+    (function sinkronkanProfilMahasiswa() {
+      const daftarBlacklist = ["memuat...", "sahabat", "pengguna smart dzikir", "undefined", "null"];
+      function validNama(v) {
+        if (!v || typeof v !== "string") return false;
+        const bersih = v.trim();
+        return bersih.length > 0 && !daftarBlacklist.includes(bersih.toLowerCase());
+      }
 
-    const firebaseConfig = {
-      apiKey: "ISI_API_KEY",
-      authDomain: "ISI_PROJECT.firebaseapp.com",
-      projectId: "ISI_PROJECT_ID",
-      storageBucket: "ISI_PROJECT.appspot.com",
-      messagingSenderId: "ISI_SENDER_ID",
-      appId: "ISI_APP_ID"
-    };
-
-    const isGuest = localStorage.getItem("sd_guest") === "1";
-
-    function ambilNamaLokal() {
-      const keys = ["sd_nama", "sd_name", "sd_username", "nama", "name", "username", "fullName", "namaLengkap", "userName"];
-      for (const k of keys) {
-        const val = localStorage.getItem(k);
-        if (val && val.trim() && val.trim() !== "Memuat..." && val.trim() !== "Sahabat") {
-          return val.trim();
+      function ambilDariStorage(storage) {
+        // 1. Cek key spesifik dulu
+        const kandidatKey = [
+          "sd_nama", "sd_name", "sd_username", "sd_fullname", "sd_nama_lengkap",
+          "nama", "name", "username", "fullName", "full_name", "namaLengkap",
+          "nama_lengkap", "namaMahasiswa", "nama_mahasiswa", "displayName", "userName"
+        ];
+        for (const k of kandidatKey) {
+          const val = storage.getItem(k);
+          if (validNama(val)) return val.trim();
         }
-      }
-      for (const jsonKey of ["sd_user", "user", "currentUser"]) {
-        try {
-          const obj = JSON.parse(localStorage.getItem(jsonKey) || "null");
-          if (obj) {
-            const namaObj = obj.nama || obj.name || obj.displayName || obj.username || obj.fullName;
-            if (namaObj && String(namaObj).trim()) return String(namaObj).trim();
+
+        // 2. Scan semua isi storage (termasuk JSON objek user atau Firebase authUser)
+        for (let i = 0; i < storage.length; i++) {
+          const k = storage.key(i);
+          const raw = storage.getItem(k);
+          if (!raw) continue;
+          if (raw.startsWith("{")) {
+            try {
+              const obj = JSON.parse(raw);
+              const namaObj = obj.nama || obj.name || obj.displayName || obj.username || obj.fullName || obj.namaLengkap || obj.nama_lengkap;
+              if (validNama(namaObj)) return String(namaObj).trim();
+              if (obj.email && typeof obj.email === "string" && obj.email.includes("@")) {
+                return obj.email.split("@")[0];
+              }
+            } catch (e) {}
+          } else if (k.toLowerCase().includes("nama") || k.toLowerCase().includes("name") || k.toLowerCase().includes("user")) {
+            if (validNama(raw) && raw.length < 60) return raw.trim();
           }
-        } catch (e) {}
+        }
+        return "";
       }
-      return "";
-    }
 
-    function tampilkanNama(nama, tag) {
-      const namaFinal = (nama && nama.trim()) ? nama.trim() : "Sahabat";
-      localStorage.setItem("sd_nama", namaFinal);
-      localStorage.setItem("sd_name", namaFinal);
-      document.getElementById("user-name").textContent = namaFinal;
-      document.getElementById("greeting-name").textContent = namaFinal;
-      document.getElementById("user-avatar").textContent = namaFinal.charAt(0).toUpperCase();
-      document.getElementById("user-tag").textContent = tag;
-    }
+      // Cek juga parameter URL (?nama=... atau ?user=...)
+      const params = new URLSearchParams(window.location.search);
+      const namaUrl = params.get("nama") || params.get("name") || params.get("user");
 
-    const namaAwal = ambilNamaLokal();
-    if (namaAwal) {
-      tampilkanNama(namaAwal, isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
-    } else if (isGuest) {
-      tampilkanNama("Tamu", "Mode Tamu");
-    }
+      const namaDitemukan =
+        (validNama(namaUrl) ? namaUrl.trim() : "") ||
+        ambilDariStorage(localStorage) ||
+        ambilDariStorage(sessionStorage) ||
+        "Mahasiswa";
 
-    if (firebaseConfig.apiKey === "ISI_API_KEY") {
+      const isGuest = localStorage.getItem("sd_guest") === "1";
+      const statusTag = localStorage.getItem("sd_status") || localStorage.getItem("status") || (isGuest ? "Mode Tamu" : "Mahasiswa");
+
+      document.getElementById("user-name").textContent = namaDitemukan;
+      document.getElementById("greeting-name").textContent = namaDitemukan;
+      document.getElementById("user-avatar").textContent = namaDitemukan.charAt(0).toUpperCase();
+      document.getElementById("user-tag").textContent = statusTag;
+
       window.logoutSmartDzikir = function () {
         localStorage.removeItem("sd_guest");
         localStorage.removeItem("sd_nama");
         localStorage.removeItem("sd_name");
+        sessionStorage.clear();
         window.location.replace("login.html");
       };
-    } else {
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      let sudahCekAuth = false;
-
-      onAuthStateChanged(auth, async (user) => {
-        if (sudahCekAuth) return;
-        sudahCekAuth = true;
-
-        if (user) {
-          localStorage.removeItem("sd_guest");
-          let namaRegistrasi = user.displayName || ambilNamaLokal();
-
-          if (!namaRegistrasi) {
-            try {
-              const snap = await getDoc(doc(db, "users", user.uid));
-              if (snap.exists()) {
-                const data = snap.data();
-                namaRegistrasi = data.nama || data.name || data.displayName || data.username || "";
-              }
-            } catch (e) {}
-          }
-
-          if (!namaRegistrasi && user.email) {
-            namaRegistrasi = user.email.split("@")[0];
-          }
-
-          tampilkanNama(namaRegistrasi || "Sahabat", "Akun Terverifikasi");
-        } else if (isGuest) {
-          tampilkanNama("Tamu", "Mode Tamu");
-        } else {
-          window.location.replace("login.html");
-        }
-      });
-
-      window.logoutSmartDzikir = async function () {
-        localStorage.removeItem("sd_guest");
-        localStorage.removeItem("sd_nama");
-        localStorage.removeItem("sd_name");
-        try { await signOut(auth); } catch (e) {}
-        window.location.replace("login.html");
-      };
-    }
+    })();
   </script>
 </body>
 </html>
-index-v6.html
-Menampilkan index-v6.html.
+index-v7.html
+Menampilkan index-v7.html.
