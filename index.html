@@ -134,7 +134,7 @@
       <img
         id="brand-logo"
         src="https://raw.githubusercontent.com/fatanal-png/Smart-Dzikir/main/logo%20dashboard.png"
-        alt="Logo Smart Dzikir"
+        alt="Logo Dashboard"
         class="logo-img"
       >
     </div>
@@ -332,15 +332,14 @@
   </main>
 
   <script>
-    // Otomatis cari logo di GitHub Raw & GitHub Pages (cabang main / master / logo-smartdzikir.png)
-    (function loadLogoGitHub() {
+    // Hanya memuat file "logo dashboard.png"
+    (function loadLogoDashboardOnly() {
       const img = document.getElementById('brand-logo');
       const urls = [
         'https://raw.githubusercontent.com/fatanal-png/Smart-Dzikir/main/logo%20dashboard.png',
+        'https://raw.githubusercontent.com/fatanal-png/Smart-Dzikir/utama/logo%20dashboard.png',
         'https://raw.githubusercontent.com/fatanal-png/Smart-Dzikir/master/logo%20dashboard.png',
-        'https://raw.githubusercontent.com/fatanal-png/Smart-Dzikir/main/logo-smartdzikir.png',
-        'logo%20dashboard.png',
-        'logo-smartdzikir.png'
+        './logo%20dashboard.png'
       ];
       let idx = 0;
       img.onerror = function() {
@@ -565,5 +564,3 @@
   </script>
 </body>
 </html>
-index-v10.html
-Menampilkan index-v10.html.
