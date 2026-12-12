@@ -27,10 +27,8 @@
     body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
 
     /* SIDEBAR */
-    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:20px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);transition:transform .3s ease;}
-    .logo{padding:0 16px 18px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:10px;display:flex;flex-direction:column;align-items:center;text-align:center;}
-    .logo-img{width:105px;height:105px;object-fit:contain;background:transparent;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.22));}
-    .logo-fallback{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,0.14);color:#d8f3dc;font-size:28px;align-items:center;justify-content:center;margin-bottom:6px;}
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:22px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);transition:transform .3s ease;}
+    .logo{padding:0 20px 18px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:10px;}
     .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
     .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
 
@@ -52,13 +50,15 @@
     .logout-btn{margin-top:8px;width:100%;padding:8px 12px;border-radius:9px;border:.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#d8f3dc;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;font-family:inherit;}
     .logout-btn:hover{background:rgba(220,53,69,0.32);border-color:rgba(255,150,150,0.45);color:#fff;}
 
-    /* MAIN */
-    .main{margin-left:var(--sidebar-w);padding:26px 28px 60px;min-height:100vh;}
-    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+    /* MAIN & TOPBAR */
+    .main{margin-left:var(--sidebar-w);padding:22px 28px 60px;min-height:100vh;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px;}
+    .topbar-right{display:flex;align-items:center;gap:12px;}
+    .topbar-logo{height:58px;width:auto;max-width:160px;object-fit:contain;background:transparent;display:block;}
     .menu-toggle{display:none;width:38px;height:38px;border-radius:10px;background:#1B4332;color:#fff;border:none;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
     .greeting{font-size:22px;font-weight:700;color:var(--green-darkest);}
     .datestr{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
-    .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;}
+    .notif-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:.5px solid #b7e4c7;display:flex;align-items:center;justify-content:center;color:#2d6a4f;cursor:pointer;position:relative;flex-shrink:0;}
     .notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#52b788;border-radius:50%;border:1.5px solid #fff;}
 
     /* CARDS */
@@ -70,7 +70,7 @@
     /* GRIDS */
     .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
-    .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;}
+    .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px;}
     .quick-card{background:#fff;border:1px solid #c8e6c9;border-radius:14px;padding:14px;text-decoration:none;color:var(--text-dark);display:flex;align-items:center;gap:10px;transition:all .15s;box-shadow:0 2px 10px rgba(27,67,50,0.04);}
     .quick-card:hover{transform:translateY(-2px);border-color:#52b788;background:#f0faf2;}
     .quick-card i{font-size:20px;color:#2d6a4f;}
@@ -83,7 +83,7 @@
     .progress-fill{height:100%;background:linear-gradient(90deg,#52b788,#74c69d);border-radius:99px;transition:width .5s ease;}
 
     /* PRAYER BANNER */
-    .prayer-banner{background:linear-gradient(120deg,#1B4332 0%,#2d6a4f 40%,#52b788 100%);border-radius:18px;padding:22px 28px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 24px rgba(27,67,50,0.18);position:relative;overflow:hidden;}
+    .prayer-banner{background:linear-gradient(120deg,#1B4332 0%,#2d6a4f 40%,#52b788 100%);border-radius:18px;padding:22px 28px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 24px rgba(27,67,50,0.18);position:relative;overflow:hidden;}
     .prayer-banner::before{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.06);}
     .prayer-banner::after{content:'';position:absolute;right:60px;bottom:-40px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.04);}
     .prayer-label{font-size:11px;color:#95d5b2;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
@@ -91,13 +91,15 @@
     .prayer-time{font-size:42px;font-weight:700;color:#fff;letter-spacing:-1px;position:relative;z-index:1;}
     .prayer-countdown{font-size:12px;color:#95d5b2;margin-top:4px;}
     .live-clock{font-size:12px;color:#74c69d;margin-top:4px;}
-    .prayer-pills{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
-    .pill{background:#fff;border-radius:10px;border:.5px solid #b7e4c7;padding:10px 14px;text-align:center;flex:1;min-width:85px;}
-    .pill-name{font-size:10px;color:#74c69d;}
+    .prayer-pills{display:flex;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
+    .pill{background:#fff;border-radius:10px;border:.5px solid #b7e4c7;padding:10px 14px;text-align:center;flex:1;min-width:85px;cursor:pointer;transition:all .15s;user-select:none;}
+    .pill:hover{border-color:#52b788;transform:translateY(-1px);}
+    .pill-name{font-size:10px;color:#74c69d;font-weight:600;}
     .pill-t{font-size:13.5px;font-weight:600;color:#1B4332;margin-top:2px;}
-    .pill.done{background:linear-gradient(135deg,#d8f3dc,#b7e4c7);}
-    .pill.done .pill-t{color:#2d6a4f;text-decoration:line-through;opacity:.7;}
+    .pill.done{background:linear-gradient(135deg,#d8f3dc,#b7e4c7);border-color:#52b788;}
+    .pill.done .pill-t{color:#2d6a4f;text-decoration:line-through;opacity:.75;}
     .pill.next{border-color:#52b788;box-shadow:0 0 0 2px #52b78830;}
+    .prayer-hint{font-size:11.5px;color:var(--text-mid);margin-bottom:18px;}
 
     /* DZIKIR */
     .dzikir-arab{font-family:'Amiri',serif;font-size:26px;color:#1B4332;text-align:center;margin:10px 0 4px;line-height:1.6;}
@@ -125,23 +127,16 @@
       .sidebar.open{transform:translateX(0);}
       .main{margin-left:0;padding:20px 16px 60px;}
       .menu-toggle{display:flex;}
+      .topbar-logo{height:44px;}
     }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR LENGKAP SESUAI FILE DI REPOSITORY -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="logo">
-      <!-- Nama file persis dengan spasi: "logo dashboard.png" -->
-      <img
-        src="logo%20dashboard.png"
-        alt="Logo Smart Dzikir"
-        class="logo-img"
-        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
-      >
-      <div id="logo-fallback" class="logo-fallback" style="display:none;">☪</div>
-      <div class="logo-title">Smart Dzikir</div>
+      <div class="logo-title">☪ Smart Dzikir</div>
       <div class="logo-sub">Ibadah &amp; Kesehatan Mental</div>
     </div>
 
@@ -189,10 +184,20 @@
           <div class="datestr" id="date-str">Memuat tanggal...</div>
         </div>
       </div>
-      <button class="notif-btn" title="Pengingat Dzikir & Sholat" onclick="alert('Jangan lupa dzikir pagi & petang hari ini!')">
-        <i class="ti ti-bell"></i>
-        <span class="notif-dot"></span>
-      </button>
+
+      <!-- SAMPING KANAN ATAS: NOTIFIKASI + LOGO DASHBOARD -->
+      <div class="topbar-right">
+        <button class="notif-btn" title="Pengingat Dzikir & Sholat" onclick="alert('Jangan lupa dzikir pagi & petang hari ini!')">
+          <i class="ti ti-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <img
+          src="logo%20dashboard.png"
+          alt="Logo Smart Dzikir"
+          class="topbar-logo"
+          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo-dashboard.png';}else{this.style.display='none';}"
+        >
+      </div>
     </div>
 
     <!-- PRAYER BANNER -->
@@ -207,15 +212,16 @@
     </div>
 
     <!-- 5 WAKTU SHOLAT PILLS -->
-    <div class="prayer-pills">
-      <div class="pill done"><div class="pill-name">Subuh</div><div class="pill-t">04:18</div></div>
-      <div class="pill next"><div class="pill-name">Dzuhur</div><div class="pill-t">11:42</div></div>
-      <div class="pill"><div class="pill-name">Ashar</div><div class="pill-t">15:05</div></div>
-      <div class="pill"><div class="pill-name">Maghrib</div><div class="pill-t">17:52</div></div>
-      <div class="pill"><div class="pill-name">Isya</div><div class="pill-t">19:05</div></div>
+    <div class="prayer-pills" id="prayer-pills">
+      <div class="pill" data-sholat="Subuh" onclick="toggleSholat(this)"><div class="pill-name">Subuh</div><div class="pill-t">04:18</div></div>
+      <div class="pill next" data-sholat="Dzuhur" onclick="toggleSholat(this)"><div class="pill-name">Dzuhur</div><div class="pill-t">11:42</div></div>
+      <div class="pill" data-sholat="Ashar" onclick="toggleSholat(this)"><div class="pill-name">Ashar</div><div class="pill-t">15:05</div></div>
+      <div class="pill" data-sholat="Maghrib" onclick="toggleSholat(this)"><div class="pill-name">Maghrib</div><div class="pill-t">17:52</div></div>
+      <div class="pill" data-sholat="Isya" onclick="toggleSholat(this)"><div class="pill-name">Isya</div><div class="pill-t">19:05</div></div>
     </div>
+    <div class="prayer-hint">Ketuk waktu sholat untuk menandai sudah dikerjakan.</div>
 
-    <!-- STAT CARDS -->
+    <!-- STAT CARDS 1 (3 KOLOM) -->
     <div class="grid-3">
       <div class="card">
         <div class="card-header">
@@ -227,6 +233,29 @@
         <div class="progress-bar"><div class="progress-fill" id="dzikir-progress" style="width:0%"></div></div>
       </div>
 
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sholat Minggu Ini</span>
+          <div class="card-icon"><i class="ti ti-building-mosque"></i></div>
+        </div>
+        <div class="stat-num" id="stat-sholat">0</div>
+        <div class="stat-sub">dari 35 waktu</div>
+        <div class="progress-bar"><div class="progress-fill" id="sholat-progress" style="width:0%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Streak Ibadah</span>
+          <div class="card-icon"><i class="ti ti-flame"></i></div>
+        </div>
+        <div class="stat-num" id="stat-streak">0</div>
+        <div class="stat-sub">hari berturut-turut 🔥</div>
+        <div class="progress-bar"><div class="progress-fill" id="streak-progress" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS 2 (MOOD & SCREENING) -->
+    <div class="grid-2">
       <div class="card">
         <div class="card-header">
           <span class="card-title">Suasana Hati</span>
@@ -327,19 +356,49 @@
     updateDateTime();
     setInterval(updateDateTime, 1000);
 
-    // Counter Tasbih
+    // Toggle Waktu Sholat Selesai
+    let sholatDone = JSON.parse(localStorage.getItem('sd_sholat_done') || '[]');
+    function renderSholat() {
+      document.querySelectorAll('#prayer-pills .pill').forEach(pill => {
+        const nama = pill.dataset.sholat;
+        pill.classList.toggle('done', sholatDone.includes(nama));
+      });
+      const count = sholatDone.length;
+      document.getElementById('stat-sholat').textContent = count;
+      document.getElementById('sholat-progress').style.width = Math.min(100, Math.round((count / 35) * 100)) + '%';
+    }
+    renderSholat();
+
+    function toggleSholat(el) {
+      const nama = el.dataset.sholat;
+      if (sholatDone.includes(nama)) {
+        sholatDone = sholatDone.filter(item => item !== nama);
+      } else {
+        sholatDone.push(nama);
+      }
+      localStorage.setItem('sd_sholat_done', JSON.stringify(sholatDone));
+      renderSholat();
+    }
+
+    // Counter Tasbih & Streak
     let dzikirCount = Number(localStorage.getItem('sd_dzikir_count') || 0);
+    let streakCount = Number(localStorage.getItem('sd_streak') || (dzikirCount > 0 ? 1 : 0));
     function renderCounter() {
       document.getElementById('counter-num').textContent = dzikirCount;
       document.getElementById('stat-dzikir').textContent = dzikirCount;
       const pct = Math.min(100, Math.round((dzikirCount / 100) * 100));
       document.getElementById('dzikir-progress').style.width = pct + '%';
+
+      document.getElementById('stat-streak').textContent = streakCount;
+      document.getElementById('streak-progress').style.width = Math.min(100, streakCount * 14) + '%';
     }
     renderCounter();
 
     function tambahCounter() {
       dzikirCount++;
+      if (streakCount === 0) streakCount = 1;
       localStorage.setItem('sd_dzikir_count', dzikirCount);
+      localStorage.setItem('sd_streak', streakCount);
       renderCounter();
     }
 
@@ -358,11 +417,13 @@
     }
   </script>
 
-  <!-- SINKRONISASI NAMA REGISTRASI & ANTI-REFRESH LOOP -->
+  <!-- SINKRONISASI NAMA REGISTRASI & LOGIN -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut }
       from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     // ⚠️ GANTI dengan config dari Firebase Console (harus sama dengan login.html)
     const firebaseConfig = {
@@ -376,66 +437,115 @@
 
     const isGuest = localStorage.getItem("sd_guest") === "1";
 
-    // Ambil nama yang disimpan saat registrasi / login dari berbagai kemungkinan key
-    function ambilNamaTersimpan(user) {
-      const savedName =
-        localStorage.getItem("sd_nama") ||
-        localStorage.getItem("sd_name") ||
-        localStorage.getItem("namaLengkap") ||
-        localStorage.getItem("userName");
-
-      if (user) {
-        return user.displayName || savedName || (user.email ? user.email.split("@")[0] : "Sahabat");
+    function ambilNamaLokal() {
+      const keys = [
+        "sd_nama",
+        "sd_name",
+        "sd_username",
+        "nama",
+        "name",
+        "username",
+        "fullName",
+        "namaLengkap",
+        "userName"
+      ];
+      for (const k of keys) {
+        const val = localStorage.getItem(k);
+        if (val && val.trim() && val.trim() !== "Memuat..." && val.trim() !== "Sahabat") {
+          return val.trim();
+        }
       }
-      return savedName || (isGuest ? "Tamu" : "Sahabat");
+      for (const jsonKey of ["sd_user", "user", "currentUser"]) {
+        try {
+          const obj = JSON.parse(localStorage.getItem(jsonKey) || "null");
+          if (obj) {
+            const namaObj = obj.nama || obj.name || obj.displayName || obj.username || obj.fullName;
+            if (namaObj && String(namaObj).trim()) return String(namaObj).trim();
+          }
+        } catch (e) {}
+      }
+      return "";
+    }
+
+    function simpanNamaSemuaKey(nama) {
+      if (!nama) return;
+      localStorage.setItem("sd_nama", nama);
+      localStorage.setItem("sd_name", nama);
+      localStorage.setItem("namaLengkap", nama);
     }
 
     function tampilkanHalaman(nama, tag) {
-      // Simpan ulang agar halaman lain (profil.html, muhasabah.html, dll) ikut memakai nama ini
-      localStorage.setItem("sd_nama", nama);
-      document.getElementById("user-name").textContent = nama;
-      document.getElementById("greeting-name").textContent = nama;
-      document.getElementById("user-avatar").textContent = nama.charAt(0).toUpperCase();
+      const namaFinal = (nama && nama.trim()) ? nama.trim() : "Sahabat";
+      simpanNamaSemuaKey(namaFinal);
+      document.getElementById("user-name").textContent = namaFinal;
+      document.getElementById("greeting-name").textContent = namaFinal;
+      document.getElementById("user-avatar").textContent = namaFinal.charAt(0).toUpperCase();
       document.getElementById("user-tag").textContent = tag;
       document.documentElement.classList.remove("cek");
     }
 
-    // Cegah loop redirect/refresh berulang
+    setTimeout(() => {
+      if (document.documentElement.classList.contains("cek")) {
+        const lokal = ambilNamaLokal();
+        tampilkanHalaman(lokal || (isGuest ? "Tamu" : "Sahabat"), isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
+      }
+    }, 2500);
+
     if (firebaseConfig.apiKey === "ISI_API_KEY") {
-      tampilkanHalaman(ambilNamaTersimpan(null), isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
+      const lokal = ambilNamaLokal();
+      tampilkanHalaman(lokal || (isGuest ? "Tamu" : "Sahabat"), isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
       window.logoutSmartDzikir = function () {
         localStorage.removeItem("sd_guest");
         localStorage.removeItem("sd_nama");
-        window.location.href = "login.html";
+        localStorage.removeItem("sd_name");
+        window.location.replace("login.html");
       };
     } else {
-      const auth = getAuth(initializeApp(firebaseConfig));
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
       let sudahCekAuth = false;
 
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged(auth, async (user) => {
         if (sudahCekAuth) return;
         sudahCekAuth = true;
 
         if (user) {
           localStorage.removeItem("sd_guest");
-          tampilkanHalaman(ambilNamaTersimpan(user), "Akun Terverifikasi");
+          let namaRegistrasi = user.displayName || ambilNamaLokal();
+
+          if (!namaRegistrasi) {
+            try {
+              const snap = await getDoc(doc(db, "users", user.uid));
+              if (snap.exists()) {
+                const data = snap.data();
+                namaRegistrasi = data.nama || data.name || data.displayName || data.username || "";
+              }
+            } catch (e) {}
+          }
+
+          if (!namaRegistrasi && user.email) {
+            namaRegistrasi = user.email.split("@")[0];
+          }
+
+          tampilkanHalaman(namaRegistrasi || "Sahabat", "Akun Terverifikasi");
         } else if (isGuest) {
           tampilkanHalaman("Tamu", "Mode Tamu");
         } else {
-          // Hanya redirect sekali jika benar-benar belum login dan bukan di login.html
-          if (!window.location.pathname.endsWith("login.html")) {
-            window.location.href = "login.html";
-          }
+          window.location.replace("login.html");
         }
       });
 
       window.logoutSmartDzikir = async function () {
         localStorage.removeItem("sd_guest");
         localStorage.removeItem("sd_nama");
+        localStorage.removeItem("sd_name");
         try { await signOut(auth); } catch (e) {}
-        window.location.href = "login.html";
+        window.location.replace("login.html");
       };
     }
   </script>
 </body>
 </html>
+index-v2.html
+Menampilkan index-v2.html.
