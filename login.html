@@ -18,7 +18,7 @@ body{font-family:'Nunito Sans',sans-serif;background:linear-gradient(135deg,#e8f
 /* SPLASH */
 .splash{position:fixed;inset:0;background:linear-gradient(180deg,#ffffff 0%,#f0faf2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .6s ease;padding:24px;}
 .splash.hidden{opacity:0;pointer-events:none;}
-.splash-logo{width:240px;max-width:72vw;height:auto;object-fit:contain;animation:floatLogo 2.2s ease-in-out infinite;}
+.splash-logo{width:280px;max-width:78vw;height:auto;object-fit:contain;animation:floatLogo 2.2s ease-in-out infinite;}
 @keyframes floatLogo{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 
 /* LOADING BAR & TEKS */
@@ -37,9 +37,8 @@ body{font-family:'Nunito Sans',sans-serif;background:linear-gradient(135deg,#e8f
 .left-panel{flex:1;background:linear-gradient(160deg,#1B4332 0%,#2d6a4f 55%,#40916c 100%);display:flex;flex-direction:column;justify-content:center;padding:48px 40px;position:relative;overflow:hidden;}
 .left-panel::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.04);}
 .left-panel::after{content:'';position:absolute;left:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.04);}
-.brand-banner{margin-bottom:28px;position:relative;z-index:1;}
-.brand-card{background:#ffffff;border-radius:16px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.16);max-width:100%;}
-.brand-card img{width:230px;max-width:100%;height:auto;display:block;object-fit:contain;}
+.brand-banner{margin-bottom:24px;position:relative;z-index:1;}
+.brand-banner canvas{width:340px;max-width:100%;height:auto;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.22));}
 .ayat{font-family:'Amiri',serif;font-size:20px;color:#d8f3dc;line-height:1.8;margin-bottom:10px;text-align:right;position:relative;z-index:1;}
 .ayat-trans{font-size:12.5px;color:#95d5b2;line-height:1.7;font-style:italic;margin-bottom:28px;position:relative;z-index:1;}
 .features{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;}
@@ -104,7 +103,7 @@ body{font-family:'Nunito Sans',sans-serif;background:linear-gradient(135deg,#e8f
 
 <!-- SPLASH -->
 <div class="splash" id="splash">
-  <img src="miring.png" alt="Logo Smart Dzikir" class="splash-logo">
+  <img src="miring.png" alt="Logo Smart Dzikir" class="splash-logo" data-idx="0" onerror="cobaLogoBerikutnya(this)">
   <div class="loading-wrap">
     <div class="loading-bar">
       <div class="loading-fill"></div>
@@ -122,9 +121,7 @@ body{font-family:'Nunito Sans',sans-serif;background:linear-gradient(135deg,#e8f
   <!-- LEFT -->
   <div class="left-panel">
     <div class="brand-banner">
-      <div class="brand-card">
-        <img src="miring.png" alt="Smart Dzikir - Sistem Dzikir dan Muhasabah Harian Mahasiswa">
-      </div>
+      <canvas id="logo-canvas" aria-label="Smart Dzikir - Sistem Dzikir dan Muhasabah Harian Mahasiswa"></canvas>
     </div>
     <div class="ayat">وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ</div>
     <div class="ayat-trans">"Dan ingatlah Allah banyak-banyak agar kamu beruntung" — QS. Al-Jumu'ah: 10</div>
@@ -233,6 +230,61 @@ body{font-family:'Nunito Sans',sans-serif;background:linear-gradient(135deg,#e8f
 </div>
 
 <script>
+// FALLBACK OTOMATIS EKSTENSI FILE LOGO
+const daftarLogo = ['miring.png', 'miring.jpg', 'miring.jpeg', 'miring.webp', 'Miring.png', 'Miring.jpg'];
+function cobaLogoBerikutnya(img) {
+  let idx = parseInt(img.getAttribute('data-idx') || '0', 10) + 1;
+  if (idx < daftarLogo.length) {
+    img.setAttribute('data-idx', idx);
+    img.src = daftarLogo[idx];
+  } else {
+    img.onerror = null;
+  }
+}
+
+// RENDER LOGO TRANSPARAN & TEKS PUTIH CERAH DI PANEL HIJAU
+function renderLogoTransparan(idx = 0) {
+  if (idx >= daftarLogo.length) return;
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.getElementById('logo-canvas');
+    if (!canvas) return;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const d = imgData.data;
+
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      // Hapus piksel putih latar belakang menjadi transparan
+      if (r > 232 && g > 232 && b > 232) {
+        d[i + 3] = 0;
+      } else if (r > 200 && g > 200 && b > 200) {
+        // Haluskan tepi anti-aliasing agar tidak bergerigi
+        const avg = (r + g + b) / 3;
+        d[i + 3] = Math.round(((255 - avg) / 55) * 255);
+      } else if (r < 95 && g < 115 && b < 95 && Math.abs(g - r) < 42) {
+        // Ubah teks hitam & hijau sangat gelap menjadi putih lembut agar terbaca jelas di latar hijau
+        d[i] = 240;
+        d[i + 1] = 253;
+        d[i + 2] = 244;
+      } else if (g > r + 15 && g < 165) {
+        // Cerahkan ikon hijau tua (toga & tasbih) agar kontras menyala
+        d[i] = Math.min(255, r + 45);
+        d[i + 1] = Math.min(255, g + 75);
+        d[i + 2] = Math.min(255, b + 50);
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  };
+  img.onerror = () => renderLogoTransparan(idx + 1);
+  img.src = daftarLogo[idx];
+}
+renderLogoTransparan();
+
 // SPLASH SCREEN TIMER
 setTimeout(() => {
   const splash = document.getElementById('splash');
@@ -385,5 +437,5 @@ $("link-lupa").onclick = async (e) => {
 
 </body>
 </html>
-login-smartdzikir-v2.html
-Menampilkan login-smartdzikir-v2.html.
+login-smartdzikir-v4.html
+Menampilkan login-smartdzikir-v4.html.
