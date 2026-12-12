@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="cek">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,15 +21,14 @@
       --text-mid:#52796f;
       --white:#fff;
       --card-bg:linear-gradient(135deg,#fff,#f6fbf7);
-      --sidebar-w:232px;
+      --sidebar-w:236px;
     }
-    html.cek body{visibility:hidden;}
     body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 50%,#e0f2f1 100%);min-height:100vh;color:var(--text-dark);}
 
     /* SIDEBAR */
-    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:20px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);transition:transform .3s ease;}
-    .logo{padding:0 16px 18px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:10px;display:flex;flex-direction:column;align-items:center;text-align:center;}
-    .logo-img{width:105px;height:105px;object-fit:contain;background:transparent;margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.22));}
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,#1B4332 0%,#2d6a4f 60%,#40916c 100%);display:flex;flex-direction:column;padding:18px 0;z-index:100;box-shadow:4px 0 32px rgba(27,67,50,0.22);transition:transform .3s ease;}
+    .logo{padding:0 16px 16px;border-bottom:.5px solid rgba(255,255,255,0.13);margin-bottom:10px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+    .logo-img{width:110px;height:110px;object-fit:contain;background:transparent;margin-bottom:6px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.22));}
     .logo-fallback{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,0.14);color:#d8f3dc;font-size:28px;align-items:center;justify-content:center;margin-bottom:6px;}
     .logo-title{font-family:'Amiri',serif;font-size:21px;color:#d8f3dc;font-weight:700;line-height:1.2;}
     .logo-sub{font-size:10.5px;color:#95d5b2;letter-spacing:.08em;margin-top:2px;}
@@ -89,8 +88,8 @@
     .prayer-label{font-size:11px;color:#95d5b2;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
     .prayer-name{font-family:'Amiri',serif;font-size:26px;color:#d8f3dc;font-weight:700;}
     .prayer-time{font-size:42px;font-weight:700;color:#fff;letter-spacing:-1px;position:relative;z-index:1;}
-    .prayer-countdown{font-size:12px;color:#95d5b2;margin-top:4px;}
-    .live-clock{font-size:12px;color:#74c69d;margin-top:4px;}
+    .prayer-countdown{font-size:12.5px;color:#d8f3dc;margin-top:4px;font-weight:500;}
+    .live-clock{font-size:12px;color:#95d5b2;margin-top:4px;}
     .prayer-pills{display:flex;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
     .pill{background:#fff;border-radius:10px;border:.5px solid #b7e4c7;padding:10px 14px;text-align:center;flex:1;min-width:85px;cursor:pointer;transition:all .15s;user-select:none;}
     .pill:hover{border-color:#52b788;transform:translateY(-1px);}
@@ -98,7 +97,7 @@
     .pill-t{font-size:13.5px;font-weight:600;color:#1B4332;margin-top:2px;}
     .pill.done{background:linear-gradient(135deg,#d8f3dc,#b7e4c7);border-color:#52b788;}
     .pill.done .pill-t{color:#2d6a4f;text-decoration:line-through;opacity:.75;}
-    .pill.next{border-color:#52b788;box-shadow:0 0 0 2px #52b78830;}
+    .pill.next{border-color:#2d6a4f;box-shadow:0 0 0 2px #52b78845;background:#f0faf2;}
     .prayer-hint{font-size:11.5px;color:var(--text-mid);margin-bottom:18px;}
 
     /* DZIKIR */
@@ -136,10 +135,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="logo">
       <img
-        src="logo%20dasbord.png"
+        src="logo%20dashboard.png"
         alt="Logo Smart Dzikir"
         class="logo-img"
-        onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo%20dashboard.png';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo-dasbord.png';}else{this.style.display='none';document.getElementById('logo-fallback').style.display='flex';}"
+        onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo%20dashboard.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo%20dashboard.jpeg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo%20dashboard.webp';}else if(!this.dataset.t4){this.dataset.t4='1';this.src='logo%20dashboard.svg';}else{this.style.display='none';document.getElementById('logo-fallback').style.display='flex';}"
       >
       <div id="logo-fallback" class="logo-fallback" style="display:none;">☪</div>
       <div class="logo-title">Smart Dzikir</div>
@@ -168,7 +167,7 @@
       <a href="profil.html" class="user-row" title="Lihat Profil">
         <div class="avatar" id="user-avatar">U</div>
         <div>
-          <div class="username" id="user-name">Memuat...</div>
+          <div class="username" id="user-name">Sahabat</div>
           <div class="usertag" id="user-tag">Pengguna Smart Dzikir</div>
         </div>
       </a>
@@ -200,20 +199,20 @@
     <div class="prayer-banner">
       <div>
         <div class="prayer-label">Waktu Sholat Berikutnya • Wonosobo &amp; Sekitarnya</div>
-        <div class="prayer-name" id="next-prayer-name">Dzuhur</div>
-        <div class="prayer-countdown" id="prayer-countdown">Menuju waktu sholat berjamaah</div>
+        <div class="prayer-name" id="next-prayer-name">Maghrib</div>
+        <div class="prayer-countdown" id="prayer-countdown">Menghitung mundur waktu sholat...</div>
         <div class="live-clock" id="live-clock">00:00:00 WIB</div>
       </div>
-      <div class="prayer-time" id="next-prayer-time">11:42</div>
+      <div class="prayer-time" id="next-prayer-time">17:55</div>
     </div>
 
     <!-- 5 WAKTU SHOLAT PILLS -->
     <div class="prayer-pills" id="prayer-pills">
-      <div class="pill" data-sholat="Subuh" onclick="toggleSholat(this)"><div class="pill-name">Subuh</div><div class="pill-t">04:18</div></div>
-      <div class="pill next" data-sholat="Dzuhur" onclick="toggleSholat(this)"><div class="pill-name">Dzuhur</div><div class="pill-t">11:42</div></div>
-      <div class="pill" data-sholat="Ashar" onclick="toggleSholat(this)"><div class="pill-name">Ashar</div><div class="pill-t">15:05</div></div>
-      <div class="pill" data-sholat="Maghrib" onclick="toggleSholat(this)"><div class="pill-name">Maghrib</div><div class="pill-t">17:52</div></div>
-      <div class="pill" data-sholat="Isya" onclick="toggleSholat(this)"><div class="pill-name">Isya</div><div class="pill-t">19:05</div></div>
+      <div class="pill" data-sholat="Subuh" onclick="toggleSholat(this)"><div class="pill-name">Subuh</div><div class="pill-t" id="t-Subuh">04:15</div></div>
+      <div class="pill" data-sholat="Dzuhur" onclick="toggleSholat(this)"><div class="pill-name">Dzuhur</div><div class="pill-t" id="t-Dzuhur">11:45</div></div>
+      <div class="pill" data-sholat="Ashar" onclick="toggleSholat(this)"><div class="pill-name">Ashar</div><div class="pill-t" id="t-Ashar">15:10</div></div>
+      <div class="pill next" data-sholat="Maghrib" onclick="toggleSholat(this)"><div class="pill-name">Maghrib</div><div class="pill-t" id="t-Maghrib">17:55</div></div>
+      <div class="pill" data-sholat="Isya" onclick="toggleSholat(this)"><div class="pill-name">Isya</div><div class="pill-t" id="t-Isya">19:08</div></div>
     </div>
     <div class="prayer-hint">Ketuk waktu sholat untuk menandai sudah dikerjakan.</div>
 
@@ -339,18 +338,89 @@
   </main>
 
   <script>
-    // Jam & Tanggal Real-Time
-    function updateDateTime() {
+    // Jadwal Sholat Real-Time (Default Wonosobo + Auto-Fetch API)
+    let jadwalSholat = [
+      { nama: 'Subuh', waktu: '04:15' },
+      { nama: 'Dzuhur', waktu: '11:45' },
+      { nama: 'Ashar', waktu: '15:10' },
+      { nama: 'Maghrib', waktu: '17:55' },
+      { nama: 'Isya', waktu: '19:08' }
+    ];
+
+    function terapkanJadwalKeUI() {
+      jadwalSholat.forEach(item => {
+        const el = document.getElementById('t-' + item.nama);
+        if (el) el.textContent = item.waktu;
+      });
+    }
+
+    async function muatJadwalSholatOtomatis() {
+      try {
+        const res = await fetch('https://api.aladhan.com/v1/timings?latitude=-7.3614&longitude=109.9001&method=20');
+        const json = await res.json();
+        if (json && json.data && json.data.timings) {
+          const t = json.data.timings;
+          jadwalSholat = [
+            { nama: 'Subuh', waktu: t.Fajr.slice(0, 5) },
+            { nama: 'Dzuhur', waktu: t.Dhuhr.slice(0, 5) },
+            { nama: 'Ashar', waktu: t.Asr.slice(0, 5) },
+            { nama: 'Maghrib', waktu: t.Maghrib.slice(0, 5) },
+            { nama: 'Isya', waktu: t.Isha.slice(0, 5) }
+          ];
+          terapkanJadwalKeUI();
+          updateDateTimeAndPrayer();
+        }
+      } catch (e) {}
+    }
+
+    function updateDateTimeAndPrayer() {
       const now = new Date();
       const opsi = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('date-str').textContent = now.toLocaleDateString('id-ID', opsi);
+
       const h = String(now.getHours()).padStart(2, '0');
       const m = String(now.getMinutes()).padStart(2, '0');
       const s = String(now.getSeconds()).padStart(2, '0');
       document.getElementById('live-clock').textContent = `${h}:${m}:${s} WIB`;
+
+      const nowSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      let nextPrayer = null;
+      let diffSeconds = 0;
+
+      for (const item of jadwalSholat) {
+        const [jh, jm] = item.waktu.split(':').map(Number);
+        const targetSec = jh * 3600 + jm * 60;
+        if (targetSec > nowSeconds) {
+          nextPrayer = item;
+          diffSeconds = targetSec - nowSeconds;
+          break;
+        }
+      }
+
+      if (!nextPrayer) {
+        nextPrayer = jadwalSholat[0];
+        const [jh, jm] = nextPrayer.waktu.split(':').map(Number);
+        diffSeconds = (24 * 3600 - nowSeconds) + (jh * 3600 + jm * 60);
+      }
+
+      document.getElementById('next-prayer-name').textContent = nextPrayer.nama;
+      document.getElementById('next-prayer-time').textContent = nextPrayer.waktu;
+
+      const remH = Math.floor(diffSeconds / 3600);
+      const remM = Math.floor((diffSeconds % 3600) / 60);
+      const remS = diffSeconds % 60;
+      document.getElementById('prayer-countdown').textContent =
+        `Menuju ${nextPrayer.nama} dalam ${remH} jam ${remM} menit ${remS} detik`;
+
+      document.querySelectorAll('#prayer-pills .pill').forEach(pill => {
+        pill.classList.toggle('next', pill.dataset.sholat === nextPrayer.nama);
+      });
     }
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
+
+    terapkanJadwalKeUI();
+    updateDateTimeAndPrayer();
+    setInterval(updateDateTimeAndPrayer, 1000);
+    muatJadwalSholatOtomatis();
 
     // Toggle Waktu Sholat Selesai
     let sholatDone = JSON.parse(localStorage.getItem('sd_sholat_done') || '[]');
@@ -413,7 +483,7 @@
     }
   </script>
 
-  <!-- SINKRONISASI NAMA REGISTRASI (FIREBASE AUTH + FIRESTORE + LOCALSTORAGE) -->
+  <!-- SINKRONISASI NAMA REGISTRASI -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut }
@@ -421,7 +491,6 @@
     import { getFirestore, doc, getDoc }
       from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-    // ⚠️ GANTI dengan config dari Firebase Console (harus sama dengan login.html)
     const firebaseConfig = {
       apiKey: "ISI_API_KEY",
       authDomain: "ISI_PROJECT.firebaseapp.com",
@@ -434,17 +503,7 @@
     const isGuest = localStorage.getItem("sd_guest") === "1";
 
     function ambilNamaLokal() {
-      const keys = [
-        "sd_nama",
-        "sd_name",
-        "sd_username",
-        "nama",
-        "name",
-        "username",
-        "fullName",
-        "namaLengkap",
-        "userName"
-      ];
+      const keys = ["sd_nama", "sd_name", "sd_username", "nama", "name", "username", "fullName", "namaLengkap", "userName"];
       for (const k of keys) {
         const val = localStorage.getItem(k);
         if (val && val.trim() && val.trim() !== "Memuat..." && val.trim() !== "Sahabat") {
@@ -463,33 +522,24 @@
       return "";
     }
 
-    function simpanNamaSemuaKey(nama) {
-      if (!nama) return;
-      localStorage.setItem("sd_nama", nama);
-      localStorage.setItem("sd_name", nama);
-      localStorage.setItem("namaLengkap", nama);
-    }
-
-    function tampilkanHalaman(nama, tag) {
+    function tampilkanNama(nama, tag) {
       const namaFinal = (nama && nama.trim()) ? nama.trim() : "Sahabat";
-      simpanNamaSemuaKey(namaFinal);
+      localStorage.setItem("sd_nama", namaFinal);
+      localStorage.setItem("sd_name", namaFinal);
       document.getElementById("user-name").textContent = namaFinal;
       document.getElementById("greeting-name").textContent = namaFinal;
       document.getElementById("user-avatar").textContent = namaFinal.charAt(0).toUpperCase();
       document.getElementById("user-tag").textContent = tag;
-      document.documentElement.classList.remove("cek");
     }
 
-    setTimeout(() => {
-      if (document.documentElement.classList.contains("cek")) {
-        const lokal = ambilNamaLokal();
-        tampilkanHalaman(lokal || (isGuest ? "Tamu" : "Sahabat"), isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
-      }
-    }, 2500);
+    const namaAwal = ambilNamaLokal();
+    if (namaAwal) {
+      tampilkanNama(namaAwal, isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
+    } else if (isGuest) {
+      tampilkanNama("Tamu", "Mode Tamu");
+    }
 
     if (firebaseConfig.apiKey === "ISI_API_KEY") {
-      const lokal = ambilNamaLokal();
-      tampilkanHalaman(lokal || (isGuest ? "Tamu" : "Sahabat"), isGuest ? "Mode Tamu" : "Pengguna Smart Dzikir");
       window.logoutSmartDzikir = function () {
         localStorage.removeItem("sd_guest");
         localStorage.removeItem("sd_nama");
@@ -524,9 +574,9 @@
             namaRegistrasi = user.email.split("@")[0];
           }
 
-          tampilkanHalaman(namaRegistrasi || "Sahabat", "Akun Terverifikasi");
+          tampilkanNama(namaRegistrasi || "Sahabat", "Akun Terverifikasi");
         } else if (isGuest) {
-          tampilkanHalaman("Tamu", "Mode Tamu");
+          tampilkanNama("Tamu", "Mode Tamu");
         } else {
           window.location.replace("login.html");
         }
@@ -543,5 +593,5 @@
   </script>
 </body>
 </html>
-index-v3.html
-Menampilkan index-v3.html.
+index-v6.html
+Menampilkan index-v6.html.
