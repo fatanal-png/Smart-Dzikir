@@ -8,14 +8,14 @@ import { getFirestore, doc, getDoc }
 
 // ⚠️ Config HARUS sama persis dengan di login.html dan index.html
 const firebaseConfig = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "ISI_PROJECT.firebaseapp.com",
-  projectId: "ISI_PROJECT_ID",
-  storageBucket: "ISI_PROJECT.appspot.com",
-  messagingSenderId: "ISI_SENDER_ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyCczcbE9pbSfvSpxTMUBZGEkFLB0vVAv1E",
+  authDomain: "smart-dzikir.firebaseapp.com",
+  projectId: "smart-dzikir",
+  storageBucket: "smart-dzikir.firebasestorage.app",
+  messagingSenderId: "463467078210",
+  appId: "1:463467078210:web:9fe2f021426475db4cc3db",
+  measurementId: "G-Y40W6ZCP7K"
 };
-
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
