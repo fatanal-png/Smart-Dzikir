@@ -141,7 +141,7 @@
     <div class="logo">
       <!-- Nama file persis dengan spasi: "logo dashboard.png" -->
       <img
-        src="logo%20dashboard.png"
+        src="logo-ikon.png"
         alt="Logo Smart Dzikir"
         class="logo-img"
         onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
@@ -196,7 +196,7 @@
         </div>
       </div>
       <div class="topbar-right">
-        <div class="logo-chip"><img src="logo_dashbord.png" alt="Smart Dzikir"></div>
+        <div class="logo-chip"><img src="logo%20dashbord.png" alt="Smart Dzikir"></div>
         <button class="notif-btn" title="Pengingat Dzikir & Sholat" onclick="alert('Jangan lupa dzikir pagi & petang hari ini!')">
           <i class="ti ti-bell"></i>
           <span class="notif-dot"></span>
@@ -459,7 +459,7 @@
     async function tungguAkun() {
       try {
         const m = await import('./auth-guard.js');
-        const r = await m.ready;
+        const r = await m.akun;
         if (r.user) return { ns: r.user.uid, nama: r.user.displayName || r.user.email.split('@')[0] };
         return { ns: 'tamu', nama: 'Tamu' };
       } catch (e) {
