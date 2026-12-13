@@ -21,7 +21,11 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 const $ = (id) => document.getElementById(id);
-const isi = (id, teks) => { const el = $(id); if (el) el.textContent = teks; };
+// Sebagian halaman memakai id "user-name", sebagian "userName": isi keduanya
+const KEMBARAN = { userName: "user-name", userTag: "user-tag", userAvatar: "user-avatar" };
+const isi = (id, teks) => {
+  [id, KEMBARAN[id]].forEach((x) => { const el = x && $(x); if (el) el.textContent = teks; });
+};
 
 // Tampilkan foto di avatar sidebar (kalau url kosong -> kembali ke huruf)
 export function terapkanFoto(url) {
@@ -42,6 +46,10 @@ export function terapkanFoto(url) {
 //   const { user, data, guest } = await ready;
 let selesai;
 export const ready = new Promise((r) => (selesai = r));
+
+// Cukup status akun saja (tidak menunggu Firestore), dipakai untuk menampilkan nama
+let akunSiap;
+export const akun = new Promise((r) => (akunSiap = r));
 
 // Sembunyikan halaman sampai status login jelas (anti-flash)
 document.documentElement.style.visibility = "hidden";
@@ -64,6 +72,7 @@ onAuthStateChanged(auth, async (user) => {
   isi("userTag", tag);
   isi("userAvatar", nama.charAt(0).toUpperCase());
   document.documentElement.style.visibility = "";
+  akunSiap({ user, guest: !user });
 
   if (!user) { selesai({ user: null, data: null, guest: true }); return; }
 
@@ -84,5 +93,12 @@ const btnKeluar = $("btnLogout");
 if (btnKeluar) btnKeluar.onclick = (e) => {
   e.preventDefault();
   localStorage.removeItem("sd_guest");
+  signOut(auth).finally(() => location.replace("login.html"));
+};
+
+// Tombol Keluar di dzikir.html dan mood.html
+window.logoutSmartDzikir = () => {
+  localStorage.removeItem("sd_guest");
+  localStorage.removeItem("sd_nama");
   signOut(auth).finally(() => location.replace("login.html"));
 };
